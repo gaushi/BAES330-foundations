@@ -1,0 +1,57 @@
+# Git & GitHub — Hands-On Course
+
+A practical, exercise-driven introduction to Git and GitHub. Every lesson has a short
+concept section followed by exercises you type in your own terminal.
+
+## Lessons
+
+| # | Lesson | You will learn |
+|---|--------|----------------|
+| 1 | [Your first repository](lesson-01-first-repository.md) | `init`, `status`, `add`, `commit`, the three areas |
+| 2 | [History & ignoring files](lesson-02-history-and-gitignore.md) | `log`, `diff`, `show`, `.gitignore` |
+| 3 | [Undoing things](lesson-03-undoing-things.md) | `restore`, `commit --amend`, `revert`, `reset`, `reflog` |
+| 4 | [Branches](lesson-04-branches.md) | `branch`, `switch`, `merge` |
+| 5 | [Merge conflicts](lesson-05-merge-conflicts.md) | causing and resolving conflicts |
+| 6 | [GitHub & remotes](lesson-06-github-and-remotes.md) | `remote`, `push`, `pull`, `clone`, `fetch` |
+| 7 | [Collaboration & pull requests](lesson-07-pull-requests-and-collaboration.md) | forks, pull requests, feature-branch workflow |
+| 8 | [Power tools](lesson-08-extras.md) | `stash`, `rebase`, tags, `cherry-pick`, aliases |
+| ⭐ | [Cheat sheet](git-cheatsheet.md) | every command from the course on one page |
+
+## Before you start
+
+1. **Install Git** and check it works:
+   ```bash
+   git --version
+   ```
+2. **Tell Git who you are** (once per computer — this goes into every commit you make):
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
+   ```
+3. **Pick an editor Git will open** for commit messages (optional — the default is often vim):
+   ```bash
+   git config --global core.editor "nano"     # or "vim", or "code --wait" for VS Code
+   ```
+   > **Stuck in vim?** Press `Esc`, type `:wq`, press `Enter` to save and quit.
+
+## How to work through the lessons
+
+- Type every command yourself — don't copy-paste blocks blindly. Read the output.
+- Run `git status` constantly. It is the single most useful command in Git.
+- Each lesson ends with **"On your own"** tasks and **questions**. Answers are at the
+  bottom of each lesson — try first, then check.
+- All lessons use the same practice folder, `~/git-practice`, and build on each other.
+
+## Optional: record your terminal
+
+[asciinema](https://asciinema.org) records a terminal session so you can replay it later:
+
+```bash
+pip install asciinema            # or: sudo apt install asciinema
+asciinema rec lesson1.cast -t "Git Lesson 1" -i 2    # -i 2 trims pauses > 2s
+# ... work through the lesson ...
+exit                             # stop recording
+asciinema play lesson1.cast      # replay (Space = pause, -s 2 = 2x speed)
+```
+
+> ⚠️ Everything you type is recorded. Never type real passwords or tokens while recording.
