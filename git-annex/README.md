@@ -99,7 +99,7 @@ git-annex keeps **Git for the small stuff** and adds a layer that tracks big fil
 | **Git LFS** | One central LFS server | Easy, GitHub-integrated | Needs server support & quota; single central store; no "where's my copy?" tracking |
 | **DVC** | Cloud/remote cache | Pipeline definitions, Python-friendly | Tied to its own pipeline model; one cache remote at a time is typical |
 | **git-annex** | Any number of storage back-ends | Most flexible: multi-location, checksums, partial checkouts, offline, encryption | Steeper learning curve; symlinks need care on Windows; not a workflow engine |
-| **DataLad** | Uses git-annex underneath | Adds datasets, nesting, and provenance (`datalad run`) — popular in neuroimaging | An extra layer on top of what you'll learn here |
+| **DataLad** | Uses git-annex underneath | Adds datasets, nesting, and provenance (`datalad run`) — popular in neuroimaging | An extra layer on top of what you'll learn here — see the [DataLad course](../datalad/README.md) |
 
 git-annex is **not** a pipeline manager. Pair it with **Snakemake** or **Nextflow**: they
 decide *what to compute*; git-annex decides *where the data lives and what version it is*.

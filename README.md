@@ -59,3 +59,4 @@ asciinema play lesson1.cast      # replay (Space = pause, -s 2 = 2x speed)
 ## Related course
 
 - [**git-annex for Bioinformatics**](git-annex/README.md) — managing large sequencing and reference files with Git (introduction + 4 lessons + cheat sheet). Take it after Lesson 6 or later.
+- [**DataLad for Genomics**](datalad/README.md) — datasets, provenance (`datalad run`), nested datasets and sharing, built on Git + git-annex (introduction + 6 lessons + cheat sheet). Take it after the git-annex course.
