@@ -1,10 +1,5 @@
 # Lesson 3 — Config, Logs & Resources
 
-<!-- flipped -->
-> **Flipped class: do this lesson _before_ class** (about 50 min). Record the **Exercise** with
-> asciinema as `<lastname>_smk_L03.cast`, check it with `python3 tools/check_cast.py <file> --expect "snakemake --cores" --expect "snakemake --list-changes"`,
-> and submit it on Canvas. Details: [FLIPPED.md](../FLIPPED.md).
-
 **Goal:** keep settings out of your code, record every job's output and cost, and see how
 Snakemake notices when a *parameter* changes.
 

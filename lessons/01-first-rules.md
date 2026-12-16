@@ -1,10 +1,5 @@
 # Lesson 1 — Your First Rules
 
-<!-- flipped -->
-> **Flipped class: do this lesson _before_ class** (about 40 min). Record the **Exercise** with
-> asciinema as `<lastname>_smk_L01.cast`, check it with `python3 tools/check_cast.py <file> --expect "snakemake -n" --expect "snakemake --cores" --expect "Nothing to be done"`,
-> and submit it on Canvas. Details: [FLIPPED.md](../FLIPPED.md).
-
 **Goal:** write a Snakefile, run it, and understand *why* Snakemake decides to run (or
 skip) each step.
 

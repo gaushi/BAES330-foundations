@@ -1,10 +1,5 @@
 # Lesson 2 — Wildcards & the DAG
 
-<!-- flipped -->
-> **Flipped class: do this lesson _before_ class** (about 45 min). Record the **Exercise** with
-> asciinema as `<lastname>_smk_L02.cast`, check it with `python3 tools/check_cast.py <file> --expect "snakemake -n" --expect "snakemake --cores"`,
-> and submit it on Canvas. Details: [FLIPPED.md](../FLIPPED.md).
-
 **Goal:** write one rule that works for *every* sample, collect results, and draw the
 workflow Snakemake builds.
 
