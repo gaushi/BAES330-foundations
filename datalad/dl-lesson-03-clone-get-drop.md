@@ -1,10 +1,5 @@
 # DataLad Lesson 3 — Consuming Data: clone, get, drop
 
-<!-- flipped -->
-> **Flipped class: do this lesson _before_ class** (about 40 min). Record the **Exercise** with
-> asciinema as `<lastname>_dl_L03.cast`, check it with `python3 tools/check_cast.py <file> --expect "datalad clone" --expect "datalad get" --expect "datalad drop"`,
-> and submit it on Canvas. Details: [FLIPPED.md](../FLIPPED.md).
-
 **Goal:** clone a dataset without its data, fetch only what you need, free space safely,
 regenerate results from their recipe, and register public data by URL.
 

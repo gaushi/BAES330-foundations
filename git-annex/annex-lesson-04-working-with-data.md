@@ -1,10 +1,5 @@
 # Annex Lesson 4 — Working with Real Data
 
-<!-- flipped -->
-> **Flipped class: do this lesson _before_ class** (about 40 min). *Optional lesson: do it only if your instructor says so.* Record the **Exercise** with
-> asciinema as `<lastname>_annex_L04.cast`, check it with `python3 tools/check_cast.py <file> --expect "git annex metadata" --expect "git annex unlock" --expect "git annex addurl"`,
-> and submit it on Canvas. Details: [FLIPPED.md](../FLIPPED.md).
-
 **Goal:** edit and version annexed files, label samples with metadata, register public
 reference data by URL, and organise a real bioinformatics project.
 

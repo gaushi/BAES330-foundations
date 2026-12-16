@@ -1,10 +1,5 @@
 # DataLad Lesson 4 — Nested Datasets & the YODA Layout
 
-<!-- flipped -->
-> **Flipped class: do this lesson _before_ class** (about 50 min). *Self-study lesson: no class time; a short graded task follows.* Record the **Exercise** with
-> asciinema as `<lastname>_dl_L04.cast`, check it with `python3 tools/check_cast.py <file> --expect "datalad subdatasets" --expect "datalad clone" --expect "datalad update"`,
-> and submit it on Canvas. Details: [FLIPPED.md](../FLIPPED.md).
-
 **Goal:** build an analysis dataset that *links* its inputs (a reference genome, a raw-data
 collection) as subdatasets pinned to exact versions, and run analyses across them.
 

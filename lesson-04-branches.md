@@ -1,10 +1,5 @@
 # Lesson 4 — Branches
 
-<!-- flipped -->
-> **Flipped class: do this lesson _before_ class** (about 40 min). Record the **Exercise** with
-> asciinema as `<lastname>_git_L04.cast`, check it with `python3 tools/check_cast.py <file> --expect "git switch" --expect "git merge" --expect "git branch"`,
-> and submit it on Canvas. Details: [FLIPPED.md](FLIPPED.md).
-
 **Goal:** work on new ideas in isolation, then bring them back into the main line of
 development.
 

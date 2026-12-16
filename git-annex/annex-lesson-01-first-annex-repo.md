@@ -1,10 +1,5 @@
 # Annex Lesson 1 — Your First Annex Repository
 
-<!-- flipped -->
-> **Flipped class: do this lesson _before_ class** (about 30 min). Record the **Exercise** with
-> asciinema as `<lastname>_annex_L01.cast`, check it with `python3 tools/check_cast.py <file> --expect "git annex init" --expect "git annex add" --expect "git annex whereis"`,
-> and submit it on Canvas. Details: [FLIPPED.md](../FLIPPED.md).
-
 **Goal:** create a git-annex repository, add large files, and understand what git-annex
 puts in Git versus what it keeps aside.
 

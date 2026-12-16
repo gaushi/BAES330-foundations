@@ -1,10 +1,5 @@
 # DataLad Lesson 1 — Your First Dataset
 
-<!-- flipped -->
-> **Flipped class: do this lesson _before_ class** (about 40 min). Record the **Exercise** with
-> asciinema as `<lastname>_dl_L01.cast`, check it with `python3 tools/check_cast.py <file> --expect "datalad create" --expect "datalad save" --expect "datalad status"`,
-> and submit it on Canvas. Details: [FLIPPED.md](../FLIPPED.md).
-
 **Goal:** create a DataLad dataset, decide what goes into Git vs. the annex, and save
 changes with a single command.
 

@@ -1,10 +1,5 @@
 # Lesson 1 — Your First Repository
 
-<!-- flipped -->
-> **Flipped class: do this lesson _before_ class** (about 40 min). Record the **Exercise** with
-> asciinema as `<lastname>_git_L01.cast`, check it with `python3 tools/check_cast.py <file> --expect "git init" --expect "git add" --expect "git commit"`,
-> and submit it on Canvas. Details: [FLIPPED.md](FLIPPED.md).
-
 **Goal:** create a Git repository, and understand how a change travels from your files
 into Git's history.
 

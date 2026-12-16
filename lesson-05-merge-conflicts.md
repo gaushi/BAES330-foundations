@@ -1,10 +1,5 @@
 # Lesson 5 — Merge Conflicts
 
-<!-- flipped -->
-> **Flipped class: do this lesson _before_ class** (about 50 min). Record the **Exercise** with
-> asciinema as `<lastname>_git_L05.cast`, check it with `python3 tools/check_cast.py <file> --expect "CONFLICT" --expect "git merge" --expect "git add"`,
-> and submit it on Canvas. Details: [FLIPPED.md](FLIPPED.md).
-
 **Goal:** understand why conflicts happen, read conflict markers, and resolve them calmly.
 
 **Commands:** `git merge` · `git merge --abort` · `git status` · `git diff` ·

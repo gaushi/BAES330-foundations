@@ -1,10 +1,5 @@
 # Lesson 8 — Power Tools: stash, rebase, tags, cherry-pick & aliases
 
-<!-- flipped -->
-> **Flipped class: do this lesson _before_ class** (about 45 min). *Optional lesson: do it only if your instructor says so.* Record the **Exercise** with
-> asciinema as `<lastname>_git_L08.cast`, check it with `python3 tools/check_cast.py <file> --expect "git stash" --expect "git rebase" --expect "git tag"`,
-> and submit it on Canvas. Details: [FLIPPED.md](FLIPPED.md).
-
 **Goal:** add the handful of extra commands that make daily Git work smoother.
 
 **Commands:** `git stash` · `git rebase` · `git tag` · `git cherry-pick` ·

@@ -1,10 +1,5 @@
 # Lesson 7 — Collaboration: Issues, Pull Requests & Forks
 
-<!-- flipped -->
-> **Flipped class: do this lesson _before_ class** (about 60 min). Record the **Exercise** with
-> asciinema as `<lastname>_git_L07.cast`, check it with `python3 tools/check_cast.py <file> --expect "git push" --expect "git pull" --expect "git switch"`,
-> and submit it on Canvas. Details: [FLIPPED.md](FLIPPED.md).
-
 **Goal:** learn the workflow almost every team uses: branch → push → pull request →
 review → merge → clean up.
 

@@ -153,4 +153,4 @@ sample1.fastq -> ../.git/annex/objects/2q/P0/SHA256E-s3213890--a77f60…/SHA256E
 - The exercises create small *fake* sequencing files (a few MB) — safe on any laptop.
 - Recording your session with asciinema works exactly as in the Git course.
 
-> **Flipped class:** do each lesson before class and submit an asciinema recording; see [FLIPPED.md](../FLIPPED.md).
+> Recording is optional: see [RECORDING.md](../RECORDING.md).

@@ -7,9 +7,8 @@ Every lesson has a short concept section followed by exercises you type in your 
 terminal, in the same style as the [Git & GitHub course](../README.md) and the
 [git-annex course](../git-annex/README.md).
 
-> **Flipped class.** Lessons 1–3 are done *before* class and recorded with asciinema; Lessons 4–6 are
-> **self-study** (read the lesson, do the exercises, record them, then complete the short graded task your
-> instructor sets). How to record and submit on Canvas: [FLIPPED.md](../FLIPPED.md).
+> **In class:** Lessons 1–3 are taught in class. Lessons 4–6 are **self-study**: read the lesson, do the exercises,
+> then complete the short task your instructor sets. Recording is optional: see [RECORDING.md](../RECORDING.md).
 
 > **Prerequisite:** the Git course (Lessons 1–6) and ideally the git-annex course.
 > DataLad *uses* both underneath — everything you learned still applies, and you can

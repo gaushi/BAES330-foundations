@@ -1,10 +1,5 @@
 # DataLad Lesson 2 — Provenance with `datalad run`
 
-<!-- flipped -->
-> **Flipped class: do this lesson _before_ class** (about 45 min). Record the **Exercise** with
-> asciinema as `<lastname>_dl_L02.cast`, check it with `python3 tools/check_cast.py <file> --expect "datalad run" --expect "datalad rerun" --expect "datalad diff"`,
-> and submit it on Canvas. Details: [FLIPPED.md](../FLIPPED.md).
-
 **Goal:** run analysis commands so that every output is committed *together with* the
 exact command, inputs and outputs that produced it — and re-run them later.
 

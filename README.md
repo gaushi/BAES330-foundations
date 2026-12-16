@@ -17,13 +17,6 @@ concept section followed by exercises you type in your own terminal.
 | 8 | [Power tools](lesson-08-extras.md) | `stash`, `rebase`, tags, `cherry-pick`, aliases |
 | ⭐ | [Cheat sheet](git-cheatsheet.md) | every command from the course on one page |
 
-## How this course runs (flipped classroom)
-
-You do each lesson **before** class and **record your terminal** with asciinema; you
-submit the `.cast` file on Canvas. Class time is for troubleshooting and harder variants of the
-exercises. **Read [FLIPPED.md](FLIPPED.md) first**: it explains the routine, how to record, how to check
-your recording with `tools/check_cast.py`, how to submit on Canvas, and the file name and time for every lesson.
-
 ## Before you start
 
 1. **Install Git** and check it works:
@@ -49,10 +42,10 @@ your recording with `tools/check_cast.py`, how to submit on Canvas, and the file
   bottom of each lesson — try first, then check.
 - All lessons use the same practice folder, `~/git-practice`, and build on each other.
 
-## Record your terminal (required in the flipped class)
+## Record your terminal (optional)
 
-Recording and submitting your work is described in **[FLIPPED.md](FLIPPED.md)** (install, `asciinema rec`,
-the secrets warning, `tools/check_cast.py`, and Canvas submission). Short version:
+Recording is **optional** (your instructor may ask for it). Install, the secrets warning and
+`tools/check_cast.py` are described in **[RECORDING.md](RECORDING.md)**. Short version:
 
 ```bash
 asciinema rec <lastname>_git_L01.cast -t "Git Lesson 1" -i 2    # -i 2 trims pauses > 2 s
