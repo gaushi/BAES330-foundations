@@ -1,5 +1,10 @@
 # DataLad Lesson 5 — Sharing & Collaboration
 
+<!-- flipped -->
+> **Flipped class: do this lesson _before_ class** (about 50 min). *Self-study lesson: no class time; a short graded task follows.* Record the **Exercise** with
+> asciinema as `<lastname>_dl_L05.cast`, check it with `python3 tools/check_cast.py <file> --expect "datalad push" --expect "datalad siblings" --expect "datalad create-sibling-ria"`,
+> and submit it on Canvas. Details: [FLIPPED.md](../FLIPPED.md).
+
 **Goal:** publish a dataset (and its subdatasets) to lab storage, let a collaborator clone
 and contribute, and understand how GitHub fits in.
 

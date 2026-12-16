@@ -17,6 +17,13 @@ concept section followed by exercises you type in your own terminal.
 | 8 | [Power tools](lesson-08-extras.md) | `stash`, `rebase`, tags, `cherry-pick`, aliases |
 | ⭐ | [Cheat sheet](git-cheatsheet.md) | every command from the course on one page |
 
+## How this course runs (flipped classroom)
+
+You do each lesson **before** class and **record your terminal** with asciinema; you
+submit the `.cast` file on Canvas. Class time is for troubleshooting and harder variants of the
+exercises. **Read [FLIPPED.md](FLIPPED.md) first**: it explains the routine, how to record, how to check
+your recording with `tools/check_cast.py`, how to submit on Canvas, and the file name and time for every lesson.
+
 ## Before you start
 
 1. **Install Git** and check it works:
@@ -42,19 +49,18 @@ concept section followed by exercises you type in your own terminal.
   bottom of each lesson — try first, then check.
 - All lessons use the same practice folder, `~/git-practice`, and build on each other.
 
-## Optional: record your terminal
+## Record your terminal (required in the flipped class)
 
-[asciinema](https://asciinema.org) records a terminal session so you can replay it later:
+Recording and submitting your work is described in **[FLIPPED.md](FLIPPED.md)** (install, `asciinema rec`,
+the secrets warning, `tools/check_cast.py`, and Canvas submission). Short version:
 
 ```bash
-pip install asciinema            # or: sudo apt install asciinema
-asciinema rec lesson1.cast -t "Git Lesson 1" -i 2    # -i 2 trims pauses > 2s
-# ... work through the lesson ...
-exit                             # stop recording
-asciinema play lesson1.cast      # replay (Space = pause, -s 2 = 2x speed)
+asciinema rec <lastname>_git_L01.cast -t "Git Lesson 1" -i 2    # -i 2 trims pauses > 2 s
+# ... do the exercise ...
+exit                                                            # stop recording
+python3 tools/check_cast.py <lastname>_git_L01.cast --expect "git init"
 ```
-
-> ⚠️ Everything you type is recorded. Never type real passwords or tokens while recording.
+> ⚠️ Everything that appears on your screen is recorded. Never type a real password or token on the command line.
 
 ## Related course
 

@@ -1,5 +1,10 @@
 # Lesson 2 — History & Ignoring Files
 
+<!-- flipped -->
+> **Flipped class: do this lesson _before_ class** (about 45 min). Record the **Exercise** with
+> asciinema as `<lastname>_git_L02.cast`, check it with `python3 tools/check_cast.py <file> --expect "git diff" --expect "git log" --expect ".gitignore"`,
+> and submit it on Canvas. Details: [FLIPPED.md](FLIPPED.md).
+
 **Goal:** explore your project's history, see exactly what changed, and keep unwanted
 files (secrets, logs) out of Git.
 

@@ -1,5 +1,10 @@
 # Annex Lesson 2 — Copies: get, drop & sync
 
+<!-- flipped -->
+> **Flipped class: do this lesson _before_ class** (about 40 min). Record the **Exercise** with
+> asciinema as `<lastname>_annex_L02.cast`, check it with `python3 tools/check_cast.py <file> --expect "git annex get" --expect "git annex drop" --expect "git annex sync"`,
+> and submit it on Canvas. Details: [FLIPPED.md](../FLIPPED.md).
+
 **Goal:** work with the same data in several places, fetch only what you need, free space
 safely, and understand how annex refuses to lose your last copy.
 

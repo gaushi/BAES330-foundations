@@ -1,5 +1,10 @@
 # DataLad Lesson 6 — Power Tools
 
+<!-- flipped -->
+> **Flipped class: do this lesson _before_ class** (about 50 min). *Self-study lesson: no class time; a short graded task follows.* Record the **Exercise** with
+> asciinema as `<lastname>_dl_L06.cast`, check it with `python3 tools/check_cast.py <file> --expect "datalad addurls" --expect "datalad rerun" --expect "datalad run"`,
+> and submit it on Canvas. Details: [FLIPPED.md](../FLIPPED.md).
+
 **Goal:** register many public files at once, record the software environment with
 containers, replay whole analyses, wrap Snakemake, and work sensibly on an HPC cluster.
 

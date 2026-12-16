@@ -1,5 +1,10 @@
 # Lesson 6 — GitHub & Remotes
 
+<!-- flipped -->
+> **Flipped class: do this lesson _before_ class** (about 60 min). Record the **Exercise** with
+> asciinema as `<lastname>_git_L06.cast`, check it with `python3 tools/check_cast.py <file> --expect "git remote" --expect "git push" --expect "git fetch"`,
+> and submit it on Canvas. Details: [FLIPPED.md](FLIPPED.md).
+
 **Goal:** connect your local repository to GitHub, send your commits there, and receive
 other people's commits.
 

@@ -1,5 +1,10 @@
 # Lesson 3 — Undoing Things
 
+<!-- flipped -->
+> **Flipped class: do this lesson _before_ class** (about 50 min). Record the **Exercise** with
+> asciinema as `<lastname>_git_L03.cast`, check it with `python3 tools/check_cast.py <file> --expect "git restore" --expect "git reset" --expect "git revert"`,
+> and submit it on Canvas. Details: [FLIPPED.md](FLIPPED.md).
+
 **Goal:** fix mistakes at every stage — unsaved edits, staged files, bad commits, and even
 a leaked secret.
 
