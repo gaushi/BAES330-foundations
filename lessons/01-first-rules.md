@@ -1,5 +1,10 @@
 # Lesson 1 — Your First Rules
 
+<!-- flipped -->
+> **Flipped class: do this lesson _before_ class** (about 40 min). Record the **Exercise** with
+> asciinema as `<lastname>_smk_L01.cast`, check it with `python3 tools/check_cast.py <file> --expect "snakemake -n" --expect "snakemake --cores" --expect "Nothing to be done"`,
+> and submit it on Canvas. Details: [FLIPPED.md](../FLIPPED.md).
+
 **Goal:** write a Snakefile, run it, and understand *why* Snakemake decides to run (or
 skip) each step.
 
@@ -192,7 +197,7 @@ snakemake -F --cores 1                         # force everything
    `results/sample1.first_read.fastq` (hint: `head -n 4`). Add it to `rule all`.
 2. Make a deliberate mistake: misspell an input file name. What error does Snakemake show,
    and does it still produce any output?
-3. Add `-p -r` to a dry run: `snakemake -n -p -r`. What extra information do you get?
+3. Look at a dry run with commands: `snakemake -n -p`. Every job shows a `reason:` line. (Older Snakemake versions, up to 7, needed `-r` for that; Snakemake 9 rejects `-r`.) What does the reason say?
 4. Delete `.snakemake/` and run again. What did that folder hold?
 
 ### Questions

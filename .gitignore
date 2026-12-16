@@ -2,3 +2,10 @@
 __pycache__/
 *.pyc
 .DS_Store
+slides/*.aux
+slides/*.log
+slides/*.nav
+slides/*.out
+slides/*.snm
+slides/*.toc
+slides/*.vrb

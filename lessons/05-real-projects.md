@@ -1,5 +1,10 @@
 # Lesson 5 — Real Projects: DataLad, Git, git-annex & Clusters
 
+<!-- flipped -->
+> **Flipped class: do this lesson _before_ class** (about 60 min). Record the **Exercise** with
+> asciinema as `<lastname>_smk_L05.cast`, check it with `python3 tools/check_cast.py <file> --expect "datalad run" --expect "datalad clone" --expect "snakemake --cores"`,
+> and submit it on Canvas. Details: [FLIPPED.md](../FLIPPED.md).
+
 **Goal:** organise a workflow like a professional project, wrap it in a **DataLad dataset**
 (Git + git-annex) so one commit pins code, data *and the record of the run*, and learn how
 the same workflow scales to a cluster.

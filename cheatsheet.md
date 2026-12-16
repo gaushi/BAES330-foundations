@@ -35,7 +35,7 @@ include: "rules/qc.smk"
 | Command | Meaning |
 |---------|---------|
 | `snakemake -n` | Dry run (always first!) |
-| `snakemake -n -p -r` | …with commands and reasons |
+| `snakemake -n -p` | …with commands; the `reason:` for each job is shown by default (older versions needed `-r`) |
 | `snakemake --cores 4` | Run with 4 cores (`--cores all` = all) |
 | `snakemake --cores 4 <file>` | Build one target |
 | `snakemake -F --cores 4` | Force re-run everything (`--forceall`) |

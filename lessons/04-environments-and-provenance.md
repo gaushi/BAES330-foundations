@@ -1,5 +1,10 @@
 # Lesson 4 — Software Environments & Provenance
 
+<!-- flipped -->
+> **Flipped class: do this lesson _before_ class** (about 50 min). *Optional lesson: do it only if your instructor says so.* Record the **Exercise** with
+> asciinema as `<lastname>_smk_L04.cast`, check it with `python3 tools/check_cast.py <file> --expect "snakemake --report" --expect "snakemake --list-changes"`,
+> and submit it on Canvas. Details: [FLIPPED.md](../FLIPPED.md).
+
 **Goal:** make a workflow record *which software* produced each result, and produce
 evidence of what ran, when and why.
 

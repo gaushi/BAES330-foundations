@@ -123,6 +123,13 @@ well. This course teaches Snakemake.
 
 ---
 
+## How this course runs (flipped classroom)
+
+You do each lesson **before** class and **record your terminal** with asciinema; you
+submit the `.cast` file on Canvas. Class time is for troubleshooting and harder variants of the
+exercises. **Read [FLIPPED.md](FLIPPED.md) first**: it explains the routine, how to record, how to check
+your recording with `tools/check_cast.py`, how to submit on Canvas, and the file name and time for every lesson.
+
 ## Before you start
 
 ### Install Snakemake
@@ -154,4 +161,4 @@ These lessons were written against **Snakemake 9.x**. Most things work on 8.x to
   Lesson 5 starts a fresh DataLad dataset, `~/snakemake-project`.
 - **Always do a dry run (`-n`) first** — it's free and shows exactly what would happen.
 - Each lesson ends with *On your own* tasks and *Questions*; answers are hidden at the bottom.
-- Recording your terminal with asciinema works as in the other courses.
+- **Flipped classroom:** you record each lesson with asciinema and submit it on Canvas; see [FLIPPED.md](FLIPPED.md).
