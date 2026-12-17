@@ -25,3 +25,7 @@ git clone git@github.com:gaushi/BAES330-foundations.git ~/BAES330-foundations
 cd ~/BAES330-foundations
 ```
 Start with `01_git/README.md`. Each part lists what to install. Do the parts **in order**: each builds on the one before.
+
+## License
+
+Lessons and slides: [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Code: [MIT](LICENSES/MIT.txt). Logos are not covered. Details in [`LICENSE.md`](LICENSE.md).
