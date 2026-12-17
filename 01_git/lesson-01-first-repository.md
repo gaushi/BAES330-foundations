@@ -81,6 +81,13 @@ Write a short summary in the **imperative mood**, as if finishing the sentence
 
 Read the output of **every** `git status` before moving on — that's where the learning is.
 
+> **Before you start:** Git needs to know who you are, or your first commit fails with
+> *"Author identity unknown"*. If you have not done this yet (see the [Git README](README.md#before-you-start)):
+> `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`.
+>
+> **Don't be alarmed:** `git init` may print a long *hint* about the default branch name (`master`).
+> It is only a hint. We rename the branch to `main` in Lesson 4.
+
 ```bash
 # 1. Create a project folder and turn it into a repository
 mkdir ~/git-practice && cd ~/git-practice
