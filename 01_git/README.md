@@ -17,6 +17,11 @@ concept section followed by exercises you type in your own terminal.
 | 8 | [Power tools](lesson-08-extras.md) | `stash`, `rebase`, tags, `cherry-pick`, aliases |
 | ⭐ | [Cheat sheet](git-cheatsheet.md) | every command from this part on one page |
 
+## Slides
+
+- [`slides/git-intro.pdf`](slides/git-intro.pdf): the whole of Part 1 (21 slides).
+- [`slides/git-session1.pdf`](slides/git-session1.pdf): Session 1 only, built around the activities of Lessons 1 and 2 (16 slides).
+
 ## Homework
 
 After the lessons there is a broken-on-purpose [homework](../homework/README.md) for Git, git-annex and DataLad, with hints.
