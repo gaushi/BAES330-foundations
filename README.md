@@ -14,6 +14,7 @@ exercises you type yourself, and hidden answers. After the lessons there is **ho
 
 Also here:
 
+- [`slides/`](slides/foundations-intro.pdf): the introduction to the course; each part also has its own `slides/` folder (LaTeX source and PDF).
 - [`homework/`](homework/README.md): broken-on-purpose assignments for Git, git-annex and DataLad, with hints (answers are posted by your instructor).
 - [`RECORDING.md`](RECORDING.md): optional guide to recording your terminal with asciinema, and `tools/check_cast.py` to check a recording.
 

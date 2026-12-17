@@ -1,0 +1,419 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,positioning}
+
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{smk}{HTML}{FF8200}
+\setbeamercolor{frametitle}{bg=smk,fg=white}
+\setbeamercolor{progress bar}{fg=smk}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{black!5},
+  frame=single, rulecolor=\color{black!20},
+  breaklines=true, showstringspaces=false, columns=fullflexible
+}
+
+\title{Git \& GitHub for Reproducible Work}
+\subtitle{BAES330 Foundations, Part 1}
+\author{Hands-on course}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[fragile]{Why version control?}
+\small
+\begin{lstlisting}
+analysis.R
+analysis_v2.R
+analysis_v2_final.R
+analysis_v2_REALLYFINAL.R
+\end{lstlisting}
+  Git records snapshots of a folder over time, so you can
+  \begin{itemize}
+    \item see \textbf{what} changed, \textbf{when}, and \textbf{who} changed it
+    \item \textbf{go back} to any earlier version if something breaks
+    \item try new ideas in parallel (\textbf{branches}) without touching working code
+    \item \textbf{collaborate} with other people (via GitHub)
+  \end{itemize}
+  \medskip
+  \textbf{Git $\neq$ GitHub.} Git runs on your computer; GitHub is a website that hosts Git repositories so people can share them.
+\end{frame}
+
+\begin{frame}{What is a commit?}
+\small
+  A \textbf{commit} is a saved snapshot in the repository's permanent history, stored in a hidden \texttt{.git/} folder.
+  \begin{itemize}
+    \item Each commit has a unique \textbf{hash} (its ID); the first 7 characters are usually enough
+    \item \textbf{HEAD} means ``where you are right now'': normally the latest commit on your branch
+    \item Each commit should be \textbf{one clean, meaningful change}
+  \end{itemize}
+  \bigskip
+  \textbf{Commit messages:} short summary in the imperative, finishing ``This commit will\ldots''
+  \medskip
+  \begin{center}
+  \begin{tabular}{ll}
+    \toprule
+    Good & Avoid \\
+    \midrule
+    \texttt{Add todo list} & \texttt{todo added} \\
+    \texttt{Fix typo in notes} & \texttt{fixed stuff} \\
+    \texttt{Add login page} & \texttt{changes} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{The three areas}
+  \begin{center}
+  \begin{tikzpicture}[node distance=14mm, font=\small,
+      box/.style={draw=smk,rounded corners,fill=smk!10,minimum width=3.4cm,minimum height=1.4cm,align=center,thick},
+      ar/.style={-{Latex[length=3mm]},thick}]
+    \node[box] (w) {\textbf{Working directory}\\[2pt]\scriptsize files you edit};
+    \node[box,right=of w] (s) {\textbf{Staging area}\\[2pt]\scriptsize next snapshot};
+    \node[box,right=of s] (r) {\textbf{Repository}\\[2pt]\scriptsize saved history (\texttt{.git/})};
+    \draw[ar] (w) -- node[above,font=\ttfamily\small]{git add} (s);
+    \draw[ar] (s) -- node[above,font=\ttfamily\small]{git commit} (r);
+  \end{tikzpicture}
+  \end{center}
+  \medskip
+  \textbf{Why a staging area?} You edited 5 files but only 2 belong to the same bug fix: stage just those 2 and commit them together.
+  Each commit then represents one clean change, which makes history easy to read and undo.
+\end{frame}
+
+\begin{frame}{The life of a file}
+  \begin{center}
+  \begin{tikzpicture}[node distance=9mm, font=\small,
+      st/.style={draw=smk,rounded corners,fill=smk!10,minimum height=8mm,inner sep=5pt},
+      ar/.style={-{Latex[length=2.5mm]},thick}]
+    \node[st] (u) {Untracked};
+    \node[st,right=of u] (s) {Staged};
+    \node[st,right=of s] (c) {Committed};
+    \node[st,right=of c] (m) {Modified};
+    \draw[ar] (u) -- node[above,font=\ttfamily\scriptsize]{add} (s);
+    \draw[ar] (s) -- node[above,font=\ttfamily\scriptsize]{commit} (c);
+    \draw[ar] (c) -- node[above,font=\scriptsize]{edit} (m);
+    \draw[ar] (m) to[bend left=35] node[above,font=\ttfamily\scriptsize]{add} (s);
+  \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item \textbf{Untracked}: Git has never seen this file
+    \item \textbf{Modified}: tracked, but changed since the last commit
+    \item Git only commits what is \textbf{staged}: editing a file is not enough
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Command tour: the daily loop}
+\begin{lstlisting}[language=bash]
+git init                    # turn this folder into a repository
+git status                  # state of your files -- run it constantly
+git add notes.md            # stage a file (git add . = everything)
+git diff                    # changes you have NOT staged
+git diff --staged           # exactly what the next commit will contain
+git commit -m "Add notes file"
+git log --oneline           # your commits, one per line
+\end{lstlisting}
+  \begin{itemize}
+    \item \textbf{Habit:} run \texttt{git diff --staged} right before every commit
+    \item \texttt{git show <hash>} shows one commit: message plus changes
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Reading history and diffs}
+  \begin{columns}[T]
+  \begin{column}{0.52\textwidth}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Command & Shows \\
+    \midrule
+    \texttt{git log} & full details \\
+    \texttt{git log --stat} & files changed \\
+    \texttt{git log -p} & line-by-line changes \\
+    \texttt{git log --oneline} & \texttt{--graph --all} \\
+    & drawing incl.\ branches \\
+    \bottomrule
+  \end{tabular}
+  \end{column}
+  \begin{column}{0.46\textwidth}
+\begin{lstlisting}
+Working dir <-git diff->
+ Staging <-git diff --staged->
+ Last commit
+\end{lstlisting}
+  \end{column}
+  \end{columns}
+  \bigskip
+  In diff output, lines starting with \texttt{+} were \textbf{added} and lines starting with \texttt{-} were \textbf{removed}. Press \texttt{q} to leave a long log.
+\end{frame}
+
+\begin{frame}[fragile]{Keeping files out: \texttt{.gitignore}}
+  Never commit secrets (\texttt{.env}, API keys, passwords), logs, or generated output. List them in \texttt{.gitignore} in the project root:
+\begin{lstlisting}[language=bash]
+*.log          # every file ending in .log
+.env           # one specific file
+build/         # an entire folder
+\end{lstlisting}
+  \begin{itemize}
+    \item \texttt{.gitignore} only affects \textbf{untracked} files: if a file is already committed, ignoring it later does not make Git forget it
+    \item Commit \texttt{.gitignore} itself: it holds project rules everyone cloning should share
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Warning: secrets stay in history}
+\begin{lstlisting}[language=bash]
+echo ".env" > .gitignore
+echo "*.log" >> .gitignore   # >> appends; a single > would erase the .env line!
+\end{lstlisting}
+  \begin{alertblock}{Real-world trap}
+    With \texttt{>} on the second line, \texttt{.env} stays visible and it is easy to commit your secret by accident. Always read \texttt{git status} and \texttt{git diff --staged} before committing.
+  \end{alertblock}
+  \begin{itemize}
+    \item Secrets leaked on GitHub are found by bots \textbf{within minutes}
+    \item If a secret was already \textbf{pushed}: treat it as compromised. \textbf{Change the password or key first}, then clean up the repository
+    \item Not yet pushed: rewrite history before pushing (next slides)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Undoing things: the toolbox}
+  \small
+  \begin{tabular}{@{}p{5.6cm}p{4.9cm}p{2.6cm}@{}}
+    \toprule
+    Situation & Command & Safe? \\
+    \midrule
+    Discard unstaged edits & \texttt{git restore <file>} & edits are lost \\
+    Unstage, keep the edits & \texttt{git restore --staged <file>} & yes \\
+    Fix the last commit & \texttt{git commit --amend} & if not pushed \\
+    Undo with a new, opposite commit & \texttt{git revert <hash>} & always \\
+    Erase commits from history & \texttt{git reset <hash>} & rewrites history \\
+    \bottomrule
+  \end{tabular}
+  \normalsize
+  \bigskip
+  \begin{block}{Golden rule}
+    \texttt{reset} and \texttt{--amend} rewrite history: only for commits you have \textbf{not pushed}. For commits others may have, use \texttt{revert}.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Three flavours of \texttt{git reset}}
+  \texttt{git reset <hash>} moves your branch back. The changes from the ``removed'' commits end up\ldots
+  \medskip
+  \begin{center}
+  \begin{tabular}{lll}
+    \toprule
+    Mode & Changes end up\ldots & Typical use \\
+    \midrule
+    \texttt{--soft} & \textbf{staged} & redo the last commit \\
+    \texttt{--mixed} (default) & in files, \textbf{unstaged} & re-pick what to stage \\
+    \texttt{--hard} & \textbf{deleted} & throw away work \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \medskip
+  \texttt{HEAD\textasciitilde1} = ``one commit before where I am''.
+\begin{lstlisting}[language=bash]
+git reset --soft HEAD~1    # undo the commit, keep its changes staged
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Undo safety net and common mistakes}
+  \textbf{\texttt{git reflog}} is a private log of where \texttt{HEAD} has recently pointed, including commits you ``deleted'' with \texttt{reset}. If you lose something that was committed, reflog usually gets it back.
+  \bigskip
+  \begin{alertblock}{Common mistakes}
+    \begin{itemize}
+      \item \texttt{git restore <file>} is \emph{not} ``unstage'': it throws away unstaged edits. Use \texttt{--staged} to unstage
+      \item \texttt{git reset --soft HEAD\textasciitilde1} is not ``unstage'' either: it undoes a \emph{commit}
+      \item \texttt{git reset --hard} destroys uncommitted work permanently; reflog only rescues committed things. \textbf{Commit often!}
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Branches: movable labels on commits}
+  A branch is a \textbf{movable label pointing at a commit}; \textbf{HEAD} points at the branch you are on. Branches are cheap: use one for every feature, fix or experiment.
+  \begin{center}
+  \begin{tikzpicture}[font=\small,
+      c/.style={circle,draw=smk,fill=smk!10,minimum size=7mm,inner sep=0pt,thick},
+      ar/.style={-{Latex[length=2mm]},thick},
+      lab/.style={draw,rounded corners,fill=black!5,inner sep=3pt,font=\ttfamily\scriptsize}]
+    \node[c] (a) {A};
+    \node[c,right=7mm of a] (b) {B};
+    \node[c,right=7mm of b] (c) {C};
+    \node[c,right=7mm of c] (d) {D};
+    \node[c,right=7mm of d] (e) {E};
+    \node[c,below right=7mm and 7mm of e] (f) {F};
+    \node[c,right=7mm of f] (g) {G};
+    \draw[ar] (b)--(a); \draw[ar] (c)--(b); \draw[ar] (d)--(c); \draw[ar] (e)--(d);
+    \draw[ar] (f)--(e); \draw[ar] (g)--(f);
+    \node[lab,above=5mm of e] (m) {main}; \draw[ar] (m)--(e);
+    \node[lab,below=5mm of g] (ft) {feature}; \draw[ar] (ft)--(g);
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile]{Branch commands and merging}
+\begin{lstlisting}[language=bash]
+git branch                  # list branches (* = current)
+git switch -c feature       # create a branch AND switch to it
+git switch main             # move to a branch: your files change to match
+git merge feature           # bring feature's commits into the CURRENT branch
+git branch -d feature       # delete a merged branch (-D forces, unmerged!)
+git log --oneline --graph --all
+\end{lstlisting}
+  \begin{itemize}
+    \item \textbf{Fast-forward:} \texttt{main} has not moved, so Git just slides the label forward; no new commit
+    \item \textbf{Three-way merge:} both branches have new commits; Git creates a \textbf{merge commit} with two parents
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Three-way merge}
+  \begin{center}
+  \begin{tikzpicture}[font=\small,
+      c/.style={circle,draw=smk,fill=smk!10,minimum size=7mm,inner sep=0pt,thick},
+      ar/.style={-{Latex[length=2mm]},thick}]
+    \node[c] (a) {A};
+    \node[c,right=8mm of a] (b) {B};
+    \node[c,right=8mm of b] (c) {C};
+    \node[c,right=8mm of c] (x) {X};
+    \node[c,right=22mm of x,fill=smk!40] (m) {M};
+    \node[c,below right=8mm and 8mm of c] (d) {D};
+    \node[c,right=22mm of d] (e) {E};
+    \draw[ar] (b)--(a); \draw[ar] (c)--(b); \draw[ar] (x)--(c);
+    \draw[ar] (d)--(c); \draw[ar] (e)--(d);
+    \draw[ar] (m)--(x); \draw[ar] (m)--(e);
+    \node[above=2mm of m,font=\ttfamily\scriptsize] {main};
+    \node[below=2mm of e,font=\ttfamily\scriptsize] {feature};
+  \end{tikzpicture}
+  \end{center}
+  \medskip
+  \texttt{M} is the \textbf{merge commit}: it has two parents, one from each branch.
+  \medskip
+  \begin{itemize}
+    \item \texttt{git switch} makes your working directory match the branch, so files can appear and disappear as you switch
+    \item If both branches changed \textbf{the same lines}: a merge conflict
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Merge conflicts}
+  A conflict is \textbf{not an error}: Git is saying ``a human needs to decide.''
+\begin{lstlisting}
+<<<<<<< HEAD
+Hello, World!            <- your current branch ("ours")
+=======
+Hi, Git!                 <- the branch being merged in ("theirs")
+>>>>>>> feature-hi
+\end{lstlisting}
+  \begin{enumerate}
+    \item \texttt{git merge <branch>}: Git reports \texttt{CONFLICT} and pauses
+    \item \texttt{git status}: see \emph{Unmerged paths}
+    \item Edit each file; delete all three marker lines
+    \item \texttt{git add <file>}, then \texttt{git commit}
+  \end{enumerate}
+  Want out? \texttt{git merge --abort}. \alert{Never \texttt{git add .} mid-merge}: it can commit the markers.
+\end{frame}
+
+\begin{frame}[fragile]{GitHub and remotes}
+  A \textbf{remote} is a copy of your repository on another machine, usually GitHub; the main one is called \texttt{origin}.
+\begin{lstlisting}[language=bash]
+git remote add origin git@github.com:<you>/git-practice.git
+git push -u origin main    # upload main; -u remembers the link
+git clone <url>            # copy a whole remote repository
+git fetch                  # download only: files stay untouched
+git pull                   # fetch + merge into current branch
+\end{lstlisting}
+  \begin{itemize}
+    \item \textbf{Push rejected?} The remote has commits you do not have: \texttt{git pull}, then push. \alert{Never \texttt{git push --force}} on a shared branch
+    \item Authenticate with an \textbf{SSH key pair}: share the \texttt{.pub} public key, \alert{never the private key}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Pull requests and branch protection}
+  A \textbf{pull request} is a proposal on GitHub: ``please merge my branch into yours.'' People can review the diff, comment line by line, run checks, and approve. Nothing merges until someone clicks \textbf{Merge}.
+  \medskip
+  \begin{center}
+  \begin{tikzpicture}[node distance=4mm, font=\scriptsize,
+      s/.style={draw=smk,rounded corners,fill=smk!10,minimum height=8mm,inner sep=4pt,align=center},
+      ar/.style={-{Latex[length=2mm]},thick}]
+    \node[s] (a) {pull\\main};
+    \node[s,right=of a] (b) {branch};
+    \node[s,right=of b] (c) {commit};
+    \node[s,right=of c] (d) {push};
+    \node[s,right=of d] (e) {open\\PR};
+    \node[s,right=of e] (f) {review \&\\merge};
+    \node[s,right=of f] (g) {pull main,\\delete branch};
+    \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g} \draw[ar] (\x)--(\y);
+  \end{tikzpicture}
+  \end{center}
+  \medskip
+  \textbf{Branch protection} (rulesets) makes GitHub enforce good habits on \texttt{main}: require a PR, require approvals, require status checks, block force pushes, restrict deletions.
+  \smallskip
+
+  \scriptsize On a free plan, rules are only enforced for public repositories.
+\end{frame}
+
+\begin{frame}{Lesson map}
+  \small
+  \begin{tabular}{@{}cll@{}}
+    \toprule
+    \# & Lesson & You will learn \\
+    \midrule
+    1 & Your first repository & \texttt{init}, \texttt{status}, \texttt{add}, \texttt{commit}, the three areas \\
+    2 & History \& ignoring files & \texttt{log}, \texttt{diff}, \texttt{show}, \texttt{.gitignore} \\
+    3 & Undoing things & \texttt{restore}, \texttt{commit --amend}, \texttt{revert}, \texttt{reset}, \texttt{reflog} \\
+    4 & Branches & \texttt{branch}, \texttt{switch}, \texttt{merge} \\
+    5 & Merge conflicts & causing and resolving conflicts \\
+    6 & GitHub \& remotes & \texttt{remote}, \texttt{push}, \texttt{pull}, \texttt{clone}, \texttt{fetch} \\
+    7 & Collaboration \& PRs & forks, pull requests, feature-branch workflow \\
+    8 & Power tools & \texttt{stash}, \texttt{rebase}, tags, \texttt{cherry-pick}, aliases \\
+    \bottomrule
+  \end{tabular}
+  \normalsize
+  \medskip
+
+  Plus a one-page \textbf{cheat sheet} with every command from this part.
+\end{frame}
+
+\begin{frame}[fragile]{How the course works}
+\small
+  \begin{itemize}
+    \item Each lesson: a short concept section, then exercises you type in your own terminal
+    \item \textbf{Type every command yourself}; do not copy-paste blindly. Read the output
+    \item Run \texttt{git status} constantly
+    \item Each lesson ends with ``On your own'' tasks and questions; answers are at the bottom
+    \item All lessons share one practice folder, \texttt{\textasciitilde/git-practice}
+    \item \textbf{Homework:} a broken-on-purpose set in \texttt{homework/}, with hints; answers posted after the deadline
+    \item \textbf{Recording} your terminal is optional (your instructor may ask for it); never type a real password or token while recording
+  \end{itemize}
+  \medskip
+  Before lesson 1:
+\begin{lstlisting}[language=bash]
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{What you should be able to do}
+  After Part 1 you can:
+  \begin{itemize}
+    \item create a repository and make \textbf{small, well-described commits}
+    \item explain the \textbf{three areas} and read \texttt{git status} and \texttt{git diff}
+    \item keep secrets and junk out with \texttt{.gitignore}
+    \item \textbf{undo} mistakes, and know which undo is safe once work is pushed
+    \item create branches, merge them, and \textbf{resolve a merge conflict}
+    \item push to and pull from \textbf{GitHub}, and authenticate with an SSH key
+    \item contribute through a \textbf{pull request}, and protect \texttt{main}
+  \end{itemize}
+  \bigskip
+  \textbf{Golden rules:} read \texttt{git status} before every commit. Never commit secrets. Never rewrite pushed history.
+\end{frame}
+
+\end{document}

@@ -1,0 +1,223 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.arrows,shapes.misc}
+
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{smk}{HTML}{FF8200}
+\setbeamercolor{frametitle}{bg=smk,fg=white}
+\setbeamercolor{progress bar}{fg=smk}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{black!5},
+  frame=single, rulecolor=\color{black!20},
+  breaklines=true, showstringspaces=false, columns=fullflexible
+}
+
+\title{BAES330 Foundations}
+\subtitle{A reproducible workflow, one tool at a time}
+\author{Course introduction}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Why start here?}
+  By the end of the course you will contribute to a \textbf{real research project} and help write
+  the paper. That only works if results can be \textbf{trusted, repeated and handed over}.
+  \medskip
+  \begin{itemize}
+    \item ``Which version of the data did you use?''
+    \item ``Which parameters? Which software versions?''
+    \item ``Can someone else run it, six months from now?''
+  \end{itemize}
+  \bigskip
+  The foundations weeks teach \textbf{one example workflow} that answers these questions.
+  Later you will \textbf{direct an AI coding agent} to do such work; you can only review what
+  you understand.
+\end{frame}
+
+\begin{frame}{The five ingredients}
+  \centering
+  \begin{tikzpicture}[
+      box/.style={rectangle, rounded corners, draw=smk, fill=smk!10, minimum width=3.4cm, minimum height=1.1cm, align=center, font=\small},
+      >={Stealth}]
+    \node[box] (code) {\textbf{Code}\\Git \& GitHub};
+    \node[box, right=0.5cm of code] (data) {\textbf{Data}\\git-annex};
+    \node[box, right=0.5cm of data] (prov) {\textbf{Provenance}\\DataLad};
+    \node[box, below=0.7cm of data] (wf) {\textbf{Workflow}\\Snakemake};
+    \node[box, left=0.5cm of wf] (soft) {\textbf{Software}\\versions, environments};
+    \node[box, right=0.5cm of wf] (fair) {\textbf{Sharing}\\FAIR practices};
+    \draw[->] (code) -- (data);
+    \draw[->] (data) -- (prov);
+    \draw[->] (prov) -- (wf);
+    \draw[->] (soft) -- (wf);
+    \draw[->] (wf) -- (fair);
+  \end{tikzpicture}
+  \medskip
+
+  Parts 1--5 add these ingredients in turn (software environments come with Snakemake). None is enough alone.
+\end{frame}
+
+\begin{frame}{Five parts}
+  \small
+  \begin{tabular}{@{}llp{7.2cm}@{}}
+    \toprule
+    & \textbf{Part} & \textbf{Question it answers} \\
+    \midrule
+    1 & Git \& GitHub & What changed, when, by whom? Can I go back? Can we work together? \\
+    2 & git-annex & Where are my big data files, and are they intact? \\
+    3 & DataLad & How was this result made, from which exact inputs? \\
+    4 & Snakemake & Can the whole analysis re-run itself, and only what is needed? \\
+    5 & FAIR & Can a stranger find, understand, cite and reuse the result? \\
+    \bottomrule
+  \end{tabular}
+  \bigskip
+
+  Each part builds on the one before. Every lesson: a short concept section, then exercises you type yourself.
+\end{frame}
+
+\begin{frame}{Part 1: Git \& GitHub}
+  \textbf{Version your code.}
+  \begin{itemize}
+    \item commits, history, \texttt{.gitignore}
+    \item undoing things safely: \texttt{restore}, \texttt{revert}, \texttt{reset}, \texttt{reflog}
+    \item branches, merge conflicts
+    \item GitHub: remotes, pull requests, branch protection
+  \end{itemize}
+  \medskip
+  \textbf{Habit to build:} commit small, write real messages, never commit secrets.\\
+  \textbf{Homework:} \emph{Rescue mission} and \emph{Pull requests in a pair}.
+\end{frame}
+
+\begin{frame}{Part 2: git-annex}
+  \textbf{Version and distribute your data.}
+  \begin{itemize}
+    \item Git is for small text; sequencing files are big
+    \item git-annex tracks big files and \emph{where copies live}
+    \item \texttt{whereis}, \texttt{get}, \texttt{drop}, checksums, \texttt{fsck}
+    \item how many copies are safe, and why \texttt{drop} may refuse
+  \end{itemize}
+  \medskip
+  \textbf{Habit to build:} always know where the only copy is.\\
+  \textbf{Homework:} \emph{Where is my data?}
+\end{frame}
+
+\begin{frame}{Part 3: DataLad}
+  \textbf{Datasets that record how every result was made.}
+  \begin{itemize}
+    \item built on Git and git-annex (what you learned still applies)
+    \item \texttt{datalad run} records the command with its inputs and outputs; \texttt{rerun} repeats it
+    \item \texttt{clone}, \texttt{get}, \texttt{drop}; nested datasets; sharing
+    \item Lessons 1--3 in class; Lessons 4--6 are self-study
+  \end{itemize}
+  \medskip
+  \textbf{Habit to build:} declare every input.\\
+  \textbf{Homework:} \emph{Re-run or reproduce?}
+\end{frame}
+
+\begin{frame}{Part 4: Snakemake}
+  \textbf{Automate the analysis.}
+  \begin{itemize}
+    \item rules, wildcards, the DAG
+    \item config files, logs, resources
+    \item environments and reports
+    \item Snakemake under \texttt{datalad run}; clusters
+  \end{itemize}
+  \medskip
+  \textbf{Habit to build:} run \texttt{-n} (a dry run) first and read the \emph{reasons}.\\
+  \textbf{Homework:} \emph{Why did it re-run?}
+\end{frame}
+
+\begin{frame}{Part 5: FAIR}
+  \textbf{Make the whole package reusable by people \emph{and} machines.}
+  \begin{itemize}
+    \item metadata: sample sheet and data dictionary, checked by a script
+    \item identifiers, checksums, reference records
+    \item provenance, licenses, citation, publication
+    \item what scripts can check, and what only a person can judge
+  \end{itemize}
+  \medskip
+  \textbf{Deliverable:} a \emph{FAIR requirements block}, instructions that anyone (or any AI agent) can follow.\\
+  \textbf{Homework:} \emph{Review a sample sheet}, \emph{Audit a dataset}.
+\end{frame}
+
+\begin{frame}{How the class works}
+  \begin{itemize}
+    \item \textbf{In class:} the instructor demonstrates; you \textbf{type along}. Bring a laptop with the tools installed.
+    \item \textbf{After class: homework}, a small repository or dataset that is \textbf{broken on purpose}.
+          You diagnose and fix it. Hints are hidden at the end; try before you peek.
+          Answers are posted after the deadline.
+    \item \textbf{Reading at home} for a few lessons; bring questions to class.
+    \item \textbf{Recording} your terminal with \texttt{asciinema} is \textbf{optional}
+          (see \texttt{RECORDING.md}).
+    \item There is \textbf{no exam}: the homework shows what you can do.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{The course repository}
+\begin{lstlisting}[language=bash]
+git clone git@github.com:gaushi/BAES330-foundations.git
+cd BAES330-foundations
+ls
+# 01_git  02_git-annex  03_datalad  04_snakemake  05_fair
+# homework  slides  tools  RECORDING.md
+\end{lstlisting}
+  \begin{itemize}
+    \item Each \texttt{0N\_*} folder has a \texttt{README.md}, the lessons, a cheat sheet and slides.
+    \item Every lesson ends with \emph{On your own} tasks and hidden answers.
+    \item Practice folders are created in your home directory: you can delete them without harm
+          (git-annex files are read-only: \texttt{chmod -R u+w} first).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Before the first class}
+  \begin{enumerate}
+    \item Install \textbf{Git} and check \texttt{git --version}.
+    \item Create a \textbf{GitHub} account and set up an SSH key (Part 1 explains how).
+    \item Python 3 is needed for several exercises.
+    \item The other tools (git-annex, DataLad, Snakemake) are installed when we reach them.
+  \end{enumerate}
+  \bigskip
+  Stuck on Windows? Use \textbf{WSL2} (Ubuntu). Ask early: install problems are normal and easy to fix together.
+\end{frame}
+
+\begin{frame}{Where this leads}
+  \centering
+  \begin{tikzpicture}[
+      stp/.style={rectangle, rounded corners, draw=smk, fill=smk!10, minimum height=1.3cm, minimum width=2.3cm, align=center, font=\scriptsize},
+      >={Stealth}]
+    \node[stp, fill=smk!35] (a) {Foundations\\(this course part)};
+    \node[stp, right=0.45cm of a] (b) {Tools: HPC,\\AI coding agent};
+    \node[stp, right=0.45cm of b] (c) {Agentic\\engineering};
+    \node[stp, right=0.45cm of c] (d) {Real\\research project};
+    \node[stp, right=0.45cm of d] (e) {Writing\\the paper};
+    \foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[->] (\x) -- (\y);
+  \end{tikzpicture}
+  \bigskip
+
+  \raggedright
+  The foundations are the \textbf{checklist you will hold the AI agent to}: is it in Git? Are inputs declared?
+  Does it re-run? Is it documented? Could a stranger reuse it?
+\end{frame}
+
+\begin{frame}{Questions for you, in the first week}
+  \begin{itemize}
+    \item Have you used Git or GitHub before? A cluster? A workflow manager?
+    \item What operating system is your laptop?
+    \item What would make a result in your own field \textbf{hard} to reproduce?
+  \end{itemize}
+  \bigskip
+  \centering\large Let's start with Part 1: Git \& GitHub.
+\end{frame}
+
+\end{document}
