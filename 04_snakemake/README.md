@@ -154,4 +154,4 @@ These lessons were written against **Snakemake 9.x**. Most things work on 8.x to
   Lesson 5 starts a fresh DataLad dataset, `~/snakemake-project`.
 - **Always do a dry run (`-n`) first** — it's free and shows exactly what would happen.
 - Each lesson ends with *On your own* tasks and *Questions*; answers are hidden at the bottom.
-- **Recording** your terminal is optional: see [RECORDING.md](RECORDING.md).
+- **Recording** your terminal is optional: see [RECORDING.md](../RECORDING.md).

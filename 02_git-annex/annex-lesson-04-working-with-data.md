@@ -233,4 +233,4 @@ ordinary files again.)*
 </details>
 
 **Previous:** [Lesson 3](annex-lesson-03-storage-and-integrity.md) · 🎉 **Course complete!**
-See the [cheat sheet](annex-cheatsheet.md). Next up: the [DataLad course](../datalad/README.md).
+See the [cheat sheet](annex-cheatsheet.md). Next up: the [DataLad course](../03_datalad/README.md).

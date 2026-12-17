@@ -19,7 +19,7 @@ concept section followed by exercises you type in your own terminal.
 
 ## Homework
 
-After the lessons there is a broken-on-purpose [homework](homework/README.md) for Git, git-annex and DataLad, with hints.
+After the lessons there is a broken-on-purpose [homework](../homework/README.md) for Git, git-annex and DataLad, with hints.
 Your instructor posts the answers after the deadline.
 
 ## Before you start
@@ -50,7 +50,7 @@ Your instructor posts the answers after the deadline.
 ## Record your terminal (optional)
 
 Recording is **optional** (your instructor may ask for it). Install, the secrets warning and
-`tools/check_cast.py` are described in **[RECORDING.md](RECORDING.md)**. Short version:
+`tools/check_cast.py` are described in **[RECORDING.md](../RECORDING.md)**. Short version:
 
 ```bash
 asciinema rec <lastname>_git_L01.cast -t "Git Lesson 1" -i 2    # -i 2 trims pauses > 2 s
@@ -62,5 +62,5 @@ python3 tools/check_cast.py <lastname>_git_L01.cast --expect "git init"
 
 ## Related course
 
-- [**git-annex for Bioinformatics**](git-annex/README.md) — managing large sequencing and reference files with Git (introduction + 4 lessons + cheat sheet). Take it after Lesson 6 or later.
-- [**DataLad for Genomics**](datalad/README.md) — datasets, provenance (`datalad run`), nested datasets and sharing, built on Git + git-annex (introduction + 6 lessons + cheat sheet). Take it after the git-annex course.
+- [**git-annex for Bioinformatics**](../02_git-annex/README.md) — managing large sequencing and reference files with Git (introduction + 4 lessons + cheat sheet). Take it after Lesson 6 or later.
+- [**DataLad for Genomics**](../03_datalad/README.md) — datasets, provenance (`datalad run`), nested datasets and sharing, built on Git + git-annex (introduction + 6 lessons + cheat sheet). Take it after the git-annex course.

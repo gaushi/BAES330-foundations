@@ -5,7 +5,7 @@ BAM/CRAM, VCF, reference genomes, indices, and every other multi-gigabyte file i
 bioinformatics project.
 
 Every lesson has a short concept section followed by exercises you type in your own
-terminal, in the same style as the [Git & GitHub course](../README.md).
+terminal, in the same style as the [Git & GitHub course](../01_git/README.md).
 
 > **Prerequisite:** the Git course, at least Lessons 1–6 (commits, branches, remotes).
 > git-annex *extends* Git — you'll use all the same commands, plus `git annex …`.
@@ -99,7 +99,7 @@ git-annex keeps **Git for the small stuff** and adds a layer that tracks big fil
 | **Git LFS** | One central LFS server | Easy, GitHub-integrated | Needs server support & quota; single central store; no "where's my copy?" tracking |
 | **DVC** | Cloud/remote cache | Pipeline definitions, Python-friendly | Tied to its own pipeline model; one cache remote at a time is typical |
 | **git-annex** | Any number of storage back-ends | Most flexible: multi-location, checksums, partial checkouts, offline, encryption | Steeper learning curve; symlinks need care on Windows; not a workflow engine |
-| **DataLad** | Uses git-annex underneath | Adds datasets, nesting, and provenance (`datalad run`) — popular in neuroimaging | An extra layer on top of what you'll learn here — see the [DataLad course](../datalad/README.md) |
+| **DataLad** | Uses git-annex underneath | Adds datasets, nesting, and provenance (`datalad run`) — popular in neuroimaging | An extra layer on top of what you'll learn here — see the [DataLad course](../03_datalad/README.md) |
 
 git-annex is **not** a pipeline manager. Pair it with **Snakemake** or **Nextflow**: they
 decide *what to compute*; git-annex decides *where the data lives and what version it is*.
@@ -139,7 +139,7 @@ sample1.fastq -> ../.git/annex/objects/2q/P0/SHA256E-s3213890--a77f60…/SHA256E
    Install options: `sudo apt install git-annex`, `conda install -c conda-forge git-annex`,
    `brew install git-annex`, or a standalone build from <https://git-annex.branchable.com/install/>.
 2. **Git must be configured** (`user.name`, `user.email`) — see the [Git course
-   README](../README.md).
+   README](../01_git/README.md).
 3. Use a filesystem that supports symlinks (any Linux/macOS disk). Some HPC parallel
    filesystems handle many small symlinks slowly — keep annex repos per-project, not one
    giant repo for everything.

@@ -4,8 +4,8 @@ A practical introduction to **DataLad**: version control for *datasets* — code
 and the **record of how every result was made** — built on Git and git-annex.
 
 Every lesson has a short concept section followed by exercises you type in your own
-terminal, in the same style as the [Git & GitHub course](../README.md) and the
-[git-annex course](../git-annex/README.md).
+terminal, in the same style as the [Git & GitHub course](../01_git/README.md) and the
+[git-annex course](../02_git-annex/README.md).
 
 > **In class:** Lessons 1–3 are taught in class. Lessons 4–6 are **self-study**: read the lesson, do the exercises,
 > then complete the short task your instructor sets. Recording is optional: see [RECORDING.md](../RECORDING.md).
@@ -109,7 +109,7 @@ DataLad adds three things on top of Git + git-annex:
    ```
    Optional for Lesson 6: `pip install datalad-container`.
 2. **Git must be configured** (`user.name`, `user.email`) — see the [Git course
-   README](../README.md).
+   README](../01_git/README.md).
 3. Use a filesystem that supports symlinks (any Linux/macOS disk).
 
 ## How to work through the lessons

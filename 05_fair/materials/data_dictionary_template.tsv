@@ -1,0 +1,4 @@
+name	description	type	required	unit	allowed_values	pattern	standard
+sample_id	Unique label of the sample within this dataset; used in file names	string	yes			[A-Za-z0-9_]+	local identifier
+biosample_accession	INSDC BioSample accession once the sample is registered; empty until then	string	no			SAM[NEA][0-9]+	INSDC BioSample
+organism	Scientific name of the organism	string	yes				NCBI Taxonomy scientific name

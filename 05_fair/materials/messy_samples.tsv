@@ -1,0 +1,7 @@
+Sample ID	Organism	Strain	Collected	Medium	Condition	Library	Platform	R1	R2	Notes
+S01	E. coli	MG1655	2024-03-05	LB	control	WGS	Illumina	S01_R1.fastq.gz	S01_R2.fastq.gz	
+S02	Escherichia coli	MG1655	05/03/2024	LB	Control	wgs	illumina HiSeq	S02_R1.fastq.gz	S02_R2.fastq.gz	date = 5 March
+S 03	e coli	mg1655	March 5 2024	M9	heat shock	whole genome	ILLUMINA	S03_R1.fastq.gz	S03_R2.fastq.gz	
+S04	Escherichia coli	MG1655	2024-03-06	LB	control	WGS	ILLUMINA	S04_R1.fastq.gz		R2 lost?
+S05	Escherichia coli	MG1655	2024-3-6	M9	heat_shock	WGS	ILLUMINA	S05_R1.fastq.gz	S05_R2.fastq.gz	
+S06	Escherichia coli	MG1655	NA	M9	heat_shock	WGS	NovaSeq	S06_R1.fastq.gz	S06_R2.fastq.gz	see lab book p.14
