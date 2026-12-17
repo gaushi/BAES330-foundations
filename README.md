@@ -17,6 +17,11 @@ concept section followed by exercises you type in your own terminal.
 | 8 | [Power tools](lesson-08-extras.md) | `stash`, `rebase`, tags, `cherry-pick`, aliases |
 | ⭐ | [Cheat sheet](git-cheatsheet.md) | every command from the course on one page |
 
+## Homework
+
+After the lessons there is a broken-on-purpose [homework](homework/README.md) for Git, git-annex and DataLad, with hints.
+Your instructor posts the answers after the deadline.
+
 ## Before you start
 
 1. **Install Git** and check it works:
