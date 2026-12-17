@@ -41,7 +41,7 @@
     \textbf{12 min} & You: who you are and why you are here \\
     \textbf{8 min} & Expectations: grading, AI, house rules \\
     \textbf{5 min} & Set-up check \\
-    \textbf{8 min} & Why Git? A short history, and the three areas \\
+    \textbf{8 min} & Why Git? A short history, the three areas, and \texttt{.git} \\
     \textbf{20 min} & \textbf{Activity: your first repository} (Lesson 1) \\
     \textbf{5 min} & Demo: keeping credentials out (\texttt{.gitignore}) \\
     \textbf{5 min} & Questions and what to do at home \\
@@ -179,6 +179,20 @@ git config --global core.editor "nano"
   \textbf{Why a staging area?} You edited 5 files but only 2 belong to the same bug fix: stage just those 2 and commit them together.
   Each commit then represents one clean change, which makes history easy to read and undo.
 \end{frame}
+
+\begin{frame}[fragile]{What is \texttt{.git}?}
+  \texttt{git init} creates one hidden folder inside your project. \textbf{That folder is the repository.}
+\begin{lstlisting}[language=bash]
+ls -a      # -a shows hidden files: .git appears
+ls .git    # objects/  refs/  HEAD  index  config
+\end{lstlisting}
+  \begin{itemize}
+    \item It holds \textbf{everything}: commits, branches, the staging area and settings. Your other files are just the working directory
+    \item \textbf{Do not edit it by hand.} Delete \texttt{.git} and the history is gone (your files stay)
+    \item Copy a folder with its \texttt{.git} and you copy the \textbf{whole history}
+  \end{itemize}
+\end{frame}
+
 
 \begin{frame}[fragile]{Activity 1a: create a repository}
 \begin{lstlisting}[language=bash]

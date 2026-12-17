@@ -125,6 +125,20 @@ analysis_v2_REALLYFINAL.R
   Each commit then represents one clean change, which makes history easy to read and undo.
 \end{frame}
 
+\begin{frame}[fragile]{What is \texttt{.git}?}
+  \texttt{git init} creates one hidden folder inside your project. \textbf{That folder is the repository.}
+\begin{lstlisting}[language=bash]
+ls -a      # -a shows hidden files: .git appears
+ls .git    # objects/  refs/  HEAD  index  config
+\end{lstlisting}
+  \begin{itemize}
+    \item It holds \textbf{everything}: commits, branches, the staging area and settings. Your other files are just the working directory
+    \item \textbf{Do not edit it by hand.} Delete \texttt{.git} and the history is gone (your files stay)
+    \item Copy a folder with its \texttt{.git} and you copy the \textbf{whole history}
+  \end{itemize}
+\end{frame}
+
+
 \begin{frame}{The life of a file}
   \begin{center}
   \begin{tikzpicture}[node distance=9mm, font=\small,
@@ -258,6 +272,39 @@ echo "*.log" >> .gitignore   # >> appends; a single > would erase the .env line!
 git reset --soft HEAD~1    # undo the commit, keep its changes staged
 \end{lstlisting}
 \end{frame}
+
+\begin{frame}{Where do the changes go? \texttt{soft}, \texttt{mixed}, \texttt{hard}}
+  \centering\scriptsize
+  \begin{tikzpicture}[font=\scriptsize,
+      h/.style={font=\bfseries\small,align=center},
+      b/.style={rounded corners,draw=black!50,minimum width=3.9cm,minimum height=0.95cm,align=center,inner sep=2pt},
+      keep/.style={b,fill=green!25},lose/.style={b,fill=red!22},same/.style={b,fill=black!7},
+      m/.style={font=\ttfamily\small\bfseries,anchor=east}]
+    \node[h] at (3.0,0.9) {Repository\\[-1pt]\scriptsize (branch label)};
+    \node[h] at (7.1,0.9) {Staging area};
+    \node[h] at (11.2,0.9) {Working directory\\[-1pt]\scriptsize (your files)};
+    \node[m] at (0.8,-0.2) {--soft};
+    \node[same] at (3.0,-0.2) {\texttt{main} moves back one commit};
+    \node[keep] at (7.1,-0.2) {last commit's changes\\\textbf{staged}};
+    \node[keep] at (11.2,-0.2) {changes \textbf{still in your files}};
+    \node[m] at (0.8,-1.4) {--mixed};
+    \node[same] at (3.0,-1.4) {\texttt{main} moves back one commit};
+    \node[lose] at (7.1,-1.4) {\textbf{emptied}\\(matches the older commit)};
+    \node[keep] at (11.2,-1.4) {changes \textbf{still in your files}};
+    \node[m] at (0.8,-2.6) {--hard};
+    \node[same] at (3.0,-2.6) {\texttt{main} moves back one commit};
+    \node[lose] at (7.1,-2.6) {\textbf{emptied}\\(matches the older commit)};
+    \node[lose] at (11.2,-2.6) {files reset to the older commit:\\changes \textbf{deleted from disk}};
+  \end{tikzpicture}
+
+  \medskip
+  \colorbox{green!25}{\strut\ green: the changes survive\ }\quad
+  \colorbox{red!22}{\strut\ red: the changes are gone from there\ }
+  \medskip
+
+  \normalsize \textbf{The commit itself is not erased}: it stays in \texttt{.git}, just not on any branch (next slides).
+\end{frame}
+
 
 \begin{frame}{Undo safety net and common mistakes}
   \textbf{\texttt{git reflog}} is a private log of where \texttt{HEAD} has recently pointed, including commits you ``deleted'' with \texttt{reset}. If you lose something that was committed, reflog usually gets it back.

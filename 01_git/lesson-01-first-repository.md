@@ -41,6 +41,22 @@ Every change moves through three places:
 to the same bug fix. You stage just those 2 and commit them together. Each commit then
 represents **one clean, meaningful change** — which makes history easy to read and undo.
 
+### What is `.git`?
+
+`git init` creates one hidden folder, `.git`, inside your project. **That folder *is* the
+repository**: every commit, every branch, the staging area and the settings live inside it.
+Everything else in the project folder is just your working directory.
+
+```bash
+ls -a      # -a shows hidden files: you will see .git
+ls .git    # objects/ (commits and file contents), refs/ (branches), HEAD, index, config
+```
+
+- **Don't edit it by hand**, and don't copy files into it. Git manages it for you.
+- **Delete `.git` and you lose the history**: your files stay, but the project is no longer a repository.
+- Because the whole history is inside, **copying a project folder with its `.git`** copies the full history.
+- Never create a repository inside another repository (a second `.git` under the first).
+
 ## 3. The core commands
 
 | Command | What it does |

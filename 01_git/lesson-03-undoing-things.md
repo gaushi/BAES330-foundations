@@ -32,6 +32,16 @@ a leaked credential.
 | `--mixed` *(default)* | In your files, **unstaged** | Re-pick what to stage |
 | `--hard` | **Deleted** ⚠️ | Throw away work completely |
 
+```
+                      Repository       Staging area       Working directory
+  --soft   (HEAD~1)   moved back       changes STAGED     changes in your files
+  --mixed  (HEAD~1)   moved back       emptied            changes in your files
+  --hard   (HEAD~1)   moved back       emptied            changes DELETED from disk
+```
+
+In every mode the branch label moves back. The "removed" commit is **not erased**: it stays
+in `.git`, just not on any branch, and `git reflog` still lists it.
+
 Handy shorthand: `HEAD~1` = "one commit before where I am", `HEAD~2` = two before, etc.
 
 ## 3. The golden rule
@@ -81,6 +91,11 @@ git ls-files                       # credentials.txt must NOT be listed
 git log --oneline --all -- credentials.txt   # no output = no commit contains it
 ```
 
+> 📝 `secrets.txt` stays on your disk: it is untracked and now ignored, which is what we
+> want. The abandoned commit that contained it is still in `git reflog` for a while. That is
+> harmless on your own machine, but it is one more reason a credential that was **pushed**
+> must be treated as compromised.
+
 > 💡 If a credential was already **pushed**, treat it as compromised: **change the password
 > or key first**, then clean up the repository.
 
@@ -110,6 +125,7 @@ git log --oneline                  # still one commit, fixed message — and a N
 echo "This line breaks everything" >> notes.md
 git commit -am "Add broken line"   # -a = automatically stage all tracked, modified files
 git revert HEAD                    # an editor opens with a message — save and quit
+                                   # (vim: type :wq · nano: Ctrl+O, Enter, Ctrl+X · or use: git revert --no-edit HEAD)
 git log --oneline                  # both commits remain; the revert cancels the first
 cat notes.md                       # the broken line is gone
 ```
@@ -121,8 +137,13 @@ echo "temporary experiment" > temp.md
 git add temp.md && git commit -m "Temporary experiment"
 git reset --hard HEAD~1
 ls                                 # temp.md is gone from disk too!
-git reflog                         # ...or is it?
+git reflog                         # ...or is it? Note the hash next to "Temporary experiment"
+git reset --hard <that-hash>       # temp.md is back
 ```
+
+`temp.md` is not gone: `--hard` moved the branch label and rewrote your files, but the
+commit itself is still stored in `.git`. The reflog remembers its hash (for about 30
+days by default). Only **committed** work can be recovered this way.
 
 ### On your own
 

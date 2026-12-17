@@ -106,6 +106,39 @@ git reset --soft HEAD~1    # undo the commit, keep its changes staged
 \end{lstlisting}
 \end{frame}
 
+\begin{frame}{Where do the changes go? \texttt{soft}, \texttt{mixed}, \texttt{hard}}
+  \centering\scriptsize
+  \begin{tikzpicture}[font=\scriptsize,
+      h/.style={font=\bfseries\small,align=center},
+      b/.style={rounded corners,draw=black!50,minimum width=3.9cm,minimum height=0.95cm,align=center,inner sep=2pt},
+      keep/.style={b,fill=green!25},lose/.style={b,fill=red!22},same/.style={b,fill=black!7},
+      m/.style={font=\ttfamily\small\bfseries,anchor=east}]
+    \node[h] at (3.0,0.9) {Repository\\[-1pt]\scriptsize (branch label)};
+    \node[h] at (7.1,0.9) {Staging area};
+    \node[h] at (11.2,0.9) {Working directory\\[-1pt]\scriptsize (your files)};
+    \node[m] at (0.8,-0.2) {--soft};
+    \node[same] at (3.0,-0.2) {\texttt{main} moves back one commit};
+    \node[keep] at (7.1,-0.2) {last commit's changes\\\textbf{staged}};
+    \node[keep] at (11.2,-0.2) {changes \textbf{still in your files}};
+    \node[m] at (0.8,-1.4) {--mixed};
+    \node[same] at (3.0,-1.4) {\texttt{main} moves back one commit};
+    \node[lose] at (7.1,-1.4) {\textbf{emptied}\\(matches the older commit)};
+    \node[keep] at (11.2,-1.4) {changes \textbf{still in your files}};
+    \node[m] at (0.8,-2.6) {--hard};
+    \node[same] at (3.0,-2.6) {\texttt{main} moves back one commit};
+    \node[lose] at (7.1,-2.6) {\textbf{emptied}\\(matches the older commit)};
+    \node[lose] at (11.2,-2.6) {files reset to the older commit:\\changes \textbf{deleted from disk}};
+  \end{tikzpicture}
+
+  \medskip
+  \colorbox{green!25}{\strut\ green: the changes survive\ }\quad
+  \colorbox{red!22}{\strut\ red: the changes are gone from there\ }
+  \medskip
+
+  \normalsize \textbf{The commit itself is not erased}: it stays in \texttt{.git}, just not on any branch (next slides).
+\end{frame}
+
+
 \begin{frame}[fragile]{Activity 3a: the leaked credential}
   First the accident (\texttt{cd \textasciitilde/git-practice}):
 \begin{lstlisting}[language=bash]
@@ -170,6 +203,32 @@ ls
 git reflog
 \end{lstlisting}
   \textbf{Discuss:} \texttt{temp.md} is gone from disk. How could you get it back? (Next slide.)
+\end{frame}
+
+\begin{frame}[fragile]{Where did \texttt{temp.md} go?}
+  \centering
+  \begin{tikzpicture}[font=\small,
+      c/.style={circle,draw=smk,fill=smk!10,minimum size=8mm,inner sep=0pt,thick},
+      g/.style={circle,draw=black!50,dashed,fill=black!5,minimum size=8mm,inner sep=0pt,thick},
+      ar/.style={-{Latex[length=2mm]},thick},
+      lab/.style={draw,rounded corners,fill=black!5,inner sep=3pt,font=\ttfamily\scriptsize}]
+    \node[c] (a) {A};
+    \node[c,right=9mm of a] (b) {B};
+    \node[g,right=9mm of b] (t) {T};
+    \draw[ar] (b)--(a); \draw[ar,dashed] (t)--(b);
+    \node[lab,above=4mm of b] (m) {main (HEAD)}; \draw[ar] (m)--(b);
+    \node[right=3mm of t,align=left,font=\scriptsize] {\textbf{T} = ``Temporary experiment''\\no branch points at it, but it is still in \texttt{.git}};
+  \end{tikzpicture}
+  \medskip
+\begin{lstlisting}[language=bash]
+git reflog                      # find T's hash, e.g. 1b107ab
+git reset --hard 1b107ab        # main jumps to T: temp.md is back
+\end{lstlisting}
+  \begin{itemize}
+    \item \texttt{--hard} moved the \textbf{label} and rewrote your files; it did not delete the commit object
+    \item Git keeps unreferenced commits for weeks (about 30 days in the reflog by default), then cleans them up
+    \item Only \textbf{committed} work is recoverable. An edit that was never committed is gone for good
+  \end{itemize}
 \end{frame}
 
 \begin{frame}{Undo safety net and common mistakes}
