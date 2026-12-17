@@ -163,6 +163,9 @@ git commit -m "Add key rotation reminder and ignore credentials"
 git log --oneline --all -- credentials.txt
 \end{lstlisting}
   \textbf{Discuss:} Why \texttt{--soft}? What would \texttt{--hard} have deleted? (\texttt{credentials.txt} stays on disk: it is untracked and ignored now.)
+  \medskip
+
+  The abandoned commit is still in \texttt{.git} (see \texttt{git reflog}), but it is local only: \texttt{git push} never sends it.
 \end{frame}
 
 \begin{frame}[fragile]{Activity 3c: discard an edit, fix a message}
