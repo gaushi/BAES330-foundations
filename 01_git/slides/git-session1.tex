@@ -41,7 +41,7 @@
     \textbf{12 min} & You: who you are and why you are here \\
     \textbf{8 min} & Expectations: grading, AI, house rules \\
     \textbf{5 min} & Set-up check \\
-    \textbf{5 min} & A short history of Git, and the three areas \\
+    \textbf{8 min} & Why Git? A short history, and the three areas \\
     \textbf{20 min} & \textbf{Activity: your first repository} (Lesson 1) \\
     \textbf{5 min} & Demo: keeping secrets out (\texttt{.gitignore}) \\
     \textbf{5 min} & Questions and what to do at home \\
@@ -85,6 +85,39 @@
     \item \textbf{Respect and care:} courtesy, protect passwords and data, the cluster is shared
     \item \textbf{Help:} Wednesdays by appointment, ANR 361, or email. Full details are in the syllabus on Canvas
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Why start with Git?}
+  \small
+  Everything else in this course is built on it:
+  \begin{itemize}
+    \item \textbf{Reproducibility needs history.} To repeat a result you must know \textbf{exactly which code and data} produced it, and Git records that
+    \item \textbf{git-annex, DataLad and Snakemake} all sit on top of Git: they cannot work without it
+    \item \textbf{Agents change your code.} To trust an AI agent you must be able to \textbf{review every change} and \textbf{undo} a bad one. That is Git
+    \item \textbf{Teams need it.} In the project, several people edit the same code and data. Git and GitHub are how we combine the work without losing any of it
+    \item \textbf{It is the common language} of bioinformatics: most tools and papers publish their code on GitHub
+  \end{itemize}
+  \medskip
+  Today we learn the first half: \textbf{making and reading a history}.
+\end{frame}
+
+\begin{frame}[fragile]{Why version control?}
+\small
+\begin{lstlisting}
+analysis.R
+analysis_v2.R
+analysis_v2_final.R
+analysis_v2_REALLYFINAL.R
+\end{lstlisting}
+  Git records snapshots of a folder over time, so you can
+  \begin{itemize}
+    \item see \textbf{what} changed, \textbf{when}, and \textbf{who} changed it
+    \item \textbf{go back} to any earlier version if something breaks
+    \item try new ideas in parallel (\textbf{branches}) without touching working code
+    \item \textbf{collaborate} with other people (via GitHub)
+  \end{itemize}
+  \medskip
+  \textbf{Git $\neq$ GitHub.} Git runs on your computer; GitHub is a website that hosts Git repositories so people can share them.
 \end{frame}
 
 \begin{frame}[fragile]{Activity 0: check your set-up}

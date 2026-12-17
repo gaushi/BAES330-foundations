@@ -20,7 +20,7 @@ concept section followed by exercises you type in your own terminal.
 ## Slides
 
 - [`slides/git-intro.pdf`](slides/git-intro.pdf): the whole of Part 1 (23 slides).
-- [`slides/git-session1.pdf`](slides/git-session1.pdf): Session 1 only: the first-day introduction, then the Lesson 1 activities and a short `.gitignore` demo (18 slides; the "On your own" tasks are in the lesson files; Lesson 2 is read at home).
+- [`slides/git-session1.pdf`](slides/git-session1.pdf): Session 1 only: the first-day introduction, then the Lesson 1 activities and a short `.gitignore` demo (20 slides; the "On your own" tasks are in the lesson files; Lesson 2 is read at home).
 
 ## Homework
 
