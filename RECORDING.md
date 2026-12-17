@@ -28,14 +28,14 @@ asciinema play <lastname>_<lesson>.cast         # replay (Space = pause, -s 2 = 
 - **Keep your mistakes in.** They are the most useful part. To continue later: `asciinema rec --append <file>.cast`.
 - **Do not** run `asciinema upload`: it publishes the recording on the public internet.
 
-## 3. What is recorded: secrets
+## 3. What is recorded: credentials
 
-Everything that appears **on screen** is in the file, including each command you type. If a secret shows on
+Everything that appears **on screen** is in the file, including each command you type. If a credential shows on
 your screen, it is in the recording.
 
 - Never type a real password or token **on a command line** while recording.
-- Never `cat` a file with a real secret (`~/.ssh/id_*`, `.env` with real values).
-- Exercises about "leaked secrets" use **fake** ones. Use fake ones.
+- Never `cat` a file with a real credential (`~/.ssh/id_*`, `.env` with real values).
+- Exercises about "leaked credentials" use **fake** ones. Use fake ones.
 
 ## 4. Check a recording
 
@@ -43,7 +43,7 @@ your screen, it is in the recording.
 python3 tools/check_cast.py <file>.cast --expect "git commit"
 ```
 It prints the length, warns about anything that looks like a **password or token**, and checks that the
-commands you named with `--expect` appear. For lessons that use fake secrets on purpose, add `--allow-fake-secrets`.
+commands you named with `--expect` appear. For lessons that use fake credentials on purpose, add `--allow-fake-secrets`.
 This is a self-check, not a grade.
 
 ## 5. Submitting (only if your instructor asks)

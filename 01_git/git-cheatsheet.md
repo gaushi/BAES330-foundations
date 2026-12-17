@@ -20,7 +20,7 @@ git commit -m "Message"     # save the snapshot
 git log --oneline --graph --all
 git show <hash>
 ```
-`.gitignore` → list files Git should never track (secrets, logs, build output).
+`.gitignore` → list files Git should never track (credentials, logs, build output).
 
 ## Undo (Lesson 3)
 | I want to… | Command |
@@ -68,7 +68,7 @@ git config --global alias.lg "log --oneline --graph --all --decorate"
 
 ## Golden rules
 1. **Read `git status` before every commit.**
-2. **Never commit secrets.** If you do, rewrite history *before* pushing — after pushing, change the secret.
+2. **Never commit credentials.** If you do, rewrite history *before* pushing — after pushing, change the credential.
 3. **Never rewrite pushed history** (`reset`, `--amend`, `rebase`, `--force`). Use `revert`.
 4. **Commit small and often** — committed work can almost always be recovered.
 5. **Pull before you push.** On GitHub: merge first, *then* pull.

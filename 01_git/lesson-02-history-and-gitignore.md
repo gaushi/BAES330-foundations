@@ -1,7 +1,7 @@
 # Lesson 2 — History & Ignoring Files
 
 **Goal:** explore your project's history, see exactly what changed, and keep unwanted
-files (secrets, logs) out of Git.
+files (credentials, logs) out of Git.
 
 **Commands:** `git log` · `git show` · `git diff` · `git diff --staged` · `.gitignore`
 
@@ -49,7 +49,7 @@ In the output, lines starting with `+` were **added** and lines starting with `-
 
 Some files must **never** be committed:
 
-- secrets: `.env`, API keys, passwords
+- credentials: `.env`, API keys, passwords
 - logs: `*.log`
 - generated stuff: `build/`, `node_modules/`, `__pycache__/`
 
@@ -106,13 +106,13 @@ cat .gitignore              # must show BOTH lines
 git status                  # what happened to .env and app.log?
 git add .gitignore
 git diff --staged           # confirm: only .gitignore is going in
-git commit -m "Add gitignore for secrets and logs"
+git commit -m "Add gitignore for credentials and logs"
 ```
 
 > ⚠️ **Real-world trap:** if you use `>` instead of `>>` on the second line, `.gitignore`
 > ends up containing only `*.log`, `.env` stays visible, and it's easy to commit your
-> secret by accident. Always read `git status` and `git diff --staged` before committing.
-> Accidentally leaked secrets on GitHub are found by bots within minutes.
+> credential by accident. Always read `git status` and `git diff --staged` before committing.
+> Accidentally leaked credentials on GitHub are found by bots within minutes.
 
 ### On your own
 
@@ -138,7 +138,7 @@ git commit -m "Add gitignore for secrets and logs"
    are identical — the change has moved into staging, which is why `git diff --staged`
    shows it.
 2. `.gitignore` contains *project rules* that everyone cloning the repo should share.
-   `.env` contains *your* secrets, which must never be shared.
+   `.env` contains *your* credentials, which must never be shared.
 3. `git add` stages a **snapshot of the file at that moment**. Edits made afterwards are
    not included until you `git add` again — so one file can have a staged version and a
    newer unstaged version at the same time.

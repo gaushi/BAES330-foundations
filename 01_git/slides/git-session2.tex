@@ -59,7 +59,7 @@
 
 \begin{frame}{Why learn to undo?}
   \begin{itemize}
-    \item Everyone makes mistakes: a typo in a message, a file staged by accident, a secret committed
+    \item Everyone makes mistakes: a typo in a message, a file staged by accident, a credential committed
     \item The right fix depends on \textbf{where the mistake is}: unsaved edit, staged, committed, or already pushed
     \item Today: pick the right tool, and know which ones \textbf{rewrite history}
   \end{itemize}
@@ -106,30 +106,30 @@ git reset --soft HEAD~1    # undo the commit, keep its changes staged
 \end{lstlisting}
 \end{frame}
 
-\begin{frame}[fragile]{Activity 3a: the leaked secret}
+\begin{frame}[fragile]{Activity 3a: the leaked credential}
   First the accident (\texttt{cd \textasciitilde/git-practice}):
 \begin{lstlisting}[language=bash]
-echo "api_key=abc123" > secrets.txt
+echo "api_key=abc123" > credentials.txt
 echo "Remember to rotate keys" >> notes.md
 git add .
 git commit -m "Update notes"
 git show --stat HEAD
 \end{lstlisting}
-  \textbf{Discuss:} Which files are in the commit? Why did \texttt{git add .} include the secret?
+  \textbf{Discuss:} Which files are in the commit? Why did \texttt{git add .} include the credential?
 \end{frame}
 
 \begin{frame}[fragile]{Activity 3b: the fix (before pushing)}
 \begin{lstlisting}[language=bash]
 git reset --soft HEAD~1
 git status
-git restore --staged secrets.txt
-echo "secrets.txt" >> .gitignore
+git restore --staged credentials.txt
+echo "credentials.txt" >> .gitignore
 git add .gitignore
 git diff --staged
-git commit -m "Add key rotation reminder and ignore secrets"
-git log --oneline --all -- secrets.txt
+git commit -m "Add key rotation reminder and ignore credentials"
+git log --oneline --all -- credentials.txt
 \end{lstlisting}
-  \textbf{Discuss:} Why \texttt{--soft}? What would \texttt{--hard} have deleted? (\texttt{secrets.txt} stays on disk: it is untracked and ignored now.)
+  \textbf{Discuss:} Why \texttt{--soft}? What would \texttt{--hard} have deleted? (\texttt{credentials.txt} stays on disk: it is untracked and ignored now.)
 \end{frame}
 
 \begin{frame}[fragile]{Activity 3c: discard an edit, fix a message}
@@ -313,7 +313,7 @@ git log --oneline --graph --all
   A teammate left you a broken repository. Three things are wrong; \textbf{do not delete it and start over}.
   \begin{enumerate}
     \item \textbf{Find the lost work} after a \texttt{git reset --hard} (hint: \texttt{git reflog})
-    \item \textbf{A secret is in the history}: stop tracking it, and write in \texttt{RESCUE.md} what else must be done
+    \item \textbf{A credential is in the history}: stop tracking it, and write in \texttt{RESCUE.md} what else must be done
     \item \textbf{Conflict markers were committed}: fix \texttt{notes.md} and commit with a clear message
   \end{enumerate}
   \medskip

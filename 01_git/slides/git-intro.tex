@@ -191,7 +191,7 @@ Working dir <-git diff->
 \end{frame}
 
 \begin{frame}[fragile]{Keeping files out: \texttt{.gitignore}}
-  Never commit secrets (\texttt{.env}, API keys, passwords), logs, or generated output. List them in \texttt{.gitignore} in the project root:
+  Never commit credentials (\texttt{.env}, API keys, passwords), logs, or generated output. List them in \texttt{.gitignore} in the project root:
 \begin{lstlisting}[language=bash]
 *.log          # every file ending in .log
 .env           # one specific file
@@ -203,17 +203,17 @@ build/         # an entire folder
   \end{itemize}
 \end{frame}
 
-\begin{frame}[fragile]{Warning: secrets stay in history}
+\begin{frame}[fragile]{Warning: credentials stay in history}
 \begin{lstlisting}[language=bash]
 echo ".env" > .gitignore
 echo "*.log" >> .gitignore   # >> appends; a single > would erase the .env line!
 \end{lstlisting}
   \begin{alertblock}{Real-world trap}
-    With \texttt{>} on the second line, \texttt{.env} stays visible and it is easy to commit your secret by accident. Always read \texttt{git status} and \texttt{git diff --staged} before committing.
+    With \texttt{>} on the second line, \texttt{.env} stays visible and it is easy to commit your credential by accident. Always read \texttt{git status} and \texttt{git diff --staged} before committing.
   \end{alertblock}
   \begin{itemize}
-    \item Secrets leaked on GitHub are found by bots \textbf{within minutes}
-    \item If a secret was already \textbf{pushed}: treat it as compromised. \textbf{Change the password or key first}, then clean up the repository
+    \item Credentials leaked on GitHub are found by bots \textbf{within minutes}
+    \item If a credential was already \textbf{pushed}: treat it as compromised. \textbf{Change the password or key first}, then clean up the repository
     \item Not yet pushed: rewrite history before pushing (next slides)
   \end{itemize}
 \end{frame}
@@ -439,14 +439,14 @@ git config --global user.email "you@example.com"
   \begin{itemize}
     \item create a repository and make \textbf{small, well-described commits}
     \item explain the \textbf{three areas} and read \texttt{git status} and \texttt{git diff}
-    \item keep secrets and junk out with \texttt{.gitignore}
+    \item keep credentials and junk out with \texttt{.gitignore}
     \item \textbf{undo} mistakes, and know which undo is safe once work is pushed
     \item create branches, merge them, and \textbf{resolve a merge conflict}
     \item push to and pull from \textbf{GitHub}, and authenticate with an SSH key
     \item contribute through a \textbf{pull request}, and protect \texttt{main}
   \end{itemize}
   \bigskip
-  \textbf{Golden rules:} read \texttt{git status} before every commit. Never commit secrets. Never rewrite pushed history.
+  \textbf{Golden rules:} read \texttt{git status} before every commit. Never commit credentials. Never rewrite pushed history.
 \end{frame}
 
 \end{document}

@@ -55,7 +55,7 @@ Your instructor posts the answers after the deadline.
 
 ## Record your terminal (optional)
 
-Recording is **optional** (your instructor may ask for it). Install, the secrets warning and
+Recording is **optional** (your instructor may ask for it). Install, the credentials warning and
 `tools/check_cast.py` are described in **[RECORDING.md](../RECORDING.md)**. Short version:
 
 ```bash

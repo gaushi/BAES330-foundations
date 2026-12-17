@@ -1,7 +1,7 @@
 # Lesson 3 — Undoing Things
 
 **Goal:** fix mistakes at every stage — unsaved edits, staged files, bad commits, and even
-a leaked secret.
+a leaked credential.
 
 **Commands:** `git restore` · `git restore --staged` · `git commit --amend` ·
 `git revert` · `git reset` · `git reflog`
@@ -54,34 +54,34 @@ Git keeps a private log of everywhere `HEAD` has pointed recently, including com
 cd ~/git-practice
 ```
 
-### Part A — Rescue a leaked secret (with `reset --soft`)
+### Part A — Rescue a leaked credential (with `reset --soft`)
 
-We'll simulate the classic accident: committing a secret, then fixing it **before
+We'll simulate the classic accident: committing a credential, then fixing it **before
 pushing**.
 
 ```bash
-# The accident: a new secrets file that ISN'T covered by .gitignore
-echo "api_key=abc123" > secrets.txt
+# The accident: a new credentials file that ISN'T covered by .gitignore
+echo "api_key=abc123" > credentials.txt
 echo "Remember to rotate keys" >> notes.md
-git add .                          # stages everything — including the secret!
+git add .                          # stages everything — including the credential!
 git commit -m "Update notes"
-git show --stat HEAD               # oh no: secrets.txt is in the commit
+git show --stat HEAD               # oh no: credentials.txt is in the commit
 
 # The fix
 git reset --soft HEAD~1            # undo the commit, keep its changes staged
-git status                         # notes.md and secrets.txt are staged
-git restore --staged secrets.txt   # take the secret out of staging
-echo "secrets.txt" >> .gitignore   # ignore it from now on (>> appends!)
+git status                         # notes.md and credentials.txt are staged
+git restore --staged credentials.txt   # take the credential out of staging
+echo "credentials.txt" >> .gitignore   # ignore it from now on (>> appends!)
 git add .gitignore
-git diff --staged                  # verify: no secrets in here
-git commit -m "Add key rotation reminder and ignore secrets"
+git diff --staged                  # verify: no credentials in here
+git commit -m "Add key rotation reminder and ignore credentials"
 
 # Verify
-git ls-files                       # secrets.txt must NOT be listed
-git log --oneline --all -- secrets.txt   # no output = no commit contains it
+git ls-files                       # credentials.txt must NOT be listed
+git log --oneline --all -- credentials.txt   # no output = no commit contains it
 ```
 
-> 💡 If a secret was already **pushed**, treat it as compromised: **change the password
+> 💡 If a credential was already **pushed**, treat it as compromised: **change the password
 > or key first**, then clean up the repository.
 
 ### Part B — Throw away an unstaged edit
@@ -155,7 +155,7 @@ git reflog                         # ...or is it?
 <details>
 <summary><strong>Answers</strong> (try first!)</summary>
 
-1. In Part A the commit was **local and unpushed**, and it contained a secret that must
+1. In Part A the commit was **local and unpushed**, and it contained a credential that must
    disappear from history entirely — rewriting history with `reset` is exactly right. In
    Part D we pretend the commit was **already shared**; rewriting shared history breaks
    everyone else's copy, so `revert` adds a new commit that undoes it while keeping
@@ -164,7 +164,7 @@ git reflog                         # ...or is it?
    Changing the message makes it a **brand-new commit** — `--amend` replaces the old one
    rather than editing it. (That's also why amending a pushed commit causes trouble.)
 3. `--hard` would have deleted the changes entirely — the `notes.md` edit and
-   `secrets.txt` would be wiped from disk instead of left staged for you to re-commit.
+   `credentials.txt` would be wiped from disk instead of left staged for you to re-commit.
 4. `git reflog` lists every position `HEAD` has recently pointed to, including commits no
    longer on any branch. As long as you committed something, you can usually recover it
    with `git reset --hard <hash-from-reflog>`. (Uncommitted changes destroyed by `--hard`

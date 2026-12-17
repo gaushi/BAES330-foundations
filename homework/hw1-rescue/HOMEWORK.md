@@ -15,7 +15,7 @@ git log --oneline
 
 1. **Find the lost work.** Someone ran `git reset --hard` and the last day of work (new samples and an
    analysis script) disappeared. Bring it back **without retyping it**. Hint: `git reflog`.
-2. **A secret is in the history.** A file with a key and password was committed. Find which commit added it.
+2. **A credential is in the history.** A file with a key and password was committed. Find which commit added it.
    Then: (a) stop tracking it and ignore it going forward, (b) say what else must be done because it is
    in the history (the keys here are fake, but treat them as real). *Write your answer in `RESCUE.md`.*
 3. **Conflict markers were committed.** Fix `notes.md` so it has one primary line (choose V3-V4) and commit with a clear message.
@@ -44,7 +44,7 @@ In the reflog, find the line that says `commit: Add S3, S4 and analysis script` 
 You want that commit's changes back **on top of** where you are now: `git cherry-pick <id>`. (Other ways exist; this one adds a commit and rewrites nothing.)
 </details>
 
-### Part 2: the secret
+### Part 2: the credential
 <details><summary>Hint 1</summary>
 
 `git log --oneline -- .env` lists the commits that touched that file.
@@ -55,7 +55,7 @@ To stop tracking a file but keep it on disk: `git rm --cached .env`. To keep it 
 </details>
 <details><summary>Hint 3</summary>
 
-Think about who could already have a **copy** of the old history (a clone, GitHub). What does that mean for the secret itself?
+Think about who could already have a **copy** of the old history (a clone, GitHub). What does that mean for the credential itself?
 </details>
 
 ### Part 3: the conflict markers

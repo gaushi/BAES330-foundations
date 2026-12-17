@@ -9,7 +9,7 @@ git config user.name "Rescue Bot"; git config user.email "bot@example.com"
 echo "# Soil microbiome pipeline" > README.md
 printf 'sample\treads\nS1\t1200\nS2\t980\n' > counts.tsv
 git add . && git commit -qm "Start project"
-# problem 1: a (fake) secret committed
+# problem 1: a (fake) credential committed
 printf 'NCBI_API_KEY=FAKE-0123456789abcdef-not-real\nDB_PASSWORD=fake-hunter2\n' > .env
 git add .env && git commit -qm "Add settings"
 # problem 2: valuable work, then lost by reset --hard

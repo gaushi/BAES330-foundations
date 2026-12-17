@@ -43,7 +43,7 @@
     \textbf{5 min} & Set-up check \\
     \textbf{8 min} & Why Git? A short history, and the three areas \\
     \textbf{20 min} & \textbf{Activity: your first repository} (Lesson 1) \\
-    \textbf{5 min} & Demo: keeping secrets out (\texttt{.gitignore}) \\
+    \textbf{5 min} & Demo: keeping credentials out (\texttt{.gitignore}) \\
     \textbf{5 min} & Questions and what to do at home \\
   \end{tabular}
 \end{frame}
@@ -226,7 +226,7 @@ git log --oneline
   Try the questions before you open the hidden answers at the bottom.
 \end{frame}
 
-\begin{frame}[fragile]{Activity 2c: keep secrets out}
+\begin{frame}[fragile]{Activity 2c: keep credentials out}
 \begin{lstlisting}[language=bash]
 echo "password=1234" > .env
 echo "debug stuff" > app.log
@@ -239,26 +239,26 @@ git status
   \textbf{Discuss:} What happened to \texttt{.env} and \texttt{app.log}? What if the second line used \texttt{>} instead of \texttt{>>}?
 \end{frame}
 
-\begin{frame}[fragile]{Activity 2d: commit the rules, not the secret}
+\begin{frame}[fragile]{Activity 2d: commit the rules, not the credential}
 \begin{lstlisting}[language=bash]
 git add .gitignore
 git diff --staged
-git commit -m "Add gitignore for secrets and logs"
+git commit -m "Add gitignore for credentials and logs"
 \end{lstlisting}
   \textbf{Discuss:} Why do we commit \texttt{.gitignore} but not \texttt{.env}?
 \end{frame}
 
-\begin{frame}[fragile]{Warning: secrets stay in history}
+\begin{frame}[fragile]{Warning: credentials stay in history}
 \begin{lstlisting}[language=bash]
 echo ".env" > .gitignore
 echo "*.log" >> .gitignore   # >> appends; a single > would erase the .env line!
 \end{lstlisting}
   \begin{alertblock}{Real-world trap}
-    With \texttt{>} on the second line, \texttt{.env} stays visible and it is easy to commit your secret by accident. Always read \texttt{git status} and \texttt{git diff --staged} before committing.
+    With \texttt{>} on the second line, \texttt{.env} stays visible and it is easy to commit your credential by accident. Always read \texttt{git status} and \texttt{git diff --staged} before committing.
   \end{alertblock}
   \begin{itemize}
-    \item Secrets leaked on GitHub are found by bots \textbf{within minutes}
-    \item If a secret was already \textbf{pushed}: treat it as compromised. \textbf{Change the password or key first}, then clean up the repository
+    \item Credentials leaked on GitHub are found by bots \textbf{within minutes}
+    \item If a credential was already \textbf{pushed}: treat it as compromised. \textbf{Change the password or key first}, then clean up the repository
     \item Not yet pushed: you can rewrite history before pushing (Thursday, Lesson 3)
   \end{itemize}
 \end{frame}
@@ -270,7 +270,7 @@ echo "*.log" >> .gitignore   # >> appends; a single > would erase the .env line!
     \item \textbf{Thursday:} Lessons 3--4 (undoing things, branches), then \textbf{Homework 1} (rescue mission)
   \end{itemize}
   \medskip
-  \textbf{Golden rules so far:} read \texttt{git status} before every commit. Never commit secrets.
+  \textbf{Golden rules so far:} read \texttt{git status} before every commit. Never commit credentials.
 \end{frame}
 
 \begin{frame}{Questions}
