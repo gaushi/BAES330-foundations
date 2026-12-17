@@ -34,18 +34,69 @@
   \titlepage
 \end{frame}
 
-\begin{frame}{Today: type along, then talk}
+\begin{frame}{Today}
   \small
   \begin{tabular}{@{}rl@{}}
-    \textbf{5 min} & Check your set-up \\
-    \textbf{5 min} & The picture: three areas \\
-    \textbf{20 min} & \textbf{Activity 1:} your first repository (Lesson 1) \\
-    \textbf{20 min} & \textbf{Activity 2:} history, \texttt{diff}, \texttt{.gitignore} (Lesson 2) \\
-    \textbf{25 min} & Your tasks and questions \\
+    \textbf{10 min} & Welcome, and where this course goes \\
+    \textbf{12 min} & You: who you are and why you are here \\
+    \textbf{8 min} & Expectations: grading, AI, house rules \\
+    \textbf{5 min} & Set-up check \\
+    \textbf{5 min} & A short history of Git, and the three areas \\
+    \textbf{20 min} & \textbf{Activity: your first repository} (Lesson 1) \\
+    \textbf{5 min} & Demo: keeping secrets out (\texttt{.gitignore}) \\
+    \textbf{5 min} & Questions and what to do at home \\
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Where this course goes}
+  \small
+  \begin{tabular}{@{}l l p{6.3cm}@{}}
+    \textbf{Weeks 1--5} & \textbf{Foundations} & Git and GitHub, git-annex, DataLad, Snakemake, FAIR \\
+    \textbf{Weeks 6--8} & \textbf{Agentic engineering} & the HPC cluster, Claude Code in a sandbox, skills and checks \\
+    \textbf{Weeks 9--12} & \textbf{Real project} & extend a genome-comparison method to new species, in teams \\
+    \textbf{Weeks 13--15} & \textbf{Manuscript} & write it up for a preprint \\
   \end{tabular}
   \bigskip
 
-  Type every command yourself. After \textbf{every} command, read what Git says and say what you expect next.
+  \textbf{The chain:} Question $\rightarrow$ Plan $\rightarrow$ Tools $\rightarrow$ Workflow $\rightarrow$ Tests $\rightarrow$ Evidence
+
+  \medskip
+  \textit{Agents coordinate. Versioned workflows compute. Scientists remain responsible.}
+\end{frame}
+
+\begin{frame}{Introductions}
+  Two minutes each, or one minute if the class is large:
+  \begin{itemize}
+    \item Your \textbf{name} and your \textbf{programme or lab}
+    \item Your experience: bash, Python, Git (none is fine)
+    \item \textbf{Why are you taking this class?} What do you want to be able to do by May?
+  \end{itemize}
+  \medskip
+  Write your motivation in one line; it helps place you in a project team later.
+\end{frame}
+
+\begin{frame}{Expectations}
+  \small
+  \begin{itemize}
+    \item \textbf{Grading:} 100 points + up to 10 bonus. Foundations 30, agentic engineering 25, real project 35, manuscript 10. \textbf{No exam}: homework, quizzes, and your project evidence
+    \item \textbf{Homework} is done after class, with hints; answers are posted after the deadline. Late work loses 10\% per day for up to 3 days
+    \item \textbf{AI:} weeks 1--5, \textbf{no AI} for homework answers or quizzes. From week 6, approved tools only, with an AI-use log
+    \item \textbf{Honesty:} your contribution log and your AI use must be true. Never invent data or results
+    \item \textbf{Respect and care:} courtesy, keep secrets secret, the cluster is shared
+    \item \textbf{Help:} Wednesdays by appointment, ANR 361, or email. Full details are in the syllabus on Canvas
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Activity 0: check your set-up}
+\begin{lstlisting}[language=bash]
+git --version
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global core.editor "nano"
+\end{lstlisting}
+  \textbf{Discuss:} Does \texttt{git --version} print a version? Stuck in vim? Press \texttt{Esc}, type \texttt{:wq}, press \texttt{Enter}.
+  \medskip
+  Without your name and email, your first commit fails with ``Author identity unknown''.
 \end{frame}
 
 \begin{frame}{A short history of Git}
@@ -77,18 +128,6 @@
     \item It was written in \textbf{days}, not months: Git was managing its own source code almost immediately
     \item ``git'' is British slang for an unpleasant person. Linus joked that he names his projects after himself: first Linux, now git
   \end{itemize}
-\end{frame}
-
-\begin{frame}[fragile]{Activity 0: check your set-up}
-\begin{lstlisting}[language=bash]
-git --version
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
-git config --global core.editor "nano"
-\end{lstlisting}
-  \textbf{Discuss:} Does \texttt{git --version} print a version? Stuck in vim? Press \texttt{Esc}, type \texttt{:wq}, press \texttt{Enter}.
-  \medskip
-  Without your name and email, your first commit fails with ``Author identity unknown''.
 \end{frame}
 
 \begin{frame}{The three areas}
@@ -154,51 +193,6 @@ git log --oneline
   Try the questions before you open the hidden answers at the bottom.
 \end{frame}
 
-\begin{frame}{The life of a file}
-  \begin{center}
-  \begin{tikzpicture}[node distance=9mm, font=\small,
-      st/.style={draw=smk,rounded corners,fill=smk!10,minimum height=8mm,inner sep=5pt},
-      ar/.style={-{Latex[length=2.5mm]},thick}]
-    \node[st] (u) {Untracked};
-    \node[st,right=of u] (s) {Staged};
-    \node[st,right=of s] (c) {Committed};
-    \node[st,right=of c] (m) {Modified};
-    \draw[ar] (u) -- node[above,font=\ttfamily\scriptsize]{add} (s);
-    \draw[ar] (s) -- node[above,font=\ttfamily\scriptsize]{commit} (c);
-    \draw[ar] (c) -- node[above,font=\scriptsize]{edit} (m);
-    \draw[ar] (m) to[bend left=35] node[above,font=\ttfamily\scriptsize]{add} (s);
-  \end{tikzpicture}
-  \end{center}
-  \begin{itemize}
-    \item \textbf{Untracked}: Git has never seen this file
-    \item \textbf{Modified}: tracked, but changed since the last commit
-    \item Git only commits what is \textbf{staged}: editing a file is not enough
-  \end{itemize}
-\end{frame}
-
-\begin{frame}[fragile]{Activity 2a: explore history}
-\begin{lstlisting}[language=bash]
-git log
-git log --stat
-git show <hash-of-first-commit>
-\end{lstlisting}
-  \textbf{Discuss:} Which commit is \texttt{HEAD}? How long is a hash, and how many characters are enough?
-\end{frame}
-
-\begin{frame}[fragile]{Activity 2b: what changed?}
-\begin{lstlisting}[language=bash]
-echo "Learn git diff" >> todo.md
-git diff
-git add todo.md
-git diff
-git diff --staged
-git commit -m "Add diff task to todo"
-\end{lstlisting}
-  \textbf{Discuss:} Why was the second \texttt{git diff} empty? Where did the change go?
-  \medskip
-  Habit: \texttt{git diff --staged} before every commit.
-\end{frame}
-
 \begin{frame}[fragile]{Activity 2c: keep secrets out}
 \begin{lstlisting}[language=bash]
 echo "password=1234" > .env
@@ -236,22 +230,22 @@ echo "*.log" >> .gitignore   # >> appends; a single > would erase the .env line!
   \end{itemize}
 \end{frame}
 
-\begin{frame}[fragile]{Your turn: Lesson 2, on your own}
-  Open the lesson file and work through \textbf{On your own}, then \textbf{Questions}:
-\begin{lstlisting}[language=bash]
-01_git/lesson-02-history-and-gitignore.md
-\end{lstlisting}
-  Try the questions before you open the hidden answers at the bottom.
-\end{frame}
-
-\begin{frame}{Questions, and after class}
+\begin{frame}{At home: Lesson 2, then Thursday}
   \begin{itemize}
-    \item Your questions now: anything that confused you, or an error you hit
-    \item \textbf{After class:} finish the ``On your own'' tasks in Lessons 1 and 2; read Lesson 3 (undoing things)
-    \item \textbf{Thursday:} Lessons 3--4, then \textbf{Homework 1} (rescue mission)
+    \item \textbf{Read Lesson 2} (\texttt{log}, \texttt{diff}, \texttt{show}) and do its \textbf{On your own} tasks and questions in the lesson file
+    \item Bring your questions: we start Thursday with \textbf{10 minutes on Lesson 2}
+    \item \textbf{Thursday:} Lessons 3--4 (undoing things, branches), then \textbf{Homework 1} (rescue mission)
   \end{itemize}
   \medskip
-  \textbf{Golden rules:} read \texttt{git status} before every commit. Never commit secrets.
+  \textbf{Golden rules so far:} read \texttt{git status} before every commit. Never commit secrets.
+\end{frame}
+
+\begin{frame}{Questions}
+  \Large Anything that confused you, or an error you hit?
+  \normalsize
+  \medskip
+
+  \textbf{Remember:} Git needs your name and email set before the first commit.
 \end{frame}
 
 \end{document}
