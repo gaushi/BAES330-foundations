@@ -1,0 +1,14 @@
+% Shared by all decks. Set \labroot (path to this folder, ending in /) before \input.
+\usepackage{textcomp}
+% copyright footer, small, bottom left
+\addtobeamertemplate{footline}{}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west, xshift=0.35cm, yshift=0.12cm, font=\tiny, text=black!60]
+      at (current page.south west) {\textcopyright\ Gautam Shirsekar, Ph.D.};
+  \end{tikzpicture}}
+% lab logo in the right end of the orange title stripe
+\addtobeamertemplate{frametitle}{}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east, inner sep=0pt, xshift=-0.1cm, yshift=-0.06cm]
+      at (current page.north east) {\includegraphics[height=0.9cm]{\labroot img/coevolution-lab-logo.png}};
+  \end{tikzpicture}}

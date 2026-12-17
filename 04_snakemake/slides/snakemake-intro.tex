@@ -13,6 +13,8 @@
 \definecolor{smk}{HTML}{FF8200}
 \setbeamercolor{frametitle}{bg=smk,fg=white}
 \setbeamercolor{progress bar}{fg=smk}
+\newcommand{\labroot}{../../slides/}
+\input{../../slides/lab-footer.tex}
 
 \lstset{
   basicstyle=\ttfamily\footnotesize,
@@ -87,7 +89,7 @@ Rscript scripts/plot.R               # which version of the BAMs?
 
 \begin{frame}[fragile]{Example DAG: short-read mapping and variant calling}
   \centering
-  \begin{tikzpicture}[x=0.93cm,y=1cm, every node/.style={font=\tiny},
+  \begin{tikzpicture}[x=0.93cm,y=0.82cm, every node/.style={font=\tiny},
       rule/.style={draw=smk,rounded corners,fill=smk!12,minimum height=5.5mm,minimum width=15mm,inner sep=2pt,align=center},
       file/.style={draw=black!50,fill=black!4,minimum height=5mm,inner sep=2pt,align=center},
       ar/.style={-{Latex[length=1.4mm]},thick,black!60}]
