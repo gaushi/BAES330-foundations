@@ -1,0 +1,372 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,positioning}
+
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{smk}{HTML}{FF8200}
+\setbeamercolor{frametitle}{bg=smk,fg=white}
+\setbeamercolor{progress bar}{fg=smk}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{black!5},
+  frame=single, rulecolor=\color{black!20},
+  breaklines=true, showstringspaces=false, columns=fullflexible
+}
+
+\title{Snakemake for Reproducible Bioinformatics}
+\subtitle{Part 4: Git, git-annex, DataLad, Snakemake}
+\author{Hands-on course}
+\date{}
+\titlegraphic{\hfill\includegraphics[height=2.2cm]{img/snakemake-logo-orange.pdf}}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Where this course fits}
+  Four tools, one goal: \textbf{reproducible analyses}.
+  \medskip
+  \begin{enumerate}
+    \item \textbf{Git \& GitHub} --- version your \emph{code}
+    \item \textbf{git-annex} --- version and distribute your \emph{data}
+    \item \textbf{DataLad} --- datasets that record \emph{how every result was made}
+    \item \textbf{Snakemake} (this course) --- automate the \emph{analysis} itself
+  \end{enumerate}
+  \bigskip
+  \textbf{Prerequisites:} basic Git and a Unix shell. Lessons 1--4 need nothing else;
+  Lesson 5 needs the DataLad course.\\
+  No bioinformatics software required: exercises use \texttt{awk}, \texttt{wc} and Python on small fake FASTQ files.
+\end{frame}
+
+\begin{frame}[fragile]{``It worked on my machine'' is not a result}
+\begin{lstlisting}[language=bash]
+fastqc raw/*.fastq.gz
+trimmomatic ... > trimmed/s1.fq      # which parameters again?
+bwa mem ref.fa trimmed/s1.fq | samtools sort > aligned/s1.bam
+Rscript scripts/plot.R               # which version of the BAMs?
+\end{lstlisting}
+  Months later, questions pile up:
+  \begin{itemize}
+    \item In what order, with which parameters?
+    \item I fixed a parameter: which steps must re-run?
+    \item Which software version produced this figure?
+    \item How do I run it on the cluster, or give it to a collaborator?
+    \item A job died at step 3 of 200: can I continue?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The idea: describe \emph{what you want}, not the order}
+  A \textbf{rule}: ``to make these outputs I need these inputs and run this command.''
+  Snakemake builds the graph (a \textbf{DAG}) from file names.
+  \bigskip
+  \begin{center}
+  \begin{tikzpicture}[node distance=9mm, every node/.style={font=\scriptsize},
+      box/.style={draw=smk,rounded corners,fill=smk!10,minimum height=7mm,inner sep=4pt},
+      ar/.style={-{Latex[length=2mm]},thick}]
+    \node[box] (r) {raw/s$N$.fastq};
+    \node[box,right=of r] (f) {filter\_reads};
+    \node[box,right=of f] (c) {count\_reads};
+    \node[box,right=of c] (s) {summarize};
+    \node[box,right=of s] (o) {summary.tsv};
+    \draw[ar] (r)--(f); \draw[ar] (f)--(c); \draw[ar] (c)--(s); \draw[ar] (s)--(o);
+  \end{tikzpicture}
+  \end{center}
+  \bigskip
+  One chain per sample $N$; independent samples run in parallel.
+\end{frame}
+
+\begin{frame}[fragile]{Example DAG: short-read mapping and variant calling}
+  \centering
+  \begin{tikzpicture}[x=0.93cm,y=1cm, every node/.style={font=\tiny},
+      rule/.style={draw=smk,rounded corners,fill=smk!12,minimum height=5.5mm,minimum width=15mm,inner sep=2pt,align=center},
+      file/.style={draw=black!50,fill=black!4,minimum height=5mm,inner sep=2pt,align=center},
+      ar/.style={-{Latex[length=1.4mm]},thick,black!60}]
+    % reference branch
+    \node[file] (ref) at (0,2.4) {ref.fa};
+    \node[rule] (idx) at (2.3,2.4) {bwa\_index};
+    \draw[ar] (ref)--(idx);
+    % sample rows
+    \foreach \y/\s in {0.6/A,-1.2/B}{
+      \node[file] (r\s) at (0,\y) {\s\_R1/R2.fastq.gz};
+      \node[rule] (t\s) at (2.3,\y) {fastp\_trim};
+      \node[rule] (m\s) at (4.6,\y) {bwa\_mem};
+      \node[rule] (so\s) at (6.9,\y) {samtools\_sort};
+      \node[rule] (d\s) at (9.2,\y) {mark\_dups};
+      \node[rule] (c\s) at (11.5,\y) {bcftools\_call};
+      \draw[ar] (r\s)--(t\s); \draw[ar] (t\s)--(m\s); \draw[ar] (m\s)--(so\s);
+      \draw[ar] (so\s)--(d\s); \draw[ar] (d\s)--(c\s);
+      \draw[ar] (idx.south) -- ++(0,-0.2) -| (m\s.north);
+      \draw[ar] (ref.north) -- ++(0,0.4) -| (13.2,\y) -- (c\s.east);
+    }
+    \node[rule] (mg) at (11.5,-3.0) {bcftools\_merge};
+    \node[rule] (fl) at (8.4,-3.0) {filter\_variants};
+    \node[file,fill=smk!25] (vcf) at (5.3,-3.0) {results/variants.vcf.gz};
+    \draw[ar] (cA.south) -- ++(0,-0.4) -| ([xshift=-3mm]mg.north);
+    \draw[ar] (cB.south) -- (mg.north);
+    \draw[ar] (mg)--(fl); \draw[ar] (fl)--(vcf);
+  \end{tikzpicture}
+
+  \smallskip
+  \footnotesize One chain per sample (A, B, \dots); the reference is indexed once.
+  Add a sample to the config and the graph grows: Snakemake runs only the new jobs.
+\end{frame}
+
+\begin{frame}{What Snakemake gives you}
+  \small
+  \begin{tabular}{@{}p{0.38\textwidth}p{0.55\textwidth}@{}}
+    \toprule
+    \textbf{Feature} & \textbf{Solves} \\
+    \midrule
+    Automatic ordering \& parallelism & No hand-written order \\
+    Re-runs only what is out of date & Change one input/param/script: only affected steps run \\
+    Provenance built in & Command, parameters and code recorded per output \\
+    Config separated from code & Same workflow, different \texttt{config.yaml} \\
+    Per-rule environments & conda/containers pin each tool's version \\
+    Logs \& benchmarks per job & Debugging in minutes, not days \\
+    Resumable & A crashed run continues where it stopped \\
+    Laptop $\to$ cluster $\to$ cloud & Add a profile; the Snakefile is unchanged \\
+    Reports & \texttt{--report} gives an HTML report \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}[shrink=5]{Five ingredients of reproducibility}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Ingredient} & \textbf{Tool} & \textbf{Answers} \\
+    \midrule
+    Code & Git & Which version of the analysis? \\
+    Data & git-annex & Which exact bytes? Where are copies? \\
+    Software & conda / containers & With which program versions? \\
+    Provenance & DataLad (\texttt{datalad run}) & Which command made these results? \\
+    Workflow & Snakemake & How do inputs become outputs? \\
+    \bottomrule
+  \end{tabular}
+  \bigskip
+
+  A single commit pins everything. Clone anywhere, \texttt{datalad get} the data,
+  \texttt{snakemake --cores N} (or \texttt{datalad rerun}), get the same results.
+  \bigskip
+
+  \textbf{Complementary:} DataLad records \emph{one command} per commit; Snakemake knows the \emph{whole DAG}.
+\end{frame}
+
+\begin{frame}{How it compares}
+  \small
+  \begin{tabular}{@{}p{0.2\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.2\textwidth}@{}}
+    \toprule
+     & \textbf{Snakemake} & \textbf{Nextflow} & \textbf{Shell / Make} \\
+    \midrule
+    Language & Python-flavoured rules & Groovy DSL, dataflow & Bash / Make \\
+    Strength & Readable, file-based logic & nf-core, cloud, containers & Ubiquitous \\
+    Learning curve & Gentle with Python/Make & Moderate & Low, does not scale \\
+    Re-run changed only & built in & \texttt{-resume} & Make: timestamps \\
+    Cluster / cloud & Executor plugins & Built in & Manual \\
+    \bottomrule
+  \end{tabular}
+  \bigskip
+
+  Both Snakemake and Nextflow are respected choices: pick one and learn it well.
+\end{frame}
+
+\begin{frame}{Honest limits}
+  \begin{itemize}
+    \item A workflow manager does \textbf{not} make science reproducible by itself:
+      pin software, fix random seeds, record reference versions, version code and data.
+    \item File-name-based thinking takes practice; wildcards feel strange for the first hour.
+    \item Heavy tools still need heavy machines. Snakemake schedules jobs; it does not make
+      \texttt{STAR} use less RAM.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The five lessons}
+  \small
+  \begin{tabular}{@{}cp{0.3\textwidth}p{0.5\textwidth}@{}}
+    \toprule
+    \# & \textbf{Lesson} & \textbf{You will learn} \\
+    \midrule
+    1 & Your first rules & \texttt{rule}, \texttt{input}, \texttt{output}, \texttt{shell}, dry-runs, what triggers re-runs \\
+    2 & Wildcards \& the DAG & \texttt{\{sample\}}, \texttt{expand}, \texttt{rule all}, \texttt{glob\_wildcards}, drawing the graph \\
+    3 & Config, logs \& resources & \texttt{config.yaml}, \texttt{params}, \texttt{log}, \texttt{benchmark}, \texttt{threads} \\
+    4 & Environments \& provenance & \texttt{conda:}, containers, reports, \texttt{--summary}, \texttt{--list-changes} \\
+    5 & Real projects: DataLad \& clusters & layout, \texttt{include}, \texttt{--lint}, \texttt{datalad run snakemake}, SLURM profile \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}[fragile]{A first rule}
+\begin{lstlisting}[language=python]
+rule count_reads:
+    input:  "data/sample1.fastq"
+    output: "results/sample1.count.txt"
+    shell:  "echo $(( $(wc -l < {input}) / 4 )) > {output}"
+\end{lstlisting}
+\begin{lstlisting}[language=bash]
+snakemake -n                 # dry run: ALWAYS first
+snakemake --cores 1          # run it
+snakemake --cores 1          # "Nothing to be done"
+\end{lstlisting}
+  Snakemake prints the \textbf{reason} for every job. Read it.
+\end{frame}
+
+\begin{frame}[fragile,shrink=8]{Wildcards and \texttt{expand}}
+\begin{lstlisting}[language=python]
+SAMPLES = sorted(glob_wildcards("data/{sample}.fastq").sample)
+
+rule all:
+    input: "results/summary.tsv"
+
+rule count_reads:
+    input:  "data/{sample}.fastq"
+    output: "results/{sample}.count.txt"
+    shell:  "echo $(( $(wc -l < {input}) / 4 )) > {output}"
+
+rule summarize:
+    input:  expand("results/{sample}.count.txt", sample=SAMPLES)
+    output: "results/summary.tsv"
+    shell:  "cat {input} > {output}"
+\end{lstlisting}
+  Ask for the file you want; Snakemake works backwards.
+\end{frame}
+
+\begin{frame}[fragile]{Config, logs and resources}
+\begin{lstlisting}[language=python]
+configfile: "config/config.yaml"
+
+rule filter_reads:
+    input:  "data/{sample}.fastq"
+    output: "results/filtered/{sample}.fastq"
+    params: min_len = config["min_length"]
+    log:    "logs/filter_reads/{sample}.log"
+    benchmark: "benchmarks/{sample}.tsv"
+    threads: 2
+    resources: mem_mb = 600
+    shell:  "..."
+\end{lstlisting}
+  Change \texttt{min\_length} in the config and only the affected jobs re-run:
+  \texttt{Params have changed since last execution}.
+\end{frame}
+
+\begin{frame}{What triggers a re-run?}
+  \begin{itemize}
+    \item Missing output
+    \item Changed \textbf{input}
+    \item Changed \textbf{params}
+    \item Changed rule \textbf{code}
+    \item Changed \textbf{software environment}
+  \end{itemize}
+  \bigskip
+  Restrict with \texttt{--rerun-triggers}. Inspect with \texttt{--summary}, \texttt{--list-changes}.
+  \medskip
+
+  Note: in Snakemake 9 a bare \texttt{touch} does not re-run a job; a content change does.
+\end{frame}
+
+\begin{frame}[fragile]{Environments and provenance}
+\begin{lstlisting}[language=python]
+rule trim:
+    input:  "data/{sample}.fastq"
+    output: "results/trimmed/{sample}.fastq"
+    conda:  "../envs/seqtk.yaml"      # pinned: seqtk=1.4
+    shell:  "seqtk trimfq {input} > {output}"
+\end{lstlisting}
+\begin{lstlisting}[language=bash]
+snakemake --use-conda --cores 2
+snakemake --report report.html        # needs pygments
+snakemake --lint
+\end{lstlisting}
+  Snakemake 9 needs conda $\geq$ 24.7.1 for \texttt{--use-conda}.
+\end{frame}
+
+\begin{frame}[fragile]{Standard project layout}
+\begin{lstlisting}
+my-project/
+|-- README.md
+|-- .gitignore            # .snakemake/, logs/, report.html
+|-- config/config.yaml
+|-- workflow/
+|   |-- Snakefile         # include: "rules/qc.smk"
+|   |-- rules/  envs/  scripts/  report/
+|-- resources/            # small reference files
+|-- data/                 # input data   -> annex
+`-- results/              # outputs      -> annex (big) / Git (small)
+\end{lstlisting}
+  Run \texttt{snakemake} from the project root; it finds \texttt{workflow/Snakefile}.
+\end{frame}
+
+\begin{frame}[fragile]{Snakemake + DataLad: one command, one record}
+\begin{lstlisting}[language=bash]
+datalad create -c text2git -c yoda ~/snakemake-project
+echo '*.fastq annex.largefiles=anything' >> .gitattributes
+datalad save -m "Add workflow, config and data"
+
+datalad run -m "Run workflow" \
+    -i data/ -o results/ \
+    "snakemake --cores 4"
+
+datalad rerun HEAD        # save (notneeded) = byte-identical
+\end{lstlisting}
+  \begin{itemize}
+    \item \texttt{-i} gets inputs first; \texttt{-o} unlocks annexed outputs.
+    \item The dataset must be clean: save the Snakefile and config before the run.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Reproducing from a clone}
+\begin{lstlisting}[language=bash]
+datalad clone ~/snakemake-project ~/snakemake-clone
+cd ~/snakemake-clone
+datalad get data              # inputs first
+rm -rf results
+snakemake --cores 2
+diff results/summary.tsv ~/snakemake-project/results/summary.tsv \
+  && echo REPRODUCED
+\end{lstlisting}
+  \texttt{git log} tells any reader \emph{exactly how} results were made:
+  the \texttt{[DATALAD RUNCMD]} commits.
+\end{frame}
+
+\begin{frame}[fragile]{Failures and clusters}
+\begin{lstlisting}[language=bash]
+snakemake --cores 1 --keep-going      # other samples still finish
+snakemake --cores 2 --rerun-incomplete
+\end{lstlisting}
+\begin{lstlisting}
+# profiles/slurm/config.yaml
+executor: slurm
+jobs: 100
+default-resources: {slurm_partition: standard, mem_mb: 4000, runtime: 60}
+use-conda: true
+keep-going: true
+\end{lstlisting}
+  \texttt{snakemake --profile profiles/slurm}: the Snakefile does not change.
+\end{frame}
+
+\begin{frame}{Before you start}
+  \begin{itemize}
+    \item Install: \texttt{mamba create -n snakemake -c conda-forge -c bioconda snakemake}
+    \item Lesson 4 conda part: conda $\geq$ 24.7.1 (check \texttt{conda --version})
+    \item Alternative: Python $\geq$ 3.11 venv with \texttt{pip install snakemake pygments}
+    \item Lesson 5: DataLad (\texttt{pip install datalad}, plus git-annex)
+    \item Graphviz (\texttt{dot}) for workflow diagrams
+    \item Written against Snakemake 9.x
+  \end{itemize}
+  \bigskip
+  \textbf{Always dry-run (\texttt{-n}) first, and read the reason for every job.}
+\end{frame}
+
+\begin{frame}[standout]
+  Questions?
+\end{frame}
+
+\end{document}
