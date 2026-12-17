@@ -55,7 +55,7 @@ git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 git config --global core.editor "nano"
 \end{lstlisting}
-  \textbf{Say it aloud:} Does \texttt{git --version} print a version? Stuck in vim? Press \texttt{Esc}, type \texttt{:wq}, press \texttt{Enter}.
+  \textbf{Discuss:} Does \texttt{git --version} print a version? Stuck in vim? Press \texttt{Esc}, type \texttt{:wq}, press \texttt{Enter}.
   \medskip
   Without your name and email, your first commit fails with ``Author identity unknown''.
 \end{frame}
@@ -85,7 +85,7 @@ git status
 echo "# My Notes" > notes.md
 git status
 \end{lstlisting}
-  \textbf{Say it aloud:} What state is \texttt{notes.md} in? (Untracked: Git has never seen it.)
+  \textbf{Discuss:} What state is \texttt{notes.md} in? (Untracked: Git has never seen it.)
   \medskip
   \texttt{git init} may print a long hint about the branch name \texttt{master}. Ignore it; we rename it in Lesson 4.
 \end{frame}
@@ -97,7 +97,7 @@ git status
 git commit -m "Add notes file"
 git status
 \end{lstlisting}
-  \textbf{Say it aloud:} How did the message change after \texttt{git add}? After the commit?
+  \textbf{Discuss:} How did the message change after \texttt{git add}? After the commit?
   \medskip
   Try this: run \texttt{git commit} without \texttt{git add} on a new edit. What does Git say?
 \end{frame}
@@ -110,19 +110,17 @@ git add notes.md
 git commit -m "Add first note"
 git log --oneline
 \end{lstlisting}
-  \textbf{Say it aloud:} Why is \texttt{notes.md} ``modified'' now, but was ``untracked'' before?
+  \textbf{Discuss:} Why is \texttt{notes.md} ``modified'' now, but was ``untracked'' before?
   \medskip
   Remember: \texttt{>} overwrites a file, \texttt{>>} appends.
 \end{frame}
 
-\begin{frame}{Your turn: Lesson 1, on your own}
-  \begin{enumerate}
-    \item Create \texttt{todo.md} with one line and commit it \textbf{in its own commit}, with a good message (imperative: ``Add todo list'')
-    \item Add a second line to \texttt{todo.md} in an editor and commit that change
-    \item \texttt{git log --oneline} must show \textbf{4 commits}
-  \end{enumerate}
-  \medskip
-  Done early? Write the answer to Question 2 in the lesson (commit without \texttt{add}) in your own words.
+\begin{frame}[fragile]{Your turn: Lesson 1, on your own}
+  Open the lesson file and work through \textbf{On your own}, then \textbf{Questions}:
+\begin{lstlisting}[language=bash]
+01_git/lesson-01-first-repository.md
+\end{lstlisting}
+  Try the questions before you open the hidden answers at the bottom.
 \end{frame}
 
 \begin{frame}{The life of a file}
@@ -153,7 +151,7 @@ git log
 git log --stat
 git show <hash-of-first-commit>
 \end{lstlisting}
-  \textbf{Say it aloud:} Which commit is \texttt{HEAD}? How long is a hash, and how many characters are enough?
+  \textbf{Discuss:} Which commit is \texttt{HEAD}? How long is a hash, and how many characters are enough?
 \end{frame}
 
 \begin{frame}[fragile]{Activity 2b: what changed?}
@@ -165,7 +163,7 @@ git diff
 git diff --staged
 git commit -m "Add diff task to todo"
 \end{lstlisting}
-  \textbf{Say it aloud:} Why was the second \texttt{git diff} empty? Where did the change go?
+  \textbf{Discuss:} Why was the second \texttt{git diff} empty? Where did the change go?
   \medskip
   Habit: \texttt{git diff --staged} before every commit.
 \end{frame}
@@ -180,7 +178,7 @@ echo "*.log" >> .gitignore
 cat .gitignore
 git status
 \end{lstlisting}
-  \textbf{Say it aloud:} What happened to \texttt{.env} and \texttt{app.log}? What if the second line used \texttt{>} instead of \texttt{>>}?
+  \textbf{Discuss:} What happened to \texttt{.env} and \texttt{app.log}? What if the second line used \texttt{>} instead of \texttt{>>}?
 \end{frame}
 
 \begin{frame}[fragile]{Activity 2d: commit the rules, not the secret}
@@ -189,7 +187,7 @@ git add .gitignore
 git diff --staged
 git commit -m "Add gitignore for secrets and logs"
 \end{lstlisting}
-  \textbf{Say it aloud:} Why do we commit \texttt{.gitignore} but not \texttt{.env}?
+  \textbf{Discuss:} Why do we commit \texttt{.gitignore} but not \texttt{.env}?
 \end{frame}
 
 \begin{frame}[fragile]{Warning: secrets stay in history}
@@ -207,17 +205,12 @@ echo "*.log" >> .gitignore   # >> appends; a single > would erase the .env line!
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Your turn: Lesson 2, on your own}
-  \begin{enumerate}
-    \item \texttt{git diff <first> <latest>}: compare your first commit with your latest
-    \item \textbf{One file, two versions:}
-      \begin{itemize}
-        \item change \texttt{notes.md} and \texttt{git add} it
-        \item change \texttt{notes.md} \textbf{again}, without adding
-        \item \texttt{git status}: why is the file listed twice?
-        \item compare \texttt{git diff} and \texttt{git diff --staged}, then commit everything
-      \end{itemize}
-  \end{enumerate}
+\begin{frame}[fragile]{Your turn: Lesson 2, on your own}
+  Open the lesson file and work through \textbf{On your own}, then \textbf{Questions}:
+\begin{lstlisting}[language=bash]
+01_git/lesson-02-history-and-gitignore.md
+\end{lstlisting}
+  Try the questions before you open the hidden answers at the bottom.
 \end{frame}
 
 \begin{frame}{Questions, and after class}
