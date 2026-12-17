@@ -53,6 +53,37 @@ analysis_v2_REALLYFINAL.R
   \textbf{Git $\neq$ GitHub.} Git runs on your computer; GitHub is a website that hosts Git repositories so people can share them.
 \end{frame}
 
+\begin{frame}{A short history of Git}
+\small
+  \begin{itemize}
+    \item \textbf{2002--2005:} the Linux kernel team used \textbf{BitKeeper}, a proprietary tool, free of charge
+    \item \textbf{April 2005:} the free licence was withdrawn after a dispute. The kernel needed a new tool \textbf{now}
+    \item Existing open tools were too slow, or could not handle a project as large as the kernel
+    \item \textbf{Linus Torvalds} (creator of Linux) wrote Git himself, starting in \textbf{early April 2005}
+    \item \textbf{7 April 2005:} first commit: ``Initial revision of `git', the information manager from hell''
+    \item \textbf{Mid-2005:} \textbf{Junio Hamano} took over as maintainer, and still leads the project
+    \item \textbf{2008:} GitHub launches. \textbf{2025:} Git turns 20
+  \end{itemize}
+  \vspace{2pt}
+  \scriptsize Source: Pro Git book, ``A Short History of Git''; GitLab, ``Journey through Git's 20-year history''.
+\end{frame}
+
+\begin{frame}{Why Linus built it, and some fun facts}
+\small
+  \textbf{His design goals:}
+  \begin{itemize}
+    \item \textbf{Speed}, and a \textbf{simple design}
+    \item Strong support for \textbf{non-linear development}: thousands of parallel branches
+    \item \textbf{Fully distributed}: every copy holds the whole history
+    \item Able to handle a huge project like the Linux kernel efficiently
+  \end{itemize}
+  \textbf{Fun facts:}
+  \begin{itemize}
+    \item It was written in \textbf{days}, not months: Git was managing its own source code almost immediately
+    \item ``git'' is British slang for an unpleasant person. Linus joked that he names his projects after himself: first Linux, now git
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{What is a commit?}
 \small
   A \textbf{commit} is a saved snapshot in the repository's permanent history, stored in a hidden \texttt{.git/} folder.

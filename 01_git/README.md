@@ -19,8 +19,8 @@ concept section followed by exercises you type in your own terminal.
 
 ## Slides
 
-- [`slides/git-intro.pdf`](slides/git-intro.pdf): the whole of Part 1 (21 slides).
-- [`slides/git-session1.pdf`](slides/git-session1.pdf): Session 1 only, built around the activities of Lessons 1 and 2 (16 slides; the "On your own" tasks are in the lesson files).
+- [`slides/git-intro.pdf`](slides/git-intro.pdf): the whole of Part 1 (23 slides).
+- [`slides/git-session1.pdf`](slides/git-session1.pdf): Session 1 only, built around the activities of Lessons 1 and 2 (18 slides; the "On your own" tasks are in the lesson files).
 
 ## Homework
 
