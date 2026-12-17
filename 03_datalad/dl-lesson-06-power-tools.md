@@ -216,5 +216,5 @@ rm -rf ~/datalad-course
 
 </details>
 
-**Previous:** [Lesson 5](dl-lesson-05-sharing.md) · 🎉 **Course complete!**
+**Previous:** [Lesson 5](dl-lesson-05-sharing.md) · 🎉 **Part complete!**
 See the [cheat sheet](datalad-cheatsheet.md).

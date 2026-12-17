@@ -12,7 +12,7 @@ and contribute, and understand how GitHub fits in.
 
 ## 1. Two things must travel: Git *and* annex content
 
-From the git-annex course you know that `git push` moves only Git, and annexed content
+From Part 2 (git-annex) you know that `git push` moves only Git, and annexed content
 must go to storage separately. `datalad push` does **both** in one step, for every
 sibling, and with `-r` through all subdatasets.
 

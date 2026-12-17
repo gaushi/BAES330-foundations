@@ -17,7 +17,7 @@ datalad create rnaseq
 does, roughly:
 
 ```bash
-git init && git annex init           # Git + annex, as in the git-annex course
+git init && git annex init           # Git + annex, as in Part 2 (git-annex)
 # + .datalad/config   with a unique dataset ID (a UUID that follows the dataset everywhere)
 # + .gitattributes    with annex settings (backend MD5E)
 # + one commit: "[DATALAD] new dataset"

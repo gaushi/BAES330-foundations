@@ -1,16 +1,16 @@
-# FAIR Principles in Genomics — Hands-On Course (Week 4)
+# Part 5 — FAIR Principles in Genomics: Hands-On Lessons
 
 Make a genomics dataset **Findable, Accessible, Interoperable and Reusable** — by people
 *and* by machines, including AI agents. Two sessions, each a short concept section
-followed by exercises you type yourself, in the same style as the other courses in this series:
+followed by exercises you type yourself, in the same style as the other parts of the course:
 
 1. **Git & GitHub** — version your *code*
 2. **git-annex** — version and distribute your *data*
 3. **DataLad** — datasets that record *how every result was made*
 4. **Snakemake** — automate the *analysis*
-5. **FAIR** (this course) — make the *whole package* findable and reusable by others
+5. **FAIR** (this part) — make the *whole package* findable and reusable by others
 
-> **Prerequisites:** basic Git and a Unix shell. The other courses are **not required** —
+> **Prerequisites:** basic Git and a Unix shell. The other parts are **not required** —
 > they make the practical parts easier, and notes say where. **No bioinformatics software
 > is needed**: all exercises use `python3` (standard library only), `md5sum`, `curl` and
 > small fake files, and run in seconds.
@@ -23,10 +23,10 @@ followed by exercises you type yourself, in the same style as the other courses 
 | 8 (Thu) | [Provenance, licensing & publication](lessons/02-provenance-licensing-publication.md) | licenses, `CITATION.cff`, README standards, Zenodo/DOI, workflow registries, RO-Crate | **audit** a public dataset, then fix your own; write the **FAIR requirements block** |
 | ⭐ | [Cheat sheet](cheatsheet.md) | principles, identifiers, files and commands on one page | |
 
-**Pre-class reading (Session 7):** Wilkinson *et al.* 2016, *The FAIR Guiding Principles
+**Pre-class reading :** Wilkinson *et al.* 2016, *The FAIR Guiding Principles
 for scientific data management and stewardship* — <https://doi.org/10.1038/sdata.2016.18>.
 
-**Deliverable (Session 8):** the *FAIR requirements block* — a section, with checks, saying
+**Deliverable :** the *FAIR requirements block* — a section, with checks, saying
 what a person or an AI agent **must produce and record** for a dataset to count as done
 ([template](templates/FAIR-REQUIREMENTS.md)).
 
@@ -71,7 +71,7 @@ Two ideas matter most:
 
 ## What this gives you
 
-| Need | What you will have after this course |
+| Need | What you will have after this part |
 |---|---|
 | "Which samples are these?" | a validated **sample sheet** with a **data dictionary** |
 | "Which reference?" | `reference.json` (accession **with version**, md5) |
@@ -82,7 +82,7 @@ Two ideas matter most:
 | "Can software read all this?" | `ro-crate-metadata.json` |
 | "Is it all there?" | `check_fair.py` (automated) + a checklist (human) |
 
-## How it fits with the other courses
+## How it fits with the other parts
 
 | Question | Tool |
 |---|---|
@@ -90,14 +90,14 @@ Two ideas matter most:
 | Which exact bytes, where are copies? | git-annex |
 | What command made this commit's results? | DataLad |
 | How do inputs become outputs? | Snakemake |
-| **Can a stranger find, understand, cite and reuse the result?** | **FAIR practices (this course)** |
+| **Can a stranger find, understand, cite and reuse the result?** | **FAIR practices (this part)** |
 
 The earlier tools do much of the *recording*; FAIR adds the **description, identifiers,
 license and publication** that make the record useful to others.
 
 ## Honest limits
 
-- **FAIR is a spectrum, not a certificate.** Scores in this course are *evidence-based
+- **FAIR is a spectrum, not a certificate.** Scores in this part are *evidence-based
   judgements*, not a seal of approval.
 - **Scripts can check presence and consistency, not meaning.** `check_fair.py` can tell you
   a license exists; only a person can tell you it is the *right* one.
@@ -125,7 +125,7 @@ license and publication** that make the record useful to others.
    ```
 3. **Optional extras:** `pip install cffconvert` (validate `CITATION.cff`), `pip install rocrate`
    (build RO-Crates), a free [Zenodo](https://zenodo.org) account and an [ORCID iD](https://orcid.org/register).
-4. **Git identity configured** (`user.name`, `user.email`) — see the Git course.
+4. **Git identity configured** (`user.name`, `user.email`) — see Part 1 (Git).
 
 ## How to work through the lessons
 

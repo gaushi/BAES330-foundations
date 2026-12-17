@@ -1,4 +1,4 @@
-# Git & GitHub — Hands-On Course
+# Part 1 — Git & GitHub: Hands-On Lessons
 
 A practical, exercise-driven introduction to Git and GitHub. Every lesson has a short
 concept section followed by exercises you type in your own terminal.
@@ -15,7 +15,7 @@ concept section followed by exercises you type in your own terminal.
 | 6 | [GitHub & remotes](lesson-06-github-and-remotes.md) | `remote`, `push`, `pull`, `clone`, `fetch` |
 | 7 | [Collaboration & pull requests](lesson-07-pull-requests-and-collaboration.md) | forks, pull requests, feature-branch workflow |
 | 8 | [Power tools](lesson-08-extras.md) | `stash`, `rebase`, tags, `cherry-pick`, aliases |
-| ⭐ | [Cheat sheet](git-cheatsheet.md) | every command from the course on one page |
+| ⭐ | [Cheat sheet](git-cheatsheet.md) | every command from this part on one page |
 
 ## Homework
 
@@ -63,4 +63,4 @@ python3 tools/check_cast.py <lastname>_git_L01.cast --expect "git init"
 ## Related course
 
 - [**git-annex for Bioinformatics**](../02_git-annex/README.md) — managing large sequencing and reference files with Git (introduction + 4 lessons + cheat sheet). Take it after Lesson 6 or later.
-- [**DataLad for Genomics**](../03_datalad/README.md) — datasets, provenance (`datalad run`), nested datasets and sharing, built on Git + git-annex (introduction + 6 lessons + cheat sheet). Take it after the git-annex course.
+- [**DataLad for Genomics**](../03_datalad/README.md) — datasets, provenance (`datalad run`), nested datasets and sharing, built on Git + git-annex (introduction + 6 lessons + cheat sheet). Take it after Part 2 (git-annex).

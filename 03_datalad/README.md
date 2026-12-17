@@ -1,16 +1,16 @@
-# DataLad for Genomics — Hands-On Course
+# Part 3 — DataLad for Genomics: Hands-On Lessons
 
 A practical introduction to **DataLad**: version control for *datasets* — code, data,
 and the **record of how every result was made** — built on Git and git-annex.
 
 Every lesson has a short concept section followed by exercises you type in your own
-terminal, in the same style as the [Git & GitHub course](../01_git/README.md) and the
-[git-annex course](../02_git-annex/README.md).
+terminal, in the same style as the [Part 1: Git & GitHub](../01_git/README.md) and the
+[Part 2: git-annex](../02_git-annex/README.md).
 
 > **In class:** Lessons 1–3 are taught in class. Lessons 4–6 are **self-study**: read the lesson, do the exercises,
 > then complete the short task your instructor sets. Recording is optional: see [RECORDING.md](../RECORDING.md).
 
-> **Prerequisite:** the Git course (Lessons 1–6) and ideally the git-annex course.
+> **Prerequisite:** Part 1 (Git) (Lessons 1–6) and ideally Part 2 (git-annex).
 > DataLad *uses* both underneath — everything you learned still applies, and you can
 > always drop down to `git …` or `git annex …` inside a DataLad dataset.
 
@@ -24,7 +24,7 @@ terminal, in the same style as the [Git & GitHub course](../01_git/README.md) an
 | 4 | [Nested datasets & YODA](dl-lesson-04-nesting-and-yoda.md) | subdatasets, `clone -d .`, the YODA layout, pinning input versions |
 | 5 | [Sharing & collaboration](dl-lesson-05-sharing.md) | RIA stores, `create-sibling-ria`, `push`, `update`, GitHub + storage |
 | 6 | [Power tools](dl-lesson-06-power-tools.md) | `addurls`, containers, `rerun --since`, Snakemake, HPC tips |
-| ⭐ | [Cheat sheet](datalad-cheatsheet.md) | every command from the course on one page |
+| ⭐ | [Cheat sheet](datalad-cheatsheet.md) | every command from this part on one page |
 
 ---
 
@@ -108,7 +108,7 @@ DataLad adds three things on top of Git + git-annex:
    git annex version | head -1
    ```
    Optional for Lesson 6: `pip install datalad-container`.
-2. **Git must be configured** (`user.name`, `user.email`) — see the [Git course
+2. **Git must be configured** (`user.name`, `user.email`) — see [Part 1 (Git)
    README](../01_git/README.md).
 3. Use a filesystem that supports symlinks (any Linux/macOS disk).
 

@@ -1,17 +1,17 @@
-# Snakemake for Reproducible Bioinformatics — Hands-On Course
+# Part 4 — Snakemake for Reproducible Bioinformatics: Hands-On Lessons
 
 Learn **Snakemake**, the workflow manager that turns a pile of shell commands into a
 reproducible, restartable, scalable pipeline.
 
-This course is the fourth part of a series, in the same hands-on style:
+This is the fourth part of the course, in the same hands-on style:
 
 1. **Git & GitHub** — version your *code*
 2. **git-annex** — version and distribute your *data*
 3. **DataLad** — datasets that record *how every result was made*
-4. **Snakemake** (this course) — automate the *analysis* itself
+4. **Snakemake** (this part) — automate the *analysis* itself
 
 > **Prerequisites:** basic Git (commits, branches, remotes) and a Unix shell. Lessons 1–4
-> need nothing else. The **DataLad course** (which builds on git-annex) is needed for the
+> need nothing else. **Part 3 (DataLad)** (which builds on git-annex) is needed for the
 > last lesson. **No bioinformatics software is required** — the
 > exercises use `awk`, `wc` and Python on small, fake FASTQ files, so everything runs on a
 > laptop in seconds.
@@ -109,13 +109,13 @@ Lesson 5 you wrap the whole pipeline in `datalad run "snakemake --cores N"` and 
 | Cluster / cloud | Executor plugins (SLURM, …) | Built in | Manual |
 
 Both Snakemake and Nextflow are respected, widely-used choices — pick one and learn it
-well. This course teaches Snakemake.
+well. This part teaches Snakemake.
 
 ## Honest limits
 
 - **A workflow manager does not make science reproducible by itself.** You still need to
   pin software versions, fix random seeds, record reference-data versions, and keep
-  data and code under version control (Parts 1–3 of this series!).
+  data and code under version control (Parts 1–3 of this course!).
 - **File-name-based thinking takes practice.** Wildcards feel strange for the first hour,
   then become second nature.
 - **Heavy tools still need heavy machines.** Snakemake schedules your jobs; it doesn't make
@@ -141,7 +141,7 @@ snakemake --version
   [Miniforge](https://github.com/conda-forge/miniforge) if yours is older.
 - Alternative: `python3 -m venv smk && smk/bin/pip install snakemake pygments` (needs Python ≥ 3.11).
 - **DataLad** (Lesson 5 only): `pip install datalad` or `conda install -c conda-forge datalad`
-  (plus git-annex; see the DataLad course README). Tested with DataLad 1.8.
+  (plus git-annex; see the Part 3 (DataLad) README). Tested with DataLad 1.8.
 - **Graphviz** (`dot`) draws workflow diagrams: `sudo apt install graphviz` or `conda install graphviz`.
 
 These lessons were written against **Snakemake 9.x**. Most things work on 8.x too.

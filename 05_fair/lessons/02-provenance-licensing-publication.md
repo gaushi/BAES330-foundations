@@ -1,4 +1,4 @@
-# Lesson 2 — Provenance, Licensing & Publication (Session 8)
+# Lesson 2 — Provenance, Licensing & Publication 
 
 **Goal:** make a dataset **reusable by strangers**: say who may do what with it
 (license), how to cite it, where it is archived (DOI), what produced it (provenance) —

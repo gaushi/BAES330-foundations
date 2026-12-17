@@ -8,7 +8,7 @@ the same workflow scales to a cluster.
 **Commands:** `--lint` · `--keep-going` · `--rerun-incomplete` · `--profile` · `datalad run` · `datalad rerun`
 
 **Prerequisite:** [Lesson 4](04-environments-and-provenance.md). For Parts A–D: the
-**DataLad course** (at least Lessons 1–3: `create`, `save`, `run`, `clone`, `get`) — and
+**Part 3 (DataLad)** (at least Lessons 1–3: `create`, `save`, `run`, `clone`, `get`) — and
 therefore Git and git-annex. DataLad must be installed (`datalad --version`).
 
 ---
@@ -361,5 +361,5 @@ Extend the project so that it:
 
 </details>
 
-**Previous:** [Lesson 4](04-environments-and-provenance.md) · 🎉 **Course complete!**
+**Previous:** [Lesson 4](04-environments-and-provenance.md) · 🎉 **Part complete!**
 See the [cheat sheet](../cheatsheet.md).

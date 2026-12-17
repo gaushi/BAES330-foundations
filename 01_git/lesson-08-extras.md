@@ -263,6 +263,6 @@ You now know the core of Git. Good next topics:
 - **Signed commits** — prove a commit really came from you
 - `git worktree` — check out several branches in separate folders at once
 
-See the [cheat sheet](git-cheatsheet.md) for every command from the course on one page.
+See the [cheat sheet](git-cheatsheet.md) for every command from this part on one page.
 
-**Previous:** [Lesson 7](lesson-07-pull-requests-and-collaboration.md) · 🎉 **Course complete!**
+**Previous:** [Lesson 7](lesson-07-pull-requests-and-collaboration.md) · 🎉 **Part complete!**

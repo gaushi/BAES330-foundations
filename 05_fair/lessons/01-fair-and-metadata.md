@@ -1,4 +1,4 @@
-# Lesson 1 — FAIR and Metadata (Session 7)
+# Lesson 1 — FAIR and Metadata 
 
 **Goal:** understand what FAIR means for a genomics dataset, and make your sample
 information **machine-readable**: a clean sample sheet plus a data dictionary that a
@@ -13,7 +13,7 @@ for scientific data management and stewardship*, Scientific Data —
 <https://doi.org/10.1038/sdata.2016.18>. Also skim the one-page summary at
 <https://www.go-fair.org/fair-principles/>.
 
-**Prerequisite:** basic Git (the Git course, Lessons 1–3). DataLad and Snakemake are
+**Prerequisite:** basic Git (Part 1 (Git), Lessons 1–3). DataLad and Snakemake are
 *not* required; where they help, a note says so.
 
 ---
