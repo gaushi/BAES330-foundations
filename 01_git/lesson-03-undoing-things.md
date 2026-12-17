@@ -91,13 +91,27 @@ git ls-files                       # credentials.txt must NOT be listed
 git log --oneline --all -- credentials.txt   # no output = no commit contains it
 ```
 
-> 📝 `secrets.txt` stays on your disk: it is untracked and now ignored, which is what we
+> 📝 `credentials.txt` stays on your disk: it is untracked and now ignored, which is what we
 > want. The abandoned commit that contained it is still in `git reflog` for a while. That is
 > harmless on your own machine, but it is one more reason a credential that was **pushed**
 > must be treated as compromised.
 
 > 💡 If a credential was already **pushed**, treat it as compromised: **change the password
 > or key first**, then clean up the repository.
+
+> 🧹 **Optional: remove the abandoned commit from your machine too.** The commit that
+> contained `credentials.txt` is never sent by `git push`, so on its own it is only a local
+> leftover. But anyone who copies your whole project folder, including `.git`, would copy
+> it too. To delete it for good:
+>
+> ```bash
+> git reflog expire --expire=now --all   # forget the old reflog entries
+> git gc --prune=now                     # delete commits that no branch can reach
+> ```
+>
+> ⚠️ This also removes your safety net: after it, `git reflog` can no longer rescue those
+> commits. Use it only when you are sure you don't need them, and never as a substitute
+> for changing a credential that was already pushed.
 
 ### Part B — Throw away an unstaged edit
 
