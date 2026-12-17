@@ -90,6 +90,8 @@ cd ~/git-practice
 
 ### Part A — Rename `master` to `main`
 
+> Already on `main` (`git branch` shows `* main`)? Then skip the rename: `git branch -m master main` would fail because there is no `master`. Just run the last command.
+
 ```bash
 git branch                               # shows: * master
 git branch -m master main
@@ -135,6 +137,7 @@ git commit -am "Add branch note"
 git log --oneline --graph --all          # see the fork in history
 
 git merge feature-todo                   # editor opens with "Merge branch..." — save & quit
+                                         # (vim: :wq · nano: Ctrl+O, Enter, Ctrl+X · or: git merge --no-edit feature-todo)
 git log --oneline --graph --all          # see the merge commit join both lines
 cat todo.md notes.md                     # main has both changes
 git branch -d feature-todo
