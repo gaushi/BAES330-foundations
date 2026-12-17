@@ -252,6 +252,56 @@ git status
 
 ---
 
+## Optional: a prompt that shows Git's state
+
+Do this **after** you can read `git status` without help. A prompt that shows the branch and
+the state of the repository saves you from typing `git status` all the time, but it does not
+replace reading its output.
+
+Git ships a small script for this, `git-prompt.sh`. It adds the current branch to your prompt
+and a few symbols for the state:
+
+| Symbol | Meaning |
+|--------|---------|
+| `*` | tracked files have unstaged changes |
+| `+` | there are staged changes |
+| `%` | untracked files exist |
+| `#` | the repository has no commits yet |
+| `>` / `<` / `<>` | your branch is ahead of / behind / diverged from its upstream |
+
+**Set it up (bash):**
+
+```bash
+# 1. Download the script into your home folder
+curl -o ~/.git-prompt.sh https://raw.githubusercontent.com/git/git/master/contrib/completion/git-prompt.sh
+
+# 2. Add these lines to the END of ~/.bashrc (open it with: nano ~/.bashrc)
+source ~/.git-prompt.sh
+GIT_PS1_SHOWDIRTYSTATE=1
+GIT_PS1_SHOWUNTRACKEDFILES=1
+GIT_PS1_SHOWUPSTREAM=auto
+PS1='\[\e[32m\]\u\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]\[\e[33m\]$(__git_ps1 " (%s)")\[\e[0m\] \$ '
+
+# 3. Load it in the current terminal
+source ~/.bashrc
+```
+
+Now `cd` into `~/git-practice`: the prompt ends with something like `(main *)`. Change a file, stage
+it, commit it, and watch the symbol change. Outside a repository nothing extra is shown.
+
+Notes:
+
+- The branch and symbols are plain text, so this works in any terminal with no special fonts.
+  The colours are only a bonus: always read the symbols too.
+- **Git Bash on Windows** already shows the branch in its prompt; you do not need this.
+- **macOS with zsh:** download the same file, then put `source ~/.git-prompt.sh`,
+  `setopt PROMPT_SUBST` and
+  `PROMPT='%n:%~$(__git_ps1 " (%s)") %# '` in `~/.zshrc`.
+- Want a full coloured bar? Tools such as [Starship](https://starship.rs) do this, but they
+  need an extra font and more set-up. They are optional and not needed for the course.
+
+---
+
 ## Where to go next
 
 You now know the core of Git. Good next topics:
