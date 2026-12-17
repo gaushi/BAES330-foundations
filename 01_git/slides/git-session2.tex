@@ -5,7 +5,7 @@
 \usepackage{booktabs}
 \usepackage{tikz}
 \usepackage{graphicx}
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta,positioning,calc}
 
 \usetheme{metropolis}
 \setbeamertemplate{navigation symbols}{}
@@ -304,6 +304,30 @@ git config --global init.defaultBranch main
   Already on \texttt{main}? Then the first command shows it and you can skip the rename.
 \end{frame}
 
+\begin{frame}[fragile]{Fast-forward merge, step by step}
+  \centering
+  \begin{tikzpicture}[font=\small,
+      c/.style={circle,draw=smk,fill=smk!10,minimum size=8mm,inner sep=0pt,thick},
+      mc/.style={circle,draw=smk,fill=smk!45,minimum size=8mm,inner sep=0pt,thick},
+      ar/.style={-{Latex[length=2mm]},thick},
+      lab/.style={draw,rounded corners,fill=black!5,inner sep=3pt,font=\ttfamily\scriptsize}]
+    \coordinate (pa) at (0,0); \coordinate (pb) at (2,0); \coordinate (pc) at (4,0);
+    \coordinate (pd) at (6,0); \coordinate (pe) at (8,0);
+    \node[c] (a) at (pa) {A}; \node[c] (b) at (pb) {B}; \node[c] (c) at (pc) {C};
+    \draw[ar] (b)--(a); \draw[ar] (c)--(b);
+    \node<2->[c] (d) at (pd) {D}; \node<2->[c] (e) at (pe) {E};
+    \draw<2->[ar] (d)--(c); \draw<2->[ar] (e)--(d);
+    \node<1-2>[lab] (m1) at ($(pc)+(0,1.1)$) {main}; \draw<1-2>[ar] (m1)--(c);
+    \node<3->[lab] (m2) at ($(pe)+(0,1.1)$) {main}; \draw<3->[ar] (m2)--(e);
+    \node<2->[lab] (f) at ($(pe)+(0,-1.1)$) {feature}; \draw<2->[ar] (f)--(e);
+  \end{tikzpicture}
+  \medskip
+
+  \only<1>{\textbf{Start:} \texttt{main} points at C.}%
+  \only<2>{\textbf{Branch and commit:} \texttt{git switch -c feature}, then two commits (D, E). \texttt{main} has \textbf{not moved}.}%
+  \only<3>{\textbf{\texttt{git switch main; git merge feature}:} nothing new to combine, so Git just \textbf{slides the \texttt{main} label forward} to E. \textbf{No new commit.}}
+\end{frame}
+
 \begin{frame}[fragile]{Activity 4b: a branch and a fast-forward merge}
 \begin{lstlisting}[language=bash]
 git switch -c feature-greeting
@@ -319,33 +343,35 @@ git log --oneline --graph --all
   \textbf{Discuss:} Where did \texttt{greeting.md} go when you switched to \texttt{main}? Look for ``Fast-forward'' in the merge output.
 \end{frame}
 
-\begin{frame}{Three-way merge}
-  \begin{center}
+\begin{frame}[fragile]{Three-way merge, step by step}
+  \centering
   \begin{tikzpicture}[font=\small,
-      c/.style={circle,draw=smk,fill=smk!10,minimum size=7mm,inner sep=0pt,thick},
-      ar/.style={-{Latex[length=2mm]},thick}]
-    \node[c] (a) {A};
-    \node[c,right=8mm of a] (b) {B};
-    \node[c,right=8mm of b] (c) {C};
-    \node[c,right=8mm of c] (x) {X};
-    \node[c,right=22mm of x,fill=smk!40] (m) {M};
-    \node[c,below right=8mm and 8mm of c] (d) {D};
-    \node[c,right=22mm of d] (e) {E};
-    \draw[ar] (b)--(a); \draw[ar] (c)--(b); \draw[ar] (x)--(c);
-    \draw[ar] (d)--(c); \draw[ar] (e)--(d);
-    \draw[ar] (m)--(x); \draw[ar] (m)--(e);
-    \node[above=2mm of m,font=\ttfamily\scriptsize] {main};
-    \node[below=2mm of e,font=\ttfamily\scriptsize] {feature};
+      c/.style={circle,draw=smk,fill=smk!10,minimum size=8mm,inner sep=0pt,thick},
+      mc/.style={circle,draw=smk,fill=smk!45,minimum size=8mm,inner sep=0pt,thick},
+      ar/.style={-{Latex[length=2mm]},thick},
+      lab/.style={draw,rounded corners,fill=black!5,inner sep=3pt,font=\ttfamily\scriptsize}]
+    \coordinate (pa) at (0,0); \coordinate (pb) at (1.8,0); \coordinate (pc) at (3.6,0);
+    \coordinate (px) at (5.6,0); \coordinate (pd) at (5.6,-1.5); \coordinate (pe) at (7.6,-1.5);
+    \coordinate (pm) at (9.8,0);
+    \node[c] (a) at (pa) {A}; \node[c] (b) at (pb) {B}; \node[c] (c) at (pc) {C};
+    \draw[ar] (b)--(a); \draw[ar] (c)--(b);
+    \node<2->[c] (d) at (pd) {D}; \node<2->[c] (e) at (pe) {E};
+    \draw<2->[ar] (d)--(c); \draw<2->[ar] (e)--(d);
+    \node<3->[c] (x) at (px) {X}; \draw<3->[ar] (x)--(c);
+    \node<4>[mc] (m) at (pm) {M}; \draw<4>[ar] (m)--(x); \draw<4>[ar] (m)--(e);
+    \node<1-2>[lab] (l1) at ($(pc)+(0,1.1)$) {main}; \draw<1-2>[ar] (l1)--(c);
+    \node<3>[lab] (l2) at ($(px)+(0,1.1)$) {main}; \draw<3>[ar] (l2)--(x);
+    \node<4>[lab] (l3) at ($(pm)+(0,1.1)$) {main}; \draw<4>[ar] (l3)--(m);
+    \node<2->[lab] (f) at ($(pe)+(0,-1.1)$) {feature}; \draw<2->[ar] (f)--(e);
   \end{tikzpicture}
-  \end{center}
   \medskip
-  \texttt{M} is the \textbf{merge commit}: it has two parents, one from each branch.
-  \medskip
-  \begin{itemize}
-    \item \texttt{git switch} makes your working directory match the branch, so files can appear and disappear as you switch
-    \item If both branches changed \textbf{the same lines}: a merge conflict
-  \end{itemize}
+
+  \only<1>{\textbf{Start:} \texttt{main} points at C.}%
+  \only<2>{\textbf{Branch and commit:} \texttt{feature} gets D and E. \texttt{main} has not moved yet.}%
+  \only<3>{\textbf{\texttt{main} moves on:} a new commit X. Now \textbf{both branches have new commits}: the history has \textbf{diverged}.}%
+  \only<4>{\textbf{\texttt{git merge feature}:} Git combines the two lines in a new \textbf{merge commit M with two parents} (X and E). If both changed the same lines: a conflict (Lesson 5).}
 \end{frame}
+
 
 \begin{frame}[fragile]{Activity 4c: diverge, then merge}
 \begin{lstlisting}[language=bash]
