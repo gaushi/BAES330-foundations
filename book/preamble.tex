@@ -1,0 +1,41 @@
+% BAES330 manual: Tufte-style, XeLaTeX
+\usepackage{fontspec}
+\setmainfont{Linux Libertine O}
+\setsansfont{Linux Biolinum O}
+\setmonofont[Scale=0.80]{DejaVu Sans Mono}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{smk}{HTML}{FF8200}
+\usepackage{booktabs,longtable,array,calc}
+\usepackage{fvextra}
+\usepackage{listings}
+\usepackage{url}
+\hypersetup{hidelinks}
+
+% pandoc fragments need these
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\real}[1]{#1}
+
+% code listings: small, wrapped, light rule at the left
+\lstdefinelanguage{text}{}
+\lstdefinelanguage{console}{}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,frame=l,framerule=1.2pt,rulecolor=\color{black!25},xleftmargin=1.2em,
+  aboveskip=0.8em,belowskip=0.6em,upquote=false}
+
+% quotes that were too long for the margin: a ruled block
+\renewenvironment{quote}{\par\smallskip\begin{list}{}{\setlength{\leftmargin}{1.2em}\setlength{\rightmargin}{0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0.4em}}\item\relax\footnotesize\sffamily}{\end{list}\smallskip}
+
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+% pandoc's --listings output wraps inline code in \passthrough
+\providecommand{\passthrough}[1]{#1}
+\lstdefinestyle{inline}{basicstyle=\ttfamily\small}
+
+% Tufte's soul-based caps helpers break on current LaTeX kernels: use plain versions
+\renewcommand{\allcapsspacing}[1]{#1}
+\renewcommand{\smallcapsspacing}[1]{#1}
+\renewcommand{\allcaps}[1]{\MakeUppercase{#1}}
+\renewcommand{\smallcaps}[1]{{\scshape #1}}
+\renewcommand{\textsc}[1]{{\scshape #1}}

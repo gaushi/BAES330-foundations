@@ -1,0 +1,69 @@
+\documentclass[a4paper,justified]{tufte-book}
+\input{preamble.tex}
+
+\title{BAES330 Foundations}
+\author{Gautam Shirsekar, Ph.D.}
+
+\begin{document}
+\frontmatter
+% Tufte's own \maketitle breaks on current LaTeX kernels (soul + \MakeUppercase), so the title page is set by hand
+\begin{fullwidth}
+\thispagestyle{empty}
+\vspace*{0.14\textheight}
+{\fontsize{34}{38}\selectfont\itshape BAES330 Foundations\par}
+\vspace{0.8em}
+{\fontsize{20}{24}\selectfont Git, GitHub and git-annex\par}
+\vspace{0.6em}
+{\large\itshape A hands-on manual\par}
+\vspace{4em}
+{\Large Gautam Shirsekar, Ph.D.\par}
+\vspace*{\fill}
+{\large\scshape University of Tennessee, Knoxville\par}
+\smallskip
+{\small Draft of \today\par}
+\end{fullwidth}
+\cleardoublepage
+
+\newpage
+\begin{fullwidth}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.6em}
+\thispagestyle{empty}
+\vspace*{\fill}
+\noindent\textsc{About this manual}\par
+\small
+This manual collects the hands-on lessons of the course BAES330 (Spring 2027). It is generated from the course's Markdown lessons, so the text here and the lessons in the course repository are the same.\par
+\textbf{License.} The written material is released under the Creative Commons Attribution 4.0 International license (CC BY 4.0). You may share and adapt it, including for teaching, if you give credit (``Gautam Shirsekar, BAES330 Foundations'' with a link to the course repository), link to the license, and say whether you made changes. Third-party tools named here (Git, git-annex and others) have their own licenses. The data in the lessons is synthetic.\par
+\textbf{Typeset} with the Tufte-\LaTeX{} book class. Short notes appear in the margin; commands to type appear in ruled blocks.\par
+\end{fullwidth}
+
+\tableofcontents
+
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+Reproducible research starts with remembering what you did. A script you cannot rerun, a figure whose data you cannot find, a file named \texttt{final\_v2\_REAL.bam}: each is a small loss of trust in your own work. This manual teaches the tools that prevent those losses, in the order you need them.
+
+\textbf{Git} records every version of your code and lets you undo a mistake without panic. \textbf{GitHub} lets other people see, discuss and merge your changes. \textbf{git-annex} extends the same ideas to the large files of bioinformatics (sequencing reads, alignments, reference genomes) that plain Git cannot hold.
+
+\textbf{How to use the book.} Each chapter is one lesson: a short explanation, then an exercise you type yourself. Type every command, read the output, and run \texttt{git status} often. Try the \emph{On your own} tasks and the questions before you read the answers at the end of the chapter. Short notes in the margin are tips and warnings; do not skip them.
+
+{\setcounter{secnumdepth}{-1}
+\input{build/getting-started.tex}}
+
+\mainmatter
+\part{Git and GitHub}
+\input{build/lesson-01.tex}
+\input{build/lesson-02.tex}
+\input{build/lesson-03.tex}
+\input{build/lesson-04.tex}
+\input{build/lesson-05.tex}
+\input{build/lesson-06.tex}
+\input{build/lesson-07.tex}
+\input{build/lesson-08.tex}
+
+\part{Managing large data}
+\input{build/annex-intro.tex}
+
+\appendix
+\input{build/cheatsheet.tex}
+
+\end{document}
