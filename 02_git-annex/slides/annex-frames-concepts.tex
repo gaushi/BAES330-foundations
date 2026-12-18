@@ -100,16 +100,16 @@ sample1.fastq -> ../.git/annex/objects/2q/P0/SHA256E-s3213890--a77f60.../SHA256E
 \begin{frame}{A real example: Teasdale et al. (2025), Cell Host \& Microbe}
   \centering
   \resizebox{0.97\linewidth}{!}{\begin{tikzpicture}[font=\small]
-    \node[gy,minimum width=3.2cm] (you) at (0,0) {a reader's clone\\\texttt{git annex get <path>}};
-    \node[bx,minimum width=4.4cm,minimum height=1.5cm] (gh) at (5.6,0) {\textbf{GitHub}\\\texttt{coevolutionlab/teasdale-2025-public}\\{\scriptsize code, symlinks, \texttt{git-annex} branch}};
-    \node[bx,minimum width=4.2cm,fill=smk!30,minimum height=1.1cm] (s3) at (11.8,1.0) {\textbf{S3 bucket on MPCDF}\\{\scriptsize large data files (annex content)}};
-    \node[bx,minimum width=4.2cm,fill=green!12,draw=green!50!black,minimum height=1.1cm] (zn) at (11.8,-1.0) {\textbf{Zenodo}\\{\scriptsize public download URLs for readers}};
-    \draw[ar] (gh)--(s3); \draw[ar] (gh)--(zn);
-    \draw[ar,dashed] (you)--(gh);
+    \node[gy,minimum width=3cm] (you) at (0,0) {a reader's clone\\\texttt{git annex get <path>}};
+    \node[bx,minimum width=4.6cm,minimum height=1.5cm] (gh) at (6.4,0) {\textbf{GitHub}\\\texttt{coevolutionlab/teasdale-2025-public}\\{\scriptsize code, symlinks, \texttt{git-annex} branch}};
+    \node[bx,minimum width=4cm,fill=smk!30,minimum height=1.5cm] (s3) at (12.9,0) {\textbf{S3 bucket}\\\texttt{mpcdf-s3}\\{\scriptsize the large data files}};
+    \draw[ar] (you)--node[above,lab]{\texttt{git clone}}(gh);
+    \draw[ar,smk!70!black] (gh)--node[above,lab]{points to}(s3);
+    \draw[ar,dashed,smk!70!black] (s3.south) to[bend left=18] node[below,lab]{data arrive here} (you.south);
   \end{tikzpicture}}
 
   \small
-  The paper's repository is a \textbf{git-annex repository on GitHub}: Git holds the code and the symlinks, and the big files live outside it. Readers clone it, then \texttt{git annex get} only the folders they need and run \texttt{git annex fsck} to verify them. Reads and genomes are also in ENA (PRJEB91362).
+  Readers work only with the \textbf{GitHub} repository. It holds the code, the symlinks and the \texttt{git-annex} branch, which tell git-annex that the data are in an \textbf{S3 bucket on mpcdf-s3}. So \texttt{git annex get} fetches the files from the bucket \emph{by way of the repository}, and \texttt{git annex fsck} verifies them. Reads and genomes are also in ENA (PRJEB91362).
   \smallskip
 
   {\scriptsize \texttt{github.com/coevolutionlab/teasdale-2025-public} \quad Zenodo DOI 10.5281/zenodo.15828128}
