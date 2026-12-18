@@ -31,8 +31,32 @@ what each of your three fixes did to the history (added a commit, or rewrote his
 
 Upload **two files** to the Homework 1 assignment:
 
-1. **`homework.md`**: for each of the three problems, say *what was wrong*, *how you fixed it*, whether the fix
-   *added a commit or rewrote history*, and *one thing you learned*.
+1. **`homework.md`**: copy this template and fill it in. Short answers are fine; commands go in backticks.
+   The fields match how it is graded (*what was wrong* = diagnosis, *fix* = the repair, *learned* = reflection).
+
+```markdown
+# Homework 1: Rescue mission (<netid>)
+
+## Problem 1: Lost work
+- **What was wrong:**
+- **Fix (commands):**
+- **Added a commit, or rewrote history?**
+- **What I learned:**
+
+## Problem 2: Credential in the history
+- **What was wrong:**
+- **Fix (commands):**
+- **What else must be done, and why:**
+- **Added a commit, or rewrote history?**
+- **What I learned:**
+
+## Problem 3: Conflict markers
+- **What was wrong:**
+- **Fix (commands):**
+- **Added a commit, or rewrote history?**
+- **What I learned:**
+```
+
 2. **`<netid>_hw1.zip`**: your whole repository, including its hidden `.git` folder. The history inside it is how
    your fixes are checked. Make it from your home folder:
 
