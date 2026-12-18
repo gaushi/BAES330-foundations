@@ -65,6 +65,8 @@ machine you can reach over SSH works if you create a bare repository on it (`git
   Only two things change: the **URL** you give to `git remote add origin`, and the **page where you upload
   your public SSH key** (every host has one under its account settings).
 - The names differ a little: GitLab calls a pull request a **merge request**.
+- **Prefer a non-profit host?** There is a full Codeberg version of this lesson:
+  [Lesson 6, Codeberg version](lesson-06-codeberg.md). Do one or the other.
 - We use **GitHub** in this course because it is what most bioinformatics projects, preprint and data-archive
   links, and workflow collections use, and Lesson 7 uses its pull-request pages.
 

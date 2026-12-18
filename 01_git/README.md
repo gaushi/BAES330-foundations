@@ -12,7 +12,7 @@ concept section followed by exercises you type in your own terminal.
 | 3 | [Undoing things](lesson-03-undoing-things.md) | `restore`, `commit --amend`, `revert`, `reset`, `reflog` |
 | 4 | [Branches](lesson-04-branches.md) | `branch`, `switch`, `merge` |
 | 5 | [Merge conflicts](lesson-05-merge-conflicts.md) | causing and resolving conflicts |
-| 6 | [GitHub & remotes](lesson-06-github-and-remotes.md) | `remote`, `push`, `pull`, `clone`, `fetch` |
+| 6 | [GitHub & remotes](lesson-06-github-and-remotes.md) (or the [Codeberg version](lesson-06-codeberg.md), a non-profit host) | `remote`, `push`, `pull`, `clone`, `fetch` |
 | 7 | [Collaboration & pull requests](lesson-07-pull-requests-and-collaboration.md) | forks, pull requests, feature-branch workflow |
 | 8 | [Power tools](lesson-08-extras.md) | `stash`, `rebase`, tags, `cherry-pick`, aliases, optional Git prompt |
 | ⭐ | [Cheat sheet](git-cheatsheet.md) | every command from this part on one page |
