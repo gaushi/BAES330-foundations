@@ -234,7 +234,7 @@ rm -rf ~/Spoon-Knife
    - **Target branches → Add target → Include default branch**
    - Tick **Require a pull request before merging** (leave *required approvals* at **0**
      when working alone)
-   - Tick **Block force pushes**
+   - Leave **Block force pushes** ticked (GitHub ticks it by default; tick it if it is not)
 3. Click **Create**.
 4. Now try to break the rule from your terminal:
 
