@@ -22,8 +22,8 @@ terminal, in the same style as the [Part 1: Git & GitHub](../01_git/README.md).
 
 ## Slides
 
-- [`slides/annex-intro.pdf`](slides/annex-intro.pdf): the whole of Part 2 (this introduction as slides, with diagrams; 21 slides).
-- The Session 4 Git deck, [`../01_git/slides/git-session4.pdf`](../01_git/slides/git-session4.pdf), ends with the first five slides of this introduction (the idea, no typing).
+- [`slides/annex-intro.pdf`](slides/annex-intro.pdf): the whole of Part 2 (this introduction as slides, with diagrams; 22 slides).
+- The Session 4 Git deck, [`../01_git/slides/git-session4.pdf`](../01_git/slides/git-session4.pdf), ends with the first slides of this introduction (the idea and the Teasdale et al. example, no typing).
 
 ---
 
@@ -108,6 +108,16 @@ git-annex keeps **Git for the small stuff** and adds a layer that tracks big fil
 
 git-annex is **not** a pipeline manager. Pair it with **Snakemake** or **Nextflow**: they
 decide *what to compute*; git-annex decides *where the data lives and what version it is*.
+
+## A real example: Teasdale et al. (2025)
+
+The code-and-data repository for **Teasdale *et al.* (2025), *Cell Host & Microbe***
+([`coevolutionlab/teasdale-2025-public`](https://github.com/coevolutionlab/teasdale-2025-public),
+archived on Zenodo, DOI [10.5281/zenodo.15828128](https://doi.org/10.5281/zenodo.15828128)) is a git-annex repository
+on GitHub. Git holds the code and the symlinks; the large data files live in an **S3 bucket on MPCDF** and are also
+available through public Zenodo URLs, so a reader can clone the repository and `git annex get` only the folders they need,
+then check them with `git annex fsck`. Its [`git-annex.md`](https://github.com/coevolutionlab/teasdale-2025-public/blob/main/git-annex.md)
+is a good short example of how to hand annexed data to readers. (The sequencing reads and genomes are also deposited in ENA, project PRJEB91362.)
 
 ## Honest limits
 
