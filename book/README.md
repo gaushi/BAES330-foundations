@@ -21,3 +21,8 @@ How it works (`build.py`):
 
 Fonts: Linux Libertine, Linux Biolinum and DejaVu Sans Mono. Tufte's own `\maketitle` is replaced by a hand-set title page
 because it fails on current LaTeX kernels.
+
+## Figures and margin notes
+
+- `figures.tex` holds the diagrams (adapted from the slides, sharing `../slides/tikz-styles.tex`). `build.py` inserts them after chosen headings (the `FIGURES` table).
+- Long callouts become margin notes. `python3 fit_margins.py` rebuilds, finds notes that run off the bottom of a page, and lists them in `demote.txt`; those are then set inline instead. Run it after changing the text.

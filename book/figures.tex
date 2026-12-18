@@ -1,0 +1,207 @@
+% Figures for the manual, adapted from the slide diagrams (slides/tikz-styles.tex defines the shared styles).
+\newcommand{\mfig}[3][1]{\begin{marginfigure}\centering\resizebox{#1\linewidth}{!}{#2}\caption{#3}\end{marginfigure}}
+% like \mfig but shifted up by 5 cm (for figures that sit near the bottom of a page)
+\newcommand{\mfigup}[3][1]{\begin{marginfigure}[-5cm]\centering\resizebox{#1\linewidth}{!}{#2}\caption{#3}\end{marginfigure}}
+\newcommand{\wfig}[3][t]{\begin{figure*}[!#1]\centering\resizebox{0.92\linewidth}{!}{#2}\caption{#3}\end{figure*}}
+
+% ---- Chapter 1
+\newcommand{\figAreas}{\mfig[0.62]{\begin{tikzpicture}[font=\small]
+  \node[bx,minimum width=3.6cm] (w) at (0,0) {\textbf{Working directory}\\{\scriptsize files you edit}};
+  \node[bx,minimum width=3.6cm] (s) at (0,-2.0) {\textbf{Staging area}\\{\scriptsize next snapshot}};
+  \node[bx,minimum width=3.6cm,fill=smk!30] (r) at (0,-4.0) {\textbf{Repository}\\{\scriptsize history in \texttt{.git}}};
+  \draw[ar] (w)--node[right,font=\ttfamily\scriptsize]{git add}(s);
+  \draw[ar] (s)--node[right,font=\ttfamily\scriptsize]{git commit}(r);
+\end{tikzpicture}}{The three areas a change passes through.}}
+
+% ---- Chapter 3
+\newcommand{\figResetGrid}{\wfig[b]{\begin{tikzpicture}[font=\scriptsize,
+  h/.style={font=\bfseries\small,align=center},
+  b/.style={rounded corners,draw=black!50,minimum width=3.9cm,minimum height=0.95cm,align=center,inner sep=2pt},
+  keep/.style={b,fill=green!25},lose/.style={b,fill=red!22},same/.style={b,fill=black!7},
+  m/.style={font=\ttfamily\small\bfseries,anchor=east}]
+  \node[h] at (3.0,0.9) {Repository\\[-1pt]\scriptsize (branch label)};
+  \node[h] at (7.1,0.9) {Staging area};
+  \node[h] at (11.2,0.9) {Working directory\\[-1pt]\scriptsize (your files)};
+  \node[m] at (0.8,-0.2) {--soft};
+  \node[same] at (3.0,-0.2) {\texttt{main} moves back one commit};
+  \node[keep] at (7.1,-0.2) {last commit's changes\\\textbf{staged}};
+  \node[keep] at (11.2,-0.2) {changes \textbf{still in your files}};
+  \node[m] at (0.8,-1.4) {--mixed};
+  \node[same] at (3.0,-1.4) {\texttt{main} moves back one commit};
+  \node[lose] at (7.1,-1.4) {\textbf{emptied}\\(matches the older commit)};
+  \node[keep] at (11.2,-1.4) {changes \textbf{still in your files}};
+  \node[m] at (0.8,-2.6) {--hard};
+  \node[same] at (3.0,-2.6) {\texttt{main} moves back one commit};
+  \node[lose] at (7.1,-2.6) {\textbf{emptied}\\(matches the older commit)};
+  \node[lose] at (11.2,-2.6) {files reset to the older commit:\\changes \textbf{deleted from disk}};
+\end{tikzpicture}}{Where the changes go after \texttt{git reset}. Green: the changes survive there. Red: they are gone from there. The commit itself is not erased; it stays in \texttt{.git}.}}
+
+\newcommand{\figReflog}{\mfig{\begin{tikzpicture}[font=\small]
+  \node[c] (a) at (0,0) {A}; \node[c] (b) at (1.4,0) {B}; \node[cg] (t) at (2.8,0) {T};
+  \draw[ar] (b)--(a); \draw[ar,dashed] (t)--(b);
+  \node[lab,draw,rounded corners,fill=black!5,inner sep=2pt,above=4mm of b] (m) {\texttt{main} (HEAD)}; \draw[ar] (m)--(b);
+  \node[lab,below=4mm of t] {T: \texttt{reflog} still\\lists it};
+\end{tikzpicture}}{After \texttt{reset --hard} to B, commit T is on no branch, but \texttt{git reflog} can bring it back.}}
+
+% ---- Chapter 4
+\newcommand{\figBranches}{\mfig{\begin{tikzpicture}[font=\small]
+  \node[c] (a) at (0,0) {A}; \node[c] (b) at (1.3,0) {B}; \node[c] (c) at (2.6,0) {C};
+  \node[cf] (d) at (3.9,0.9) {D};
+  \draw[ar] (b)--(a); \draw[ar] (c)--(b); \draw[ar] (d)--(c);
+  \node[font=\ttfamily\scriptsize,draw,rounded corners,fill=black!5,inner sep=2pt,below=3mm of c] (m) {main}; \draw[ar] (m)--(c);
+  \node[font=\ttfamily\scriptsize,draw,rounded corners,fill=black!5,inner sep=2pt,above=3mm of d] (f) {feature}; \draw[ar] (f)--(d);
+\end{tikzpicture}}{A branch is only a movable label on a commit.}}
+
+\newcommand{\figFF}{\mfig[0.95]{\begin{tikzpicture}[font=\small]
+  \node[c] (a) at (0,0) {A}; \node[c] (c) at (1.2,0) {C};
+  \node[c] (d) at (2.4,0) {D}; \node[c] (e) at (3.6,0) {E};
+  \draw[ar] (c)--(a); \draw[ar] (d)--(c); \draw[ar] (e)--(d);
+  \node[draw,rounded corners,fill=black!5,inner sep=2pt,font=\ttfamily\scriptsize,above=3mm of c] (m1) {main}; \draw[ar,dashed] (m1)--(c);
+  \node[draw,rounded corners,fill=smk!30,inner sep=2pt,font=\ttfamily\scriptsize,above=3mm of e] (m2) {main}; \draw[ar] (m2)--(e);
+\end{tikzpicture}}{Fast-forward merge: before (grey) and after (orange), \texttt{main} only slides forward to E. No new commit.}}
+
+\newcommand{\figThreeWay}{\mfig{\begin{tikzpicture}[font=\scriptsize]
+  \node[c] (a) at (0,0) {A}; \node[c] (b) at (1.2,0) {B};
+  \node[c] (m) at (2.4,0.8) {C}; \node[cf] (f) at (2.4,-0.8) {D};
+  \node[cf,minimum size=8mm] (x) at (3.8,0) {M};
+  \draw[ar] (b)--(a); \draw[ar] (m)--(b); \draw[ar] (f)--(b);
+  \draw[ar] (x)--(m); \draw[ar] (x)--(f);
+  \node[draw,rounded corners,fill=smk!30,inner sep=2pt,font=\ttfamily\scriptsize,right=2mm of x] {main};
+\end{tikzpicture}}{Three-way merge: both branches moved, so Git creates a merge commit M with two parents.}}
+
+% ---- Chapter 5
+\newcommand{\figConflict}{\mfig[0.95]{\begin{tikzpicture}[font=\small]
+  \node[c] (a) at (0,0) {A}; \node[c] (b) at (1.3,0) {B};
+  \node[c] (m) at (2.8,1.0) {M}; \node[c] (f) at (2.8,-1.0) {F};
+  \draw[ar] (b)--(a); \draw[ar] (m)--(b); \draw[ar] (f)--(b);
+  \node[font=\ttfamily\scriptsize,above=1mm of m] {main: Hello, World!};
+  \node[font=\ttfamily\scriptsize,below=1mm of f] {feature: Hi, Git!};
+\end{tikzpicture}}{Both branches changed the same line, so Git cannot decide and asks you.}}
+
+% ---- Chapter 6
+\newcommand{\figRemotes}{\mfig[0.5]{\begin{tikzpicture}[font=\small]
+  \node[bx,minimum width=3.4cm] (l) at (0,0) {\textbf{Your computer}\\{\scriptsize local repo}};
+  \node[bx,minimum width=3.4cm,fill=smk!30] (g) at (0,-3) {\textbf{GitHub}\\{\scriptsize \texttt{origin}}};
+  \draw[ar] ([xshift=-6mm]l.south)--node[left,font=\ttfamily\scriptsize]{push}([xshift=-6mm]g.north);
+  \draw[ar] ([xshift=6mm]g.north)--node[right,font=\ttfamily\scriptsize]{pull}([xshift=6mm]l.south);
+\end{tikzpicture}}{A remote is a copy of the repository on another machine.}}
+
+\newcommand{\figSSH}{\mfigup[0.5]{\begin{tikzpicture}[font=\small]
+  \node[bx,minimum width=3.6cm,fill=red!12,draw=red!70!black] (p) at (0,0) {\textbf{Private key}\\{\scriptsize stays on your computer}};
+  \node[bx,minimum width=3.6cm,fill=green!14,draw=green!50!black] (u) at (0,-2.6) {\textbf{Public key} (\texttt{.pub})\\{\scriptsize you give it to GitHub}};
+  \draw[ar] (p)--node[right,font=\scriptsize]{matches}(u);
+\end{tikzpicture}}{GitHub checks that you hold the private key that matches the public key on your account.}}
+
+% ---- Chapter 7
+\newcommand{\figWorkflow}{\wfig{\begin{tikzpicture}[font=\small,
+  st/.style={draw=smk,rounded corners,fill=smk!10,minimum width=3.3cm,minimum height=1.0cm,align=center,thick}]
+  \node[st] (a) at (0,0) {1. \texttt{pull} \texttt{main}};
+  \node[st] (b) at (4,0) {2. \texttt{switch -c} branch};
+  \node[st] (c) at (8,0) {3. edit, commit};
+  \node[st] (d) at (8,-1.7) {4. \texttt{push -u origin}};
+  \node[st,fill=smk!30] (e) at (4,-1.7) {5. open the PR};
+  \node[st,fill=smk!30] (f) at (0,-1.7) {6. review, merge};
+  \node[st] (g) at (0,-3.4) {7. \texttt{pull} \texttt{main}};
+  \node[st] (h) at (4,-3.4) {8. \texttt{branch -d}};
+  \draw[ar] (a)--(b); \draw[ar] (b)--(c); \draw[ar] (c)--(d); \draw[ar] (d)--(e);
+  \draw[ar] (e)--(f); \draw[ar] (f)--(g); \draw[ar] (g)--(h);
+\end{tikzpicture}}{The feature-branch workflow. Darker boxes happen on GitHub; the others in your terminal.}}
+
+\newcommand{\figMergeButtons}{\wfig{\begin{tikzpicture}[font=\small]
+  % merge commit
+  \begin{scope}
+    \node[c] (a) at (0,0) {A}; \node[c] (b) at (1.2,0) {B}; \node[c] (m) at (3.4,0) {M};
+    \node[cf] (f1) at (1.9,1.2) {F1}; \node[cf] (f2) at (3.1,1.2) {F2};
+    \draw[ar] (b)--(a); \draw[ar] (f1)--(b); \draw[ar] (f2)--(f1); \draw[ar] (m)--(b); \draw[ar] (m)--(f2);
+    \node[lab,below=4mm of b,xshift=8mm] {\textbf{Merge commit}\\keeps every commit};
+  \end{scope}
+  \begin{scope}[xshift=6.2cm]
+    \node[c] (a) at (0,0) {A}; \node[c] (b) at (1.2,0) {B}; \node[cf] (s) at (2.4,0) {S};
+    \node[cg] (f1) at (1.9,1.2) {F1}; \node[cg] (f2) at (3.1,1.2) {F2};
+    \draw[ar] (b)--(a); \draw[ar] (s)--(b); \draw[ar,dashed,black!40] (f1)--(b); \draw[ar,dashed,black!40] (f2)--(f1);
+    \node[lab,below=4mm of b,xshift=6mm] {\textbf{Squash and merge}\\F1 + F2 become one commit};
+  \end{scope}
+  \begin{scope}[xshift=12.4cm]
+    \node[c] (a) at (0,0) {A}; \node[c] (b) at (1.2,0) {B}; \node[cf] (f1) at (2.4,0) {F1'}; \node[cf] (f2) at (3.6,0) {F2'};
+    \draw[ar] (b)--(a); \draw[ar] (f1)--(b); \draw[ar] (f2)--(f1);
+    \node[lab,below=4mm of b,xshift=9mm] {\textbf{Rebase and merge}\\copies onto \texttt{main}};
+  \end{scope}
+\end{tikzpicture}}{Three ways GitHub can merge a pull request.}}
+
+\newcommand{\figSquash}{\mfig{\begin{tikzpicture}[font=\scriptsize]
+  \node[c] (a) at (0,0) {A}; \node[cf] (s) at (1.6,0) {S};
+  \node[cf] (c1) at (0.9,-1.4) {c1}; \node[cf] (c2) at (2.3,-1.4) {c2};
+  \draw[ar] (s)--(a); \draw[ar] (c1)--(a); \draw[ar] (c2)--(c1);
+  \node[lab,right=1mm of s] {\texttt{main}};
+  \node[lab,below=1mm of c2,xshift=-4mm] {\texttt{feature-readme}};
+\end{tikzpicture}}{After a squash merge, S has the same changes as c1 and c2 but is a new commit, so \texttt{git branch -d} reports the branch as not merged.}}
+
+\newcommand{\figFork}{\mfig[0.62]{\begin{tikzpicture}[font=\small]
+  \node[bx,minimum width=3.4cm] (u) at (0,0) {\textbf{upstream}\\{\scriptsize original project}};
+  \node[bx,minimum width=3.4cm] (f) at (0,-2.4) {\textbf{origin}\\{\scriptsize your fork on GitHub}};
+  \node[gy,minimum width=3.4cm] (c) at (0,-4.8) {\scriptsize your computer\\(clone of your fork)};
+  \draw[ar] (f)--node[right,font=\scriptsize]{Pull Request}(u);
+  \draw[ar] (c)--node[right,font=\ttfamily\scriptsize]{git push}(f);
+\end{tikzpicture}}{A fork lets you contribute to a project you do not own.}}
+
+\newcommand{\figRule}{\wfig{\begin{tikzpicture}[font=\small]
+  \node[bx] (pc) at (0,0) {your\\computer};
+  \node[bx,fill=red!10,draw=red!70!black] (rej) at (6,1.3) {\texttt{main}\\protected};
+  \node[bx,fill=smk!25] (br) at (6,-1.3) {branch\\\texttt{feature-x}};
+  \node[bx,fill=green!15,draw=green!50!black] (pr) at (10,-1.3) {pull\\request};
+  \node[bx,fill=red!10,draw=red!70!black] (m2) at (10,1.3) {\texttt{main}\\updated};
+  \draw[ard] (pc)--node[above,sloped,lab,red!70!black]{\texttt{git push} to \texttt{main}: \textbf{rejected}}(rej);
+  \draw[ar,green!50!black] (pc)--node[below,sloped,lab,green!50!black]{\texttt{git push} branch}(br);
+  \draw[ar,green!50!black] (br)--(pr);
+  \draw[ar,green!50!black] (pr)--node[right,lab]{merge}(m2);
+\end{tikzpicture}}{With branch protection on, the only way into \texttt{main} is a pull request.}}
+
+% ---- git-annex chapter
+\newcommand{\figSizes}{\wfig{\begin{tikzpicture}[font=\scriptsize,x=0.13cm]
+  \foreach \n/\w/\t/\k in {{{Raw reads (FASTQ.gz), one sample}/25/{1--50 GB}/0},
+    {{Alignments (BAM/CRAM), one sample}/50/{5--100 GB}/1},
+    {{Reference genome (human)}/3/{$\sim$3 GB}/2},
+    {{Aligner index (STAR, BWA)}/15/{5--30 GB}/3},
+    {{Variant calls (VCF.gz), cohort}/30/{1--100 GB}/4}}{
+    \node[anchor=east] at (-0.2,-\k*0.8) {\n};
+    \fill[smk] (0,-\k*0.8-0.25) rectangle (\w,-\k*0.8+0.25);
+    \node[anchor=west] at (\w+0.5,-\k*0.8) {\t};
+  }
+  \node[anchor=east,font=\scriptsize\bfseries] at (-0.2,-4.0) {Scripts, configs, notebooks};
+  \fill[red!70!black] (0,-4.25) rectangle (0.05,-3.75);
+  \node[anchor=west,font=\scriptsize\bfseries] at (0.6,-4.0) {kilobytes (this sliver)};
+\end{tikzpicture}}{Typical file sizes in a genomics project. Your scripts are the sliver.}}
+
+\newcommand{\figRouting}{\mfig[0.95]{\begin{tikzpicture}[font=\small]
+  \node[bx,minimum width=2.4cm] (f) at (0,0) {a file};
+  \node[gy,minimum width=3.2cm] (r) at (0,-1.6) {rule:\\\texttt{annex.largefiles}};
+  \node[bx,minimum width=2.7cm,fill=green!12,draw=green!50!black] (g) at (-1.7,-3.6) {\textbf{plain Git}\\{\scriptsize scripts, \texttt{.md}}};
+  \node[bx,minimum width=2.7cm,fill=smk!30] (a) at (1.7,-3.6) {\textbf{annex}\\{\scriptsize FASTQ, BAM}};
+  \draw[ar] (f)--(r); \draw[ar] (r)--(g); \draw[ar] (r)--(a);
+\end{tikzpicture}}{One rule sorts files into plain Git or the annex.}}
+
+\newcommand{\figSymlink}{\wfig{\begin{tikzpicture}[font=\scriptsize]
+  \node[bx] (sl) at (0,0) {\texttt{raw/sample1.fastq}\\\textbf{symlink}, in Git ($\sim$200 bytes)};
+  \node[bx] (obj) at (7.4,0) {\texttt{.git/annex/objects/\ldots/}\\\texttt{SHA256E-s3213890--a77f60\ldots}\\\textbf{content} (3 MB here), \emph{not} in Git history};
+  \node[gy,fill=white] (br) at (7.4,-2.1) {\texttt{git-annex} branch:\\which repository holds which content};
+  \draw[ar] (sl)--node[above,lab]{points to}(obj);
+  \draw[ar,dashed] (br)--(obj);
+  \node[lab] at (0,-1.4) {Git history records\\\textbf{only this link}};
+\end{tikzpicture}}{What Git stores (a symlink) and what git-annex stores (the content and a record of where it is).}}
+
+\newcommand{\figKey}{\mfig[0.95]{\begin{tikzpicture}[font=\small]
+  \node[bx,minimum width=2.8cm] (a) at (0,0) {\texttt{SHA256E}};
+  \node[bx,minimum width=2.8cm,fill=smk!25] (b) at (0,-1.2) {\texttt{-s3213890}};
+  \node[bx,minimum width=2.8cm,fill=smk!40] (c) at (0,-2.4) {\texttt{--a77f6050\ldots}};
+  \node[anchor=west,font=\scriptsize] at (1.6,0) {backend};
+  \node[anchor=west,font=\scriptsize] at (1.6,-1.2) {size in bytes};
+  \node[anchor=west,font=\scriptsize] at (1.6,-2.4) {checksum};
+\end{tikzpicture}}{A git-annex key: backend, size in bytes, and the checksum of the content.}}
+
+\newcommand{\figTeasdale}{\wfig{\begin{tikzpicture}[font=\small]
+  \node[gy,minimum width=3cm] (you) at (0,0) {a reader's clone\\\texttt{git annex get <path>}};
+  \node[bx,minimum width=4.6cm,minimum height=1.5cm] (gh) at (6.4,0) {\textbf{GitHub}\\\texttt{coevolutionlab/teasdale-2025-public}\\{\scriptsize code, symlinks, \texttt{git-annex} branch}};
+  \node[bx,minimum width=4cm,fill=smk!30,minimum height=1.5cm] (s3) at (12.9,0) {\textbf{S3 bucket}\\\texttt{mpcdf-s3}\\{\scriptsize the large data files}};
+  \draw[ar] (you)--node[above,lab]{\texttt{git clone}}(gh);
+  \draw[ar,smk!70!black] (gh)--node[above,lab]{points to}(s3);
+\end{tikzpicture}}{The data of Teasdale et al. (2025) reach readers through the GitHub repository, which points to an S3 bucket.}}

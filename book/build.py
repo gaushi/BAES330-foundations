@@ -16,7 +16,30 @@ EMOJI = {  # not in the book fonts: replace with words
     "✅": "Yes:", "❌": "No:", "💡": "Tip:", "📝": "Note:", "🧹": "Clean up:",
     "🛑": "Stop:", "🎉": "", "⭐": "", "⏱️": "Timing:", "⏱": "Timing:", "\ufe0f": "",
 }
-MARGIN_MAX = 330   # blockquotes shorter than this become margin notes
+MARGIN_MAX = 330
+DEMOTE_FILE = HERE / "demote.txt"      # keys of margin notes that did not fit on their page (written by fit_margins.py)
+NOTES = []                             # registry of margin notes (written to build/notes.json)
+# figures inserted right after a heading: (chapter file stem, heading text) -> figure macro
+FIGURES = {
+    ("lesson-01", "The three areas"): ["figAreas"],
+    ("lesson-03", "The three flavors"): ["figResetGrid"],
+    ("lesson-03", "Safety net"): ["figReflog"],
+    ("lesson-04", "What is a branch"): ["figBranches"],
+    ("lesson-04", "Two kinds of merge"): ["figFF", "figThreeWay"],
+    ("lesson-05", "What is a merge conflict"): ["figConflict"],
+    ("lesson-06", "Remotes"): ["figRemotes"],
+    ("lesson-06", "How do you prove who you are"): ["figSSH"],
+    ("lesson-07", "The feature-branch workflow"): ["figWorkflow"],
+    ("lesson-07", "Three ways GitHub can merge"): ["figMergeButtons"],
+    ("lesson-07", "Forks (contributing"): ["figFork"],
+    ("lesson-07", "Protecting"): ["figRule"],
+    ("lesson-07", "Part A"): ["figSquash"],
+    ("annex-intro", "The problem: Git was built"): ["figSizes"],
+    ("annex-intro", "The idea: track"): ["figSymlink"],
+    ("annex-intro", "What this gives"): ["figRouting"],
+    ("annex-intro", "How it compares"): ["figKey"],
+    ("annex-intro", "A real example"): ["figTeasdale"],
+}   # blockquotes shorter than this become margin notes
 
 
 def pandoc(md, fmt="markdown", extra=()):
@@ -44,6 +67,10 @@ def clean(md):
     return md
 
 
+def demoted():
+    return set(DEMOTE_FILE.read_text(encoding="utf-8").splitlines()) if DEMOTE_FILE.exists() else set()
+
+
 def margin_notes(md):
     """Short top-level blockquotes (no code) become Tufte margin notes."""
     out, lines, i, fence = [], md.split("\n"), 0, False
@@ -56,7 +83,9 @@ def margin_notes(md):
             while j < len(lines) and lines[j].startswith(">"):
                 j += 1
             block = "\n".join(re.sub(r"^> ?", "", l) for l in lines[i:j])
-            if "```" not in block and len(block) <= MARGIN_MAX:
+            key = re.sub(r"\s+", " ", block).strip()[:60]
+            if "```" not in block and len(block) <= MARGIN_MAX and key not in demoted():
+                NOTES.append({"key": key, "text": block})
                 tex = fix_code(pandoc(block)).strip()
                 out.append("```{=latex}\n\\marginnote{" + tex + "}\n```")
                 i = j
@@ -77,7 +106,7 @@ def tex_escape(t):
 def fix_code(tex):
     """pandoc --listings output -> plain \\texttt (inline) and fvextra Verbatim (blocks): both handle Unicode."""
     tex = re.sub(r"\\passthrough\{\\lstinline(.)(.*?)\1\}", lambda m: "\\texttt{" + tex_escape(re.sub(r"\\([_#%&{}^~\\])", r"\1", m.group(2))) + "}", tex, flags=re.S)
-    tex = re.sub(r"\\begin\{lstlisting\}(\[[^\]]*\])?", r"\\begin{Verbatim}[breaklines,breakanywhere,fontsize=\\footnotesize,frame=leftline,framerule=1.2pt,rulecolor=\\color{black!25},xleftmargin=0.8em]", tex)
+    tex = re.sub(r"\\begin\{lstlisting\}(\[[^\]]*\])?", r"\\begin{Verbatim}[breaklines,breakanywhere,fontsize=\\footnotesize,xleftmargin=0.8em,bgcolor=black!4]", tex)
     tex = tex.replace("\\end{lstlisting}", "\\end{Verbatim}")
     tex = tex.replace("\\begin{longtable}", "{\\small\\begin{longtable}").replace("\\end{longtable}", "\\end{longtable}}")
     return tex
@@ -98,13 +127,51 @@ def link_footnotes(md):
     return "\n".join(out)
 
 
-def chapter(md, title=None):
+def add_figures(md, stem):
+    """Insert figure macros (raw LaTeX) after the first block that follows the matching heading.
+
+    A float placed straight after a heading can leave the heading stranded at a page bottom, so the figure
+    goes after the first paragraph, list or table instead.
+    """
+    lines = md.split("\n")
+    out, pending, i = [], [], 0
+    while i < len(lines):
+        ln = lines[i]
+        out.append(ln)
+        m = re.match(r"#{2,4} (.*)", ln)
+        if m:
+            for (st, text), figs in FIGURES.items():
+                if st == stem and text in m.group(1):
+                    pending = list(figs)
+        elif pending and ln.strip() == "":
+            # blank line: if the next non-blank line starts a block, copy that block, then emit the figures
+            k = i + 1
+            while k < len(lines) and lines[k].strip() == "":
+                k += 1
+            if k < len(lines) and not lines[k].startswith("#") and not lines[k].startswith("```"):
+                end = k
+                while end < len(lines) and lines[end].strip() != "":
+                    end += 1
+                out.extend(lines[i + 1:end])
+                out += [""]
+                for f in pending:
+                    out += ["```{=latex}", "\\" + f, "```", ""]
+                pending = []
+                i = end
+                continue
+        i += 1
+    return "\n".join(out)
+
+
+def chapter(md, title=None, stem=None):
     md = clean(md)
     if title:
         md = re.sub(r"^# .*$", "# " + title, md, count=1, flags=re.M)
     else:
         md = re.sub(r"^# Lesson \d+ — ", "# ", md, count=1, flags=re.M)
     md = re.sub(r"^(#{2,4}) \d+\. ", r"\1 ", md, flags=re.M)   # drop hand-numbered headings
+    if stem:
+        md = add_figures(md, stem)
     md = link_footnotes(margin_notes(md))
     return fix_code(pandoc(md))
 
@@ -127,13 +194,13 @@ def main():
 
     for f in sorted(git.glob("lesson-0*.md")):
         n = f.name[7:9]
-        chapters.append((f"lesson-{n}", chapter(f.read_text(encoding="utf-8"))))
+        chapters.append((f"lesson-{n}", chapter(f.read_text(encoding="utf-8"), stem=f"lesson-{n}")))
 
     # git-annex introduction (from the Part 2 README)
     annex = (ROOT / "02_git-annex" / "README.md").read_text(encoding="utf-8")
     body = section(annex, "# Introduction: why git-annex", "## Before you start")
     body = re.sub(r"## How it works in one picture.*", "", body, flags=re.S)
-    chapters.append(("annex-intro", chapter(body, "git-annex: Git for the Data")))
+    chapters.append(("annex-intro", chapter(body, "git-annex: Git for the Data", stem="annex-intro")))
 
     # Cheat sheet (appendix)
     cheat = (git / "git-cheatsheet.md").read_text(encoding="utf-8")
@@ -143,7 +210,9 @@ def main():
         (BUILD / f"{name}.tex").write_text(tex, encoding="utf-8")
     (BUILD / "chapters.tex").write_text(
         "\n".join(f"\\input{{build/{n}.tex}}" if True else "" for n, _ in chapters), encoding="utf-8")
-    print("chapters:", [n for n, _ in chapters])
+    import json
+    (BUILD / "notes.json").write_text(json.dumps(NOTES, indent=1), encoding="utf-8")
+    print("chapters:", [n for n, _ in chapters], "| margin notes:", len(NOTES))
 
 
 if __name__ == "__main__":
