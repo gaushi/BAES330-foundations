@@ -13,3 +13,4 @@ not touch it. `git fetch --prune` removes copies of branches
 "not merged" because the squash made a *new* commit. If you'
 Caution: `git reset --hard origin/main` throws away local wo
 GitHub, use `git branch -D feature-readme`.
+the commits you're discarding were rejected or are unwanted 
