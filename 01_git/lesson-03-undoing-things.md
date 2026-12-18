@@ -97,7 +97,8 @@ git log --oneline --all -- credentials.txt   # no output = no commit contains it
 > must be treated as compromised.
 
 > 💡 If a credential was already **pushed**, treat it as compromised: **change the password
-> or key first**, then clean up the repository.
+> or key first**, then clean up the repository. ("Rotating" a key means creating a new one and
+> cancelling the old one, so a leaked copy no longer works.)
 
 > 🧹 **Optional: remove the abandoned commit from your machine too.** The commit that
 > contained `credentials.txt` is never sent by `git push`, so on its own it is only a local

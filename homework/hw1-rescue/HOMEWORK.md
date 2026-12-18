@@ -21,7 +21,7 @@ git log --oneline
    analysis script) disappeared. Bring it back **without retyping it**. Hint: `git reflog`.
 2. **A credential is in the history.** A file with a key and password was committed. Find which commit added it.
    Then: (a) stop tracking it and ignore it going forward, (b) say what else must be done because it is
-   in the history (the keys here are fake, but treat them as real). *Write your answer in `RESCUE.md`.*
+   in the history (the keys here are fake, but treat them as real). *Write your answer in `homework.md`.*
 3. **Conflict markers were committed.** Fix `notes.md` so it has one primary line (choose V3-V4) and commit with a clear message.
 
 Finish by running `git log --oneline --all` and `git status`. Then **explain in your own words**, in `homework.md`,
@@ -75,6 +75,10 @@ To stop tracking a file but keep it on disk: `git rm --cached .env`. To keep it 
 <details><summary>Hint 3</summary>
 
 Think about who could already have a **copy** of the old history (a clone, GitHub). What does that mean for the credential itself?
+</details>
+<details><summary>Hint 4</summary>
+
+**Rotating** a key or password means creating a **new** one and **cancelling (revoking)** the old one, so the old one no longer works anywhere. Once the old key is dead, a copy of it in the history cannot be used.
 </details>
 
 ### Part 3: the conflict markers

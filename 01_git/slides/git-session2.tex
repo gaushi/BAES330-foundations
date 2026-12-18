@@ -404,7 +404,7 @@ git log --oneline --graph --all
   A teammate left you a broken repository. Three things are wrong; \textbf{do not delete it and start over}.
   \begin{enumerate}
     \item \textbf{Find the lost work} after a \texttt{git reset --hard} (hint: \texttt{git reflog})
-    \item \textbf{A credential is in the history}: stop tracking it, and write in \texttt{RESCUE.md} what else must be done
+    \item \textbf{A credential is in the history}: stop tracking it, and explain what else must be done (hint: a leaked key must be \textbf{rotated}: replaced by a new one, the old one cancelled)
     \item \textbf{Conflict markers were committed}: fix \texttt{notes.md} and commit with a clear message
   \end{enumerate}
   \medskip
