@@ -40,11 +40,21 @@ This manual collects the hands-on lessons of the course BAES330 (Spring 2027). I
 
 \chapter*{Preface}
 \addcontentsline{toc}{chapter}{Preface}
-Reproducible research starts with remembering what you did. A script you cannot rerun, a figure whose data you cannot find, a file named \texttt{final\_v2\_REAL.bam}: each is a small loss of trust in your own work. This manual teaches the tools that prevent those losses, in the order you need them.
+I started as a plant biologist, working in plant pathology, genetics, molecular biology and biochemistry. When I moved into evolutionary and population genetics and genomics, I found myself discovering biology while coding, with very little traditional computer science training. I wish I had learned the principles of reproducibility at the beginning. It would have saved me time.
 
-\textbf{Git} records every version of your code and lets you undo a mistake without panic. \textbf{GitHub} lets other people see, discuss and merge your changes. \textbf{git-annex} extends the same ideas to the large files of bioinformatics (sequencing reads, alignments, reference genomes) that plain Git cannot hold.
+Reproducibility is about trusting your own results, and it is also about saving your precious time. A script you cannot rerun, a figure whose data you cannot find, a file named \texttt{final\_v2\_REAL.bam}: each one costs you hours later. I have learned much of this from my own experience, and this manual passes on the habits and tools that prevent those losses, in the order you need them.
 
-\textbf{How to use the book.} Each chapter is one lesson: a short explanation, then an exercise you type yourself. Type every command, read the output, and run \texttt{git status} often. Try the \emph{On your own} tasks and the questions before you read the answers at the end of the chapter. Short notes in the margin are tips and warnings; do not skip them.
+We begin with \textbf{Git}, which records every version of your code, and \textbf{GitHub}, where others can see, discuss and merge your changes. We then turn to \textbf{git-annex}, for the large files of bioinformatics that plain Git handles badly. Later parts will add \textbf{DataLad}, \textbf{Snakemake} and the \textbf{FAIR} principles.
+
+You do not need to be a programmer to start. Type the commands yourself, read what comes back, and run \texttt{git status} often. Try the tasks and questions before you read the answers.
+
+\section*{Acknowledgements}
+Dr.\ Kevin Murray (GitHub: \texttt{@kdm9}) introduced me to these principles, and I am forever grateful.
+
+Most importantly, I thank my partner, Madhavi Patil, and my daughter, Vidula Madhavi, for giving me the time and freedom to do this. Developing this material took a lot of time away from both of them. I hope it saves students and researchers time that they can spend with their own families.
+
+\bigskip\noindent Gautam Shirsekar\\
+Knoxville, December 2026
 
 {\setcounter{secnumdepth}{-1}
 \input{build/getting-started.tex}}
