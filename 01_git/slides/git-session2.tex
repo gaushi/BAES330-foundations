@@ -393,6 +393,20 @@ git log --oneline --graph --all
   \small Git prints \texttt{Merge made by the 'ort' strategy.} This is normal: \texttt{ort} is Git's default merge algorithm (older versions say \texttt{recursive}).
 \end{frame}
 
+\begin{frame}[fragile]{Tidy up: merged and unmerged branches}
+\begin{lstlisting}[language=bash]
+git branch --merged       # already in your current branch: safe to delete
+git branch --no-merged    # work NOT merged yet: look before you delete
+git branch -d feature-todo
+\end{lstlisting}
+  \begin{itemize}
+    \item \textbf{Habit:} delete a branch once it is merged. Only the \textbf{label} goes; the commits stay in history
+    \item An \textbf{unmerged} branch holds real work: \texttt{-d} refuses, \texttt{-D} forces it and leaves its commits with \textbf{no label}
+    \item A commit nothing points to is \textbf{dangling}: \texttt{git reflog} still finds it for a while, then Git cleans it up
+  \end{itemize}
+  \textbf{Discuss:} Why run \texttt{git branch --no-merged} before \texttt{-D}?
+\end{frame}
+
 \begin{frame}[fragile]{Your turn: Lesson 4, on your own}
   Open the lesson file and work through \textbf{On your own}, then \textbf{Questions}:
 \begin{lstlisting}[language=bash]
