@@ -80,6 +80,23 @@ If both branches changed **the same lines**, Git can't decide for you — that's
 Older Git versions name the first branch `master`; GitHub and most projects now use
 `main`. We'll rename ours and make `main` the default for future repos.
 
+## 5. Keeping your branches tidy
+
+Branches are cheap, so they pile up. Two commands tell you which ones are safe to delete:
+
+```bash
+git branch --merged       # branches whose commits are already in your current branch: safe to delete
+git branch --no-merged    # branches with work that is NOT merged yet: look before you delete
+```
+
+- **Habit:** once a branch is merged, delete it with `git branch -d <name>`. Deleting removes only the
+  *label*; the commits stay in history because the merge brought them in.
+- An **unmerged** branch still holds real work. `git branch -d` refuses to delete it, and `-D` forces
+  it, leaving its commits with **no label** pointing at them.
+- A commit that no branch (or tag) points to is called a **dangling** (or unreachable) commit. It is not
+  erased at once: `git reflog` still finds it for a while (Lesson 3), and Git cleans it up later.
+  Run `git branch --no-merged` *before* you force-delete, so you know what you would be abandoning.
+
 ---
 
 ## Exercise 4
@@ -158,6 +175,8 @@ git branch -d feature-todo
 3. **Uncommitted changes travel:** edit `notes.md` *without committing*, then
    `git switch -c test-branch`. Run `git status`. Did the edit come with you? Switch back
    to `main`, run `git restore notes.md`, and delete `test-branch`.
+4. **Tidy up:** run `git branch --merged` and `git branch --no-merged`. Which of your branches are
+   safe to delete? Delete the merged ones with `git branch -d`.
 
 ### Questions
 
