@@ -121,6 +121,11 @@ git fetch --prune                         # forget remote branches deleted on Gi
 git branch -a                             # feature-readme is gone everywhere
 ```
 
+> **Why `git branch -a` still lists a branch you deleted on GitHub:** `remotes/origin/<branch>` is your
+> computer's own *copy* of what the remote looked like at the last fetch. Deleting the branch on GitHub does
+> not touch it. `git fetch --prune` removes copies of branches that no longer exist on GitHub. A *local*
+> branch of the same name is separate; delete it with `git branch -d`.
+
 > **Why `-d` might fail after a squash merge:** Git sees the branch's original commits as
 > "not merged" because the squash made a *new* commit. If you're sure it's merged on
 > GitHub, use `git branch -D feature-readme`.

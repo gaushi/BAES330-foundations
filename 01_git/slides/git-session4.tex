@@ -209,7 +209,8 @@ git branch -a
     \node[lab,right=1mm of c2] {\texttt{feature-readme}};
   \end{tikzpicture}}
   \end{columns}
-  \small \textbf{Discuss:} why can \texttt{-d} fail? S has the same changes but is a \emph{new} commit, so Git does not see c1 and c2 as merged. If the PR is merged on GitHub, \texttt{-D} is safe.
+  \small \textbf{Note:} \texttt{origin/feature-readme} in \texttt{git branch -a} is your computer's \emph{copy} of the remote; it stays until \texttt{git fetch --prune}.\\
+  \textbf{Discuss:} why can \texttt{-d} fail? S has the same changes but is a \emph{new} commit, so Git does not see c1 and c2 as merged. If the PR is merged on GitHub, \texttt{-D} is safe.
 \end{frame}
 
 \begin{frame}{Activity 7b: a conflict inside a PR}
