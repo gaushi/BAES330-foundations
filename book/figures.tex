@@ -2,7 +2,8 @@
 \newcommand{\mfig}[3][1]{\begin{marginfigure}\centering\resizebox{#1\linewidth}{!}{#2}\caption{#3}\end{marginfigure}}
 % like \mfig but shifted up by 5 cm (for figures that sit near the bottom of a page)
 \newcommand{\mfigup}[3][1]{\begin{marginfigure}[-5cm]\centering\resizebox{#1\linewidth}{!}{#2}\caption{#3}\end{marginfigure}}
-\newcommand{\wfig}[3][t]{\begin{figure*}[!#1]\centering\resizebox{0.92\linewidth}{!}{#2}\caption{#3}\end{figure*}}
+\newcommand{\tfig}[3][!t]{\begin{figure}[#1]\centering\resizebox{0.78\linewidth}{!}{#2}\caption{#3}\end{figure}}
+\newcommand{\wfig}[3][t]{\begin{figure*}[!#1]\centering\resizebox{0.8\linewidth}{!}{#2}\caption{#3}\end{figure*}}
 
 % ---- Chapter 1
 \newcommand{\figAreas}{\mfig[0.62]{\begin{tikzpicture}[font=\small]
@@ -107,7 +108,7 @@
   \draw[ar] (e)--(f); \draw[ar] (f)--(g); \draw[ar] (g)--(h);
 \end{tikzpicture}}{The feature-branch workflow. Darker boxes happen on GitHub; the others in your terminal.}}
 
-\newcommand{\figMergeButtons}{\wfig{\begin{tikzpicture}[font=\small]
+\newcommand{\figMergeButtons}{\wfig[b]{\begin{tikzpicture}[font=\small]
   % merge commit
   \begin{scope}
     \node[c] (a) at (0,0) {A}; \node[c] (b) at (1.2,0) {B}; \node[c] (m) at (3.4,0) {M};
@@ -144,7 +145,7 @@
   \draw[ar] (c)--node[right,font=\ttfamily\scriptsize]{git push}(f);
 \end{tikzpicture}}{A fork lets you contribute to a project you do not own.}}
 
-\newcommand{\figRule}{\wfig{\begin{tikzpicture}[font=\small]
+\newcommand{\figRule}{\tfig[!t]{\begin{tikzpicture}[font=\small]
   \node[bx] (pc) at (0,0) {your\\computer};
   \node[bx,fill=red!10,draw=red!70!black] (rej) at (6,1.3) {\texttt{main}\\protected};
   \node[bx,fill=smk!25] (br) at (6,-1.3) {branch\\\texttt{feature-x}};

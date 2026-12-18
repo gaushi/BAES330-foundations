@@ -32,7 +32,7 @@ FIGURES = {
     ("lesson-07", "The feature-branch workflow"): ["figWorkflow"],
     ("lesson-07", "Three ways GitHub can merge"): ["figMergeButtons"],
     ("lesson-07", "Forks (contributing"): ["figFork"],
-    ("lesson-07", "Protecting"): ["figRule"],
+    ("lesson-07", "Part D"): ["figRule"],
     ("lesson-07", "Part A"): ["figSquash"],
     ("annex-intro", "The problem: Git was built"): ["figSizes"],
     ("annex-intro", "The idea: track"): ["figSymlink"],
@@ -106,7 +106,7 @@ def tex_escape(t):
 def fix_code(tex):
     """pandoc --listings output -> plain \\texttt (inline) and fvextra Verbatim (blocks): both handle Unicode."""
     tex = re.sub(r"\\passthrough\{\\lstinline(.)(.*?)\1\}", lambda m: "\\texttt{" + tex_escape(re.sub(r"\\([_#%&{}^~\\])", r"\1", m.group(2))) + "}", tex, flags=re.S)
-    tex = re.sub(r"\\begin\{lstlisting\}(\[[^\]]*\])?", r"\\begin{Verbatim}[breaklines,breakanywhere,fontsize=\\footnotesize,xleftmargin=0.8em,bgcolor=black!4]", tex)
+    tex = re.sub(r"\\begin\{lstlisting\}(\[[^\]]*\])?", r"\\begin{Verbatim}[breaklines,breakanywhere,fontsize=\\footnotesize,xleftmargin=0.8em,frame=leftline,framerule=0.8pt,rulecolor=\\color{black!25}]", tex)
     tex = tex.replace("\\end{lstlisting}", "\\end{Verbatim}")
     tex = tex.replace("\\begin{longtable}", "{\\small\\begin{longtable}").replace("\\end{longtable}", "\\end{longtable}}")
     return tex

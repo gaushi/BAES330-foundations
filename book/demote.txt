@@ -14,3 +14,10 @@ not touch it. `git fetch --prune` removes copies of branches
 Caution: `git reset --hard origin/main` throws away local wo
 GitHub, use `git branch -D feature-readme`.
 the commits you're discarding were rejected or are unwanted 
+Caution: This also removes your safety net: after it, `git r
+normal. `ort` is the name of Git's default algorithm for com
+commits. Use it only when you are sure you don't need them, 
+(recent Git versions; older ones print `recursive`). You don
+configure anything. The message just confirms a real merge h
+fast-forward, which prints `Fast-forward` instead.
+branch of the same name is separate; delete it with `git bra

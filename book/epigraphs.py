@@ -15,15 +15,16 @@ EPIGRAPHS = {
     "lesson-04": ("Two roads diverged in a wood, and I— I took the one less traveled by, "
                   "and that has made all the difference.",
                   "Robert Frost, The Road Not Taken, 1916"),
-    "lesson-05": ("Two are better than one; because they have a good reward for their labour.",
-                  "Ecclesiastes 4:9 (King James Version)"),
-    "lesson-06": ("No man is an island, entire of itself; every man is a piece of the continent.",
-                  "John Donne, Meditation XVII, 1624"),
+    "lesson-05": ("Let us never negotiate out of fear. But let us never fear to negotiate.",
+                  "John F. Kennedy, Inaugural Address, 20 January 1961"),
+    "lesson-06": ("He who lights his taper at mine, receives light without darkening me.",
+                  "Thomas Jefferson, letter to Isaac McPherson, 13 August 1813"),
     "lesson-07": ("If I have seen further it is by standing on the shoulders of giants.",
                   "Isaac Newton, letter to Robert Hooke, 5 February 1675/6"),
     "lesson-08": ("Civilization advances by extending the number of important operations "
                   "which we can perform without thinking about them.",
                   "Alfred North Whitehead, An Introduction to Mathematics, 1911"),
-    "annex-intro": ("It is a capital mistake to theorise before one has data.",
-                    "Arthur Conan Doyle, A Scandal in Bohemia, 1891"),
+    "annex-intro": ("An article about computational science in a scientific publication is not the "
+                    "scholarship itself, it is merely advertising of the scholarship.",
+                    "Buckheit and Donoho, WaveLab and Reproducible Research, 1995, summarising Jon Claerbout"),
 }
