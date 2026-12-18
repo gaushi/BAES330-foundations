@@ -88,6 +88,10 @@ cat ~/.ssh/github_ed25519.pub
    The first time, answer `yes` to the fingerprint question. Success looks like:
    `Hi <username>! You've successfully authenticated, but GitHub does not provide shell access.`
 
+> 💡 **Asked for your passphrase on every push and pull?** That is normal without an SSH agent.
+> Start one for this terminal session with `eval "$(ssh-agent -s)"` and `ssh-add ~/.ssh/github_ed25519`
+> (enter the passphrase once). Or, for this class only, you may create the key with an empty passphrase.
+
 > ⚠️ **Never `cat` the file without `.pub`** — that's your private key. And don't type a
 > passphrase while recording a screencast you plan to share.
 
@@ -110,8 +114,11 @@ First, a **security audit** — once something is pushed it's hard to take back:
 ```bash
 cd ~/git-practice
 git ls-files                                   # only files you intend to share?
-git log --all -p | grep -n -i "password\|api_key\|secret"   # nothing sensitive?
+git log --all -p | grep -n -i "password\|api_key\|secret\|credential"   # nothing sensitive?
 ```
+
+A hit that is only a *word* (for example a commit message that says "ignore credentials") is harmless. Look for
+actual values such as a real key or password.
 
 Then connect and push:
 

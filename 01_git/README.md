@@ -22,6 +22,7 @@ concept section followed by exercises you type in your own terminal.
 - [`slides/git-intro.pdf`](slides/git-intro.pdf): the whole of Part 1 (25 slides).
 - [`slides/git-session1.pdf`](slides/git-session1.pdf): Session 1 only: the first-day introduction, then the Lesson 1 activities and a short `.gitignore` demo (21 slides; the "On your own" tasks are in the lesson files; Lesson 2 is read at home).
 - [`slides/git-session2.pdf`](slides/git-session2.pdf): Session 2 only: a Lesson 2 warm-up, then the Lesson 3 (undo) and Lesson 4 (branches) activities and the Homework 1 introduction (25 slides; the two merge animations advance step by step, so the PDF has 30 pages).
+- [`slides/git-session3.pdf`](slides/git-session3.pdf): Session 3 only: a Lessons 3-4 and Homework 1 warm-up, then the Lesson 5 (merge conflicts) and Lesson 6 (GitHub and remotes) activities (23 slides).
 
 ## Homework
 

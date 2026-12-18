@@ -1,0 +1,321 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{microtype}
+\DisableLigatures{encoding=*,family=tt*}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{smk}{HTML}{FF8200}
+\setbeamercolor{frametitle}{bg=smk,fg=white}
+\setbeamercolor{progress bar}{fg=smk}
+\newcommand{\labroot}{../../slides/}
+\input{../../slides/lab-footer.tex}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{black!5},
+  frame=single, rulecolor=\color{black!20},
+  breaklines=true, showstringspaces=false, columns=fullflexible
+}
+
+\title{Merge Conflicts and GitHub: Activities}
+\subtitle{BAES330 Foundations, Part 1, Session 3}
+\author{Hands-on course}
+\date{}
+
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Today}
+  \small
+  \begin{tabular}{@{}rl@{}}
+    \textbf{5 min} & Questions on Lessons 3--4 and Homework 1 \\
+    \textbf{20 min} & \textbf{Activity: merge conflicts} (Lesson 5) \\
+    \textbf{30 min} & \textbf{Activity: GitHub and remotes} (Lesson 6) \\
+    \textbf{10 min} & Your turn, and questions \\
+    \textbf{5 min} & At home: read Lesson 8, then Thursday \\
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Warm-up: Lessons 3--4 and Homework 1}
+  \textbf{Discuss} with your neighbor (2 minutes), then we take questions:
+  \begin{itemize}
+    \item Which of your Homework 1 fixes \textbf{rewrote history}, and which \textbf{added a commit}?
+    \item A commit was already pushed and is wrong: \texttt{reset} or \texttt{revert}?
+    \item What did \texttt{git switch} do to your files when you changed branches?
+  \end{itemize}
+  \medskip
+  What was confusing, or what error did you hit?
+\end{frame}
+
+\begin{frame}{What is a merge conflict?}
+  \centering
+  \begin{tikzpicture}[font=\small,c/.style={circle,draw=smk,fill=smk!10,minimum size=8mm,inner sep=0pt,thick},
+      ar/.style={-{Latex[length=2mm]},thick},
+      lab/.style={draw,rounded corners,fill=black!5,inner sep=3pt,font=\ttfamily\scriptsize},
+      box/.style={draw=smk,rounded corners,fill=smk!10,minimum width=3.6cm,minimum height=1.5cm,align=center,thick}]
+    \node[c] (a) at (0,0) {A}; \node[c] (b) at (1.8,0) {B};
+    \node[c] (m) at (4.2,0.9) {M}; \node[c] (f) at (4.2,-0.9) {F};
+    \draw[ar] (b)--(a); \draw[ar] (m)--(b); \draw[ar] (f)--(b);
+    \node[lab,above=3mm of m] {main: ``Hello, World!''};
+    \node[lab,below=3mm of f] {feature: ``Hi, Git!''};
+    \node[draw=red!70!black,rounded corners,thick,align=left,font=\small] at (8.6,0) {\textbf{Same line, different text.}\\Git cannot know which\\version you meant.};
+  \end{tikzpicture}
+
+  \medskip
+  Git merges automatically when branches changed \textbf{different} parts of a file.
+
+  A conflict is \textbf{not an error}: Git is saying ``a human needs to decide.''
+\end{frame}
+
+\begin{frame}[fragile]{Reading conflict markers}
+\begin{lstlisting}
+<<<<<<< HEAD
+Hello, World!            <- your current branch ("ours")
+=======
+Hi, Git!                 <- the branch being merged in ("theirs")
+>>>>>>> feature-hi
+\end{lstlisting}
+  \begin{itemize}
+    \item \texttt{<<<<<<< HEAD}: start of \textbf{your} version (the branch you are on)
+    \item \texttt{=======}: the divider
+    \item \texttt{>>>>>>> branch}: end of the \textbf{incoming} version
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The resolution recipe}
+  \begin{enumerate}
+    \item \texttt{git merge <branch>}: Git reports \texttt{CONFLICT} and pauses
+    \item \texttt{git status}: files under \emph{Unmerged paths} need you
+    \item \textbf{Edit} each file into exactly what you want; delete all three marker lines
+    \item \texttt{git add <file>}: ``this one is resolved''
+    \item \texttt{git commit}: finish the merge
+  \end{enumerate}
+  \begin{alertblock}{Two traps}
+    \texttt{git add .} in the middle of a merge can commit the markers: add files \textbf{by name}.
+    Search for leftover \texttt{<<<<<<<} before you commit.
+  \end{alertblock}
+  Want out? \texttt{git merge --abort} puts everything back.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 5a: create a conflict}
+\begin{lstlisting}[language=bash]
+cd ~/git-practice && git switch main && git status
+git switch -c feature-hi
+echo "Hi, Git!" > greeting.md
+git commit -am "Change greeting to Hi"
+git switch main
+echo "Hello, World!" > greeting.md
+git commit -am "Change greeting to Hello World"
+git merge feature-hi
+git status
+cat greeting.md
+\end{lstlisting}
+  \textbf{Discuss:} Why could Git not resolve this automatically? What does \texttt{git status} call the file?
+\end{frame}
+
+\begin{frame}[fragile]{Activity 5b: resolve it}
+  Edit \texttt{greeting.md}: replace the whole block, markers included, with one line: \texttt{Hello, World! Hi, Git!}
+\begin{lstlisting}[language=bash]
+cat greeting.md                 # no markers left?
+git add greeting.md
+git status                      # "All conflicts fixed"
+git commit                      # accept the message
+git log --oneline --graph --all
+git branch -d feature-hi
+\end{lstlisting}
+  \textbf{Discuss:} Why must you \texttt{git add} the file?
+  \medskip
+
+  \small Editor: \texttt{nano greeting.md}, or vim: \texttt{i} to type, Esc, then \texttt{:wq}.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 5c: abort a merge}
+\begin{lstlisting}[language=bash]
+git switch -c feature-bye
+echo "Goodbye, Git!" > greeting.md
+git commit -am "Change greeting to Goodbye"
+git switch main
+echo "Welcome, Git!" > greeting.md
+git commit -am "Change greeting to Welcome"
+git merge feature-bye
+git merge --abort
+git status
+\end{lstlisting}
+  \textbf{Discuss:} When is \texttt{--abort} the right move? Is anything lost?
+\end{frame}
+
+\begin{frame}[fragile]{Activity 5d: two files, with shortcuts}
+  \small
+  Make both branches create \texttt{notes2.md} and \texttt{todo2.md} differently, then merge (Lesson 5, Part C). Three files conflict:
+\begin{lstlisting}[language=bash]
+git checkout --ours greeting.md       # keep main's whole version
+git checkout --theirs notes2.md       # take the branch's whole version
+echo "Main and branch todo" > todo2.md    # hand-written blend
+git add greeting.md notes2.md todo2.md    # name each file
+git commit -m "Merge feature-bye, resolving conflicts"
+\end{lstlisting}
+  \textbf{Discuss:} When would you take one whole side, and when blend by hand?
+\end{frame}
+
+\begin{frame}[fragile]{Your turn: Lesson 5, on your own}
+  Work through \textbf{On your own}, then \textbf{Questions}, in the lesson file:
+\begin{lstlisting}[language=bash]
+01_git/lesson-05-merge-conflicts.md
+\end{lstlisting}
+  Try the questions before you open the hidden answers at the bottom.
+\end{frame}
+
+\begin{frame}{Remotes: a copy on another machine}
+  \centering
+  \begin{tikzpicture}[font=\small,c/.style={circle,draw=smk,fill=smk!10,minimum size=8mm,inner sep=0pt,thick},
+      ar/.style={-{Latex[length=2mm]},thick},
+      lab/.style={draw,rounded corners,fill=black!5,inner sep=3pt,font=\ttfamily\scriptsize},
+      box/.style={draw=smk,rounded corners,fill=smk!10,minimum width=3.6cm,minimum height=1.5cm,align=center,thick}]
+    \node[box] (l) at (0,0) {\textbf{Your computer}\\[2pt]\scriptsize local repo, \texttt{main}};
+    \node[box] (g) at (8,0) {\textbf{GitHub}\\[2pt]\scriptsize \texttt{origin}, \texttt{main}};
+    \draw[ar] ([yshift=3mm]l.east) -- node[above,font=\ttfamily\small]{git push} ([yshift=3mm]g.west);
+    \draw[ar] ([yshift=-3mm]g.west) -- node[below,font=\ttfamily\small]{git pull} ([yshift=-3mm]l.east);
+  \end{tikzpicture}
+
+  \medskip
+  By convention the main remote is called \textbf{\texttt{origin}}. \texttt{git clone <url>} copies a whole remote repository to your computer.
+\end{frame}
+
+\begin{frame}[fragile]{\texttt{fetch} vs \texttt{pull}}
+\begin{lstlisting}[language=bash]
+git fetch     # download new commits; your branch and files do NOT change
+git pull      # fetch, then merge origin/main into your current branch
+\end{lstlisting}
+  \begin{itemize}
+    \item \texttt{origin/main} is a read-only marker of where the remote was the \textbf{last time you checked}
+    \item \texttt{fetch} is the safe look: \texttt{git log main..origin/main} shows what is new
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{How do you prove who you are? SSH keys}
+  \centering
+  \begin{tikzpicture}[font=\small,c/.style={circle,draw=smk,fill=smk!10,minimum size=8mm,inner sep=0pt,thick},
+      ar/.style={-{Latex[length=2mm]},thick},
+      lab/.style={draw,rounded corners,fill=black!5,inner sep=3pt,font=\ttfamily\scriptsize},
+      box/.style={draw=smk,rounded corners,fill=smk!10,minimum width=3.6cm,minimum height=1.5cm,align=center,thick}]
+    \node[box,fill=red!12,draw=red!70!black] (p) at (0,0) {\textbf{Private key}\\[2pt]\scriptsize stays on your computer\\never share, never paste};
+    \node[box,fill=green!14,draw=green!50!black] (u) at (6.5,0) {\textbf{Public key} (\texttt{.pub})\\[2pt]\scriptsize safe to share\\you give it to GitHub};
+    \draw[ar] (p) -- node[above]{matches} (u);
+  \end{tikzpicture}
+
+  \medskip
+  GitHub no longer accepts account passwords for Git. It checks that you hold the \textbf{private key} that matches the \textbf{public key} on your account.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 6a: create an SSH key}
+\begin{lstlisting}[language=bash]
+ssh-keygen -t ed25519 -C "github-key" -f ~/.ssh/github_ed25519
+cat ~/.ssh/github_ed25519.pub        # the PUBLIC key: copy this line
+\end{lstlisting}
+  Then (Lesson 6, Part A): add the \texttt{Host github.com} block to \texttt{\textasciitilde/.ssh/config}; on GitHub: \textbf{Settings, SSH and GPG keys, New SSH key}; test with \texttt{ssh -T git@github.com}.
+  \begin{alertblock}{Never \texttt{cat} the file without \texttt{.pub}}
+    That is your private key.
+  \end{alertblock}
+  \small Asked for the passphrase on every push? Run \texttt{ssh-add \textasciitilde/.ssh/github\_ed25519} once per session.
+\end{frame}
+
+\begin{frame}{Activity 6b: create the repository on GitHub}
+  In the browser: \textbf{+, New repository}
+  \begin{itemize}
+    \item Name: \texttt{git-practice}; visibility \textbf{Private} is fine
+    \item \textbf{Do not} tick ``Add a README'', ``.gitignore'' or ``license'': your local repo already has history
+    \item Copy the SSH address: \texttt{git@github.com:<you>/git-practice.git}
+  \end{itemize}
+  \textbf{Discuss:} Why must the new GitHub repository be empty?
+\end{frame}
+
+\begin{frame}[fragile]{Activity 6c: audit, then push}
+  Once pushed, it is hard to take back. Check first:
+\begin{lstlisting}[language=bash]
+git ls-files                      # only files you intend to share?
+git log --all -p | grep -n -i "password\|api_key\|secret\|credential"
+git remote add origin git@github.com:<you>/git-practice.git
+git remote -v
+git push -u origin main
+git status
+\end{lstlisting}
+  \textbf{Discuss:} What does \texttt{-u} do? Refresh the GitHub page: what do you see?
+\end{frame}
+
+\begin{frame}[fragile]{Activity 6d: be a collaborator}
+\begin{lstlisting}[language=bash]
+cd ~ && git clone git@github.com:<you>/git-practice.git git-practice-friend
+cd git-practice-friend
+git config user.name "Friend"; git config user.email "friend@example.com"
+echo "Friend was here" >> notes.md
+git commit -am "Friend adds a note" && git push
+cd ~/git-practice
+git fetch
+git status                       # behind by 1 commit
+git log --oneline main..origin/main
+git pull
+\end{lstlisting}
+  \textbf{Discuss:} What did \texttt{fetch} change in your files? What did \texttt{pull} change?
+\end{frame}
+
+\begin{frame}[fragile]{Activity 6e: a rejected push}
+  Friend edits \texttt{todo.md} and pushes first. Then you commit without pulling:
+\begin{lstlisting}[language=bash]
+cd ~/git-practice
+echo "My line" >> notes.md
+git commit -am "I edit notes"
+git push                          # REJECTED: read the message
+git config --global pull.rebase false
+git pull                          # merge commit
+git push
+\end{lstlisting}
+  \textbf{Discuss:} Why was it rejected? Why is \texttt{git push --force} the wrong fix?
+  \alert{Pull before you start work and before you push.}
+\end{frame}
+
+\begin{frame}[fragile]{Activity 6f: push a branch}
+\begin{lstlisting}[language=bash]
+git switch -c feature-readme
+echo "# git-practice" > README.md
+git add README.md && git commit -m "Add README"
+git push -u origin feature-readme
+rm -rf ~/git-practice-friend       # the simulated collaborator
+\end{lstlisting}
+  On GitHub look for the yellow banner \textbf{Compare \& pull request}: that is Lesson 7. Do not click it yet.
+\end{frame}
+
+\begin{frame}[fragile]{Your turn: Lesson 6, on your own}
+  Work through \textbf{On your own}, then \textbf{Questions}, in the lesson file:
+\begin{lstlisting}[language=bash]
+01_git/lesson-06-github-and-remotes.md
+\end{lstlisting}
+  Try the questions before you open the hidden answers at the bottom.
+\end{frame}
+
+\begin{frame}{At home, then Thursday}
+  \begin{itemize}
+    \item \textbf{Read Lesson 8} (extras: tags, \texttt{stash}, aliases, an optional Git prompt)
+    \item Make sure \texttt{git push} to GitHub works from your computer
+    \item \textbf{Thursday:} Lesson 7, pull requests, \textbf{in pairs}; then git-annex starts
+  \end{itemize}
+  \medskip
+  \textbf{Golden rules:} pull before you push. Never force-push a shared branch. Never share your private key.
+\end{frame}
+
+\begin{frame}{Questions}
+  \Large Anything that confused you, or an error you hit?
+\end{frame}
+
+\end{document}

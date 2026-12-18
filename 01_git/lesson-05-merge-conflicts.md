@@ -110,7 +110,8 @@ cat greeting.md                     # see the markers
 
 Now resolve it:
 
-1. Open `greeting.md` in your editor (`vim greeting.md`).
+1. Open `greeting.md` in your editor (`vim greeting.md`, or `nano greeting.md` if you have never used vim).
+   *vim in one line:* press `i` to start typing, `Esc` when done, then `:wq` and Enter to save and quit.
 2. Replace the whole conflict block — markers included — with one line:
    `Hello, World! Hi, Git!`
 3. Save and quit, then:
