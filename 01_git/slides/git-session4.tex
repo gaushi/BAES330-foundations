@@ -1,0 +1,287 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{microtype}
+\DisableLigatures{encoding=*,family=tt*}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{smk}{HTML}{FF8200}
+\setbeamercolor{frametitle}{bg=smk,fg=white}
+\setbeamercolor{progress bar}{fg=smk}
+\newcommand{\labroot}{../../slides/}
+\input{../../slides/lab-footer.tex}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{black!5},
+  frame=single, rulecolor=\color{black!20},
+  breaklines=true, showstringspaces=false, columns=fullflexible
+}
+
+\title{Pull Requests: Activities}
+\subtitle{BAES330 Foundations, Part 1, Session 4}
+\author{Hands-on course}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Today}
+  \small
+  \begin{tabular}{@{}rl@{}}
+    \textbf{5 min} & Questions on Lessons 5--6 and Lesson 8 (your reading) \\
+    \textbf{10 min} & Pull requests, the feature-branch workflow, issues \\
+    \textbf{25 min} & \textbf{Activity: issue, branch, pull request, merge} (Lesson 7, Parts A--B) \\
+    \textbf{10 min} & \textbf{Activity: protect \texttt{main}} (Part D); forks (Part C) in brief \\
+    \textbf{5 min} & Homework 2, then git-annex starts \\
+  \end{tabular}
+  \medskip
+
+  \textbf{Work in pairs:} sit next to a partner. You each use \emph{your own} repository, and you explain what you did to each other.
+\end{frame}
+
+\begin{frame}{Warm-up: Lessons 5--6}
+  \textbf{Discuss} with your partner (2 minutes), then we take questions:
+  \begin{itemize}
+    \item What does \texttt{origin} mean, and what does \texttt{git push -u} remember?
+    \item A push was rejected. What happened, and why is \texttt{--force} the wrong fix?
+    \item What is one new thing you learned from reading Lesson 8?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{What is a pull request?}
+  A \textbf{pull request (PR)} is a \emph{proposal}: ``please merge my branch into yours.''
+  \begin{itemize}
+    \item see exactly what changed (the diff)
+    \item discuss and comment line by line
+    \item run automated checks (tests)
+    \item approve, request changes, or merge
+  \end{itemize}
+  \medskip
+  Nothing is merged until someone clicks \textbf{Merge}. The PR is a safe gate in front of \texttt{main}.
+\end{frame}
+
+\begin{frame}{The feature-branch workflow}
+  \centering
+  \begin{tikzpicture}[font=\small,
+      st/.style={draw=smk,rounded corners,fill=smk!10,minimum width=3.3cm,minimum height=1.0cm,align=center,thick},
+      ar/.style={-{Latex[length=2mm]},thick}]
+    \node[st] (a) at (0,0) {1. \texttt{pull} \texttt{main}};
+    \node[st] (b) at (4,0) {2. \texttt{switch -c} branch};
+    \node[st] (c) at (8,0) {3. edit, commit};
+    \node[st] (d) at (8,-1.7) {4. \texttt{push -u origin}};
+    \node[st,fill=smk!30] (e) at (4,-1.7) {5. open the PR};
+    \node[st,fill=smk!30] (f) at (0,-1.7) {6. review, merge};
+    \node[st] (g) at (0,-3.4) {7. \texttt{pull} \texttt{main}};
+    \node[st] (h) at (4,-3.4) {8. \texttt{branch -d}};
+    \draw[ar] (a)--(b); \draw[ar] (b)--(c); \draw[ar] (c)--(d); \draw[ar] (d)--(e);
+    \draw[ar] (e)--(f); \draw[ar] (f)--(g); \draw[ar] (g)--(h);
+  \end{tikzpicture}
+
+  \medskip
+  Dark boxes happen \textbf{on GitHub}, the rest in your terminal. \alert{Never commit directly to \texttt{main}} on a team project.
+\end{frame}
+
+\begin{frame}{Issues, and three ways to merge}
+  \begin{columns}[T]
+  \column{0.46\textwidth}
+    \textbf{Issues}\\
+    A task, bug or question tracked on GitHub. Writing \texttt{Closes \#1} in a PR description closes issue 1 automatically when the PR merges.
+  \column{0.52\textwidth}
+    \textbf{Merge buttons}
+    \small
+    \begin{tabular}{@{}p{2.6cm}p{3.7cm}@{}}
+      Merge commit & keeps every commit, adds a merge commit \\
+      Squash & combines the branch into \textbf{one} commit \\
+      Rebase & replays commits in a straight line \\
+    \end{tabular}
+  \end{columns}
+  \medskip
+
+  Beginners: merge commit or squash.
+\end{frame}
+
+\begin{frame}{Activity 7a: issue, then pull request}
+  \small
+  \begin{enumerate}
+    \item On GitHub: \textbf{Issues $\to$ New issue}, title \texttt{Add a README}. Note its number.
+    \item Your branch \texttt{feature-readme} is already pushed (Lesson 6). Click \textbf{Compare \& pull request}.
+    \item Base \texttt{main} $\leftarrow$ compare \texttt{feature-readme}. Description: \texttt{Adds a project README. Closes \#1}. \textbf{Create pull request}.
+    \item Open \textbf{Files changed}, click the blue \texttt{+} on a line, and leave one comment.
+  \end{enumerate}
+  \textbf{With your partner:} show your PR page and explain, in one sentence, what it proposes.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 7a: merge, then sync}
+  On GitHub: \textbf{Squash and merge $\to$ Confirm $\to$ Delete branch}. Is issue 1 closed?
+\begin{lstlisting}[language=bash]
+cd ~/git-practice
+git switch main
+git pull                          # README.md arrives
+git log --oneline -3
+git branch -d feature-readme      # may fail after a squash
+git fetch --prune                 # forget deleted remote branches
+git branch -a
+\end{lstlisting}
+  \small \textbf{Discuss:} why can \texttt{-d} fail after a squash merge? (Git sees a \emph{new} commit.) If the PR is merged on GitHub, \texttt{-D} is safe.
+\end{frame}
+
+\begin{frame}{Activity 7b: a conflict inside a PR}
+  \centering
+  \begin{tikzpicture}[font=\small,c/.style={circle,draw=smk,fill=smk!10,minimum size=8mm,inner sep=0pt,thick},
+      ar/.style={-{Latex[length=2mm]},thick},
+      lab/.style={draw,rounded corners,fill=black!5,inner sep=3pt,font=\ttfamily\scriptsize}]
+    \node[c] (a) at (0,0) {A};
+    \node[c] (m) at (2.4,0.9) {M}; \node[c] (b) at (2.4,-0.9) {B};
+    \draw[ar] (m)--(a); \draw[ar] (b)--(a);
+    \node[lab,above=2mm of m] {PR \texttt{feature-a}: merged first};
+    \node[lab,below=2mm of b] {PR \texttt{feature-b}: now conflicts};
+    \node[draw=red!70!black,rounded corners,thick,align=left] at (7.2,0) {Both edit the\\\textbf{same line} of \texttt{README.md}.\\The \emph{second} PR conflicts.};
+  \end{tikzpicture}
+
+  \medskip
+  \small Order matters: \textbf{merge PR A on GitHub first}, then pull. Otherwise Git says ``Already up to date'' and no conflict appears.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 7b: two branches, one line}
+  \small \texttt{README.md} must exist on \texttt{main} first.
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git switch -c feature-a              # from main
+echo "Written by branch A" >> README.md
+git status                           # "modified", not "untracked"
+git commit -am "README: branch A line"
+git push -u origin feature-a
+
+git switch main
+git switch -c feature-b              # from main again
+echo "Written by branch B" >> README.md
+git commit -am "README: branch B line"
+git push -u origin feature-b
+\end{lstlisting}
+  \small On GitHub: \textbf{merge} the PR for \texttt{feature-a}; the PR for \texttt{feature-b} says ``\textbf{This branch has conflicts}.''
+\end{frame}
+
+\begin{frame}[fragile]{Activity 7b: fix it on your branch}
+  \columnsep=2mm
+  \begin{columns}[T]
+  \column{0.62\textwidth}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git switch main
+git pull                  # has A's merge
+git switch feature-b
+git merge main            # CONFLICT
+# edit README.md: keep both lines,
+# delete the markers
+grep -n "<<<<<<<" README.md
+git add README.md
+git commit                # accept, :wq
+git push                  # updates the PR
+\end{lstlisting}
+  \column{0.36\textwidth}
+    \small You are on \textbf{\texttt{feature-b}}, merging \texttt{main} \emph{into} it.\\[2mm]
+    The PR page refreshes, the warning disappears, and you can merge.
+  \end{columns}
+  \medskip
+
+  \textbf{Discuss:} why fix it on the branch and not on \texttt{main}? Then clean up: \texttt{git switch main \&\& git pull}, \texttt{git branch -D feature-a feature-b}, \texttt{git fetch --prune}.
+\end{frame}
+
+\begin{frame}{Forks: contributing to a project you do not own}
+  \centering
+  \begin{tikzpicture}[font=\small,
+      bx/.style={draw=smk,rounded corners,fill=smk!10,minimum width=3.4cm,minimum height=1.1cm,align=center,thick},
+      ar/.style={-{Latex[length=2mm]},thick}]
+    \node[bx] (u) at (0,0) {\textbf{upstream}\\original project};
+    \node[bx] (f) at (6,0) {\textbf{origin}\\your fork on GitHub};
+    \node[bx] (c) at (3,-2.2) {your computer\\(clone of your fork)};
+    \draw[ar] (f)--node[above,font=\scriptsize]{Pull Request}(u);
+    \draw[ar] (c)--node[right,font=\scriptsize,xshift=1mm]{\texttt{git push}}(f);
+    \draw[ar,dashed] (u)--node[left,font=\scriptsize,xshift=-1mm]{\texttt{git fetch upstream}}(c);
+  \end{tikzpicture}
+
+  \medskip
+  \small You cannot push to someone else's repository: you fork it, push to \textbf{your} copy, then propose the change.
+  Part C (look, don't touch) is in the lesson; \textbf{do not} open a PR to \texttt{octocat/Spoon-Knife}.
+\end{frame}
+
+\begin{frame}{Protecting \texttt{main}}
+  \small
+  \begin{tabular}{@{}p{5.2cm}p{6.5cm}@{}}
+    \toprule
+    Rule & Effect \\
+    \midrule
+    Require a pull request & a direct \texttt{git push} to \texttt{main} is rejected \\
+    Require approvals & teammates must approve first \\
+    Require status checks & tests must pass first \\
+    Block force pushes & history cannot be erased \\
+    \bottomrule
+  \end{tabular}
+  \medskip
+
+  \alert{Free plan:} rules are enforced only on \textbf{public} repositories. Working alone: leave approvals at \textbf{0}, or you lock yourself out.
+\end{frame}
+
+\begin{frame}{Activity 7d: protect \texttt{main}}
+  \small
+  \begin{enumerate}
+    \item Repo $\to$ \textbf{Settings $\to$ Rules $\to$ Rulesets $\to$ New ruleset $\to$ New branch ruleset}
+      (older layout: Settings $\to$ Branches $\to$ Add branch protection rule).
+    \item Name \texttt{protect-main}; enforcement \textbf{Active}; target: \textbf{include default branch}.
+    \item Tick \textbf{Require a pull request before merging} (approvals \textbf{0}) and \textbf{Block force pushes}. \textbf{Create}.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Activity 7d: try to break the rule}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git switch main && git pull
+echo "direct push test" >> notes.md
+git commit -am "Try to push straight to main"
+git push
+\end{lstlisting}
+  \small \textbf{Expected:} \texttt{remote rejected: Changes must be made through a pull request.}\\
+  \textbf{If the push succeeds:} your plan does not enforce rules here; keep the commit.
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+# only if it was REJECTED (the commit is local only):
+git reset --hard origin/main
+git switch -c feature-direct-test
+echo "direct push test" >> notes.md
+git commit -am "Add direct push test note"
+git push -u origin feature-direct-test  # allowed
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Homework 2: a pull-request pair (about 60 min)}
+  \small
+  \begin{itemize}
+    \item Roles: \textbf{Owner} creates the repository, \textbf{Partner} is a collaborator; swap in Round 2.
+    \item \textbf{Round 1:} both edit the \emph{same line} of \texttt{methods.md} on your own branches, open PRs, review each other (two line comments), merge, and resolve the conflict in the second PR.
+    \item \textbf{Round 2:} swap roles, fill the remaining placeholders, close an issue with \texttt{Closes \#1}.
+    \item \textbf{Done when:} no placeholders or markers, two or three merged PRs, nobody pushed directly to \texttt{main}.
+  \end{itemize}
+  \textbf{Submit} \texttt{homework.md} on Canvas (the template is in the homework file). Both partners submit their own, in their own words.
+\end{frame}
+
+\begin{frame}{Your turn, then git-annex}
+  \begin{itemize}
+    \item Finish \textbf{Lesson 7 Parts A--D}, then \textbf{On your own} and \textbf{Questions} in the lesson file (\texttt{01\_git/lesson-07-pull-requests-and-collaboration.md}).
+    \item Next: \textbf{git-annex} Lesson 1, big files in Git-style repositories.
+  \end{itemize}
+  \medskip
+  \textbf{Golden rules:} never commit to \texttt{main} on a team project. Pull before you push. Fix conflicts on your branch.
+\end{frame}
+
+\begin{frame}{Questions}
+  \Large Anything that confused you, or an error you hit?
+\end{frame}
+
+\end{document}
