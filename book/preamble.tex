@@ -1,7 +1,9 @@
 % BAES330 manual: Tufte-style, XeLaTeX
 \usepackage{fontspec}
-\setmainfont{Linux Libertine O}
-\setsansfont{Linux Biolinum O}
+\setmainfont{ETbb}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,
+  BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Numbers=Lining]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,ItalicFont=*-italic,
+  BoldFont=*-bold,BoldItalicFont=*-bolditalic,Scale=0.9]
 \setmonofont[Scale=0.80]{DejaVu Sans Mono}
 \usepackage{microtype}
 \usepackage{xcolor}
@@ -45,3 +47,7 @@
 
 % chapter epigraph: italic quotation in the text block, attribution right-aligned beneath
 \newcommand{\epigr}[2]{\begin{quote}\itshape #1\\[2pt]\hfill\upshape\small --- #2\end{quote}\vspace{0.5em}}
+% ETbb lacks a few symbols: use the current font's glyph if it has one (mono does), otherwise the math font
+\usepackage{newunicodechar}
+\newunicodechar{→}{\iffontchar\font"2192 \symbol{"2192}\else\ensuremath{\rightarrow}\fi}
+\newunicodechar{≠}{\iffontchar\font"2260 \symbol{"2260}\else\ensuremath{\neq}\fi}
