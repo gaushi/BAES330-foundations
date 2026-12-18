@@ -385,7 +385,10 @@ git log --oneline --graph --all
 git merge feature-todo
 git log --oneline --graph --all
 \end{lstlisting}
-  \textbf{Discuss:} Why a merge commit this time, not a fast-forward? The editor opens again: save and quit.
+  \textbf{Discuss:} Why a merge commit, not a fast-forward? (Editor opens: save and quit.)
+  \smallskip
+
+  \small Git prints \texttt{Merge made by the 'ort' strategy.} This is normal: \texttt{ort} is Git's default merge algorithm (older versions say \texttt{recursive}).
 \end{frame}
 
 \begin{frame}[fragile]{Your turn: Lesson 4, on your own}
