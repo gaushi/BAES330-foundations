@@ -20,6 +20,11 @@ terminal, in the same style as the [Part 1: Git & GitHub](../01_git/README.md).
 | 4 | [Working with real data](annex-lesson-04-working-with-data.md) | `unlock`, metadata, `addurl` for references, project layout |
 | ⭐ | [Cheat sheet](annex-cheatsheet.md) | every command from this part on one page |
 
+## Slides
+
+- [`slides/annex-intro.pdf`](slides/annex-intro.pdf): the whole of Part 2 (introduction and concepts).
+- [`slides/annex-session4.pdf`](slides/annex-session4.pdf): Session 4 (second half) only: why git-annex, then the Lesson 1 activities with diagrams (15 slides).
+
 ---
 
 # Introduction: why git-annex for bioinformatics?

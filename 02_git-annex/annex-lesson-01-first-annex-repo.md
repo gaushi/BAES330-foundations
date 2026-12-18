@@ -61,7 +61,7 @@ mkdir ~/annex-practice && cd ~/annex-practice
 git init -b main
 git annex init "workstation"          # name this copy!
 git status                            # an ordinary repo...
-git branch -a                         # ...plus a git-annex branch? (try `git branch -a`)
+git branch -a                         # ...plus a git-annex branch (no commits yet, so no main)
 
 mkdir -p raw ref results
 python3 - <<'EOF'
@@ -105,6 +105,9 @@ git show HEAD:raw/sample1_R1.fastq    # the content Git stores: just a link path
 echo "oops" >> raw/sample1_R1.fastq   # what happens?
 ```
 
+Expected: `Permission denied`. Annexed files are read-only, so nothing changed (check with
+`git status`: it prints nothing). Question 2 explains why.
+
 ### On your own
 
 1. Create `scripts/qc.sh` with a couple of lines. Add and commit it with
@@ -112,7 +115,8 @@ echo "oops" >> raw/sample1_R1.fastq   # what happens?
 2. Copy `raw/sample1_R1.fastq` to `raw/sample1_copy.fastq`, then `git annex add raw`. Compare
    the symlink targets of the two files. What does that tell you about duplicates?
 3. Run `git log --stat` and `git annex whereis` for each file. How many copies of each file
-   does annex know about?
+   does annex know about? (`whereis` prints nothing for files kept in plain Git, such as
+   `README.md`: only annexed files have copies to track.)
 
 ### Questions
 

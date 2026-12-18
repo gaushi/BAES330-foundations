@@ -1,0 +1,243 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{microtype}
+\DisableLigatures{encoding=*,family=tt*}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\tikzset{
+  ar/.style={-{Latex[length=2mm]},thick},
+  bx/.style={draw=smk,rounded corners,fill=smk!10,minimum height=9mm,inner sep=4pt,align=center,thick,font=\small},
+  gy/.style={draw=black!50,rounded corners,fill=black!5,minimum height=9mm,inner sep=4pt,align=center,font=\small},
+  lab/.style={font=\scriptsize,align=center}
+}
+
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{smk}{HTML}{FF8200}
+\setbeamercolor{frametitle}{bg=smk,fg=white}
+\setbeamercolor{progress bar}{fg=smk}
+\newcommand{\labroot}{../../slides/}
+\input{../../slides/lab-footer.tex}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{black!5},
+  frame=single, rulecolor=\color{black!20},
+  breaklines=true, showstringspaces=false, columns=fullflexible
+}
+
+\title{git-annex: Your First Annex Repository}
+\subtitle{BAES330 Foundations, Part 2, Session 4 (second half)}
+\author{Hands-on course}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Today}
+  \small
+  \begin{tabular}{@{}rl@{}}
+    \textbf{5 min} & Why Git cannot hold big sequencing files \\
+    \textbf{5 min} & The idea: symlink, content store, \texttt{git-annex} branch \\
+    \textbf{15 min} & \textbf{Activity: your first annex repository} (Annex Lesson 1) \\
+    \textbf{5 min} & Homework 2, questions \\
+  \end{tabular}
+  \medskip
+
+  git-annex \emph{extends} Git: you use the commands you know, plus \texttt{git annex \ldots}
+\end{frame}
+
+\begin{frame}{The problem: scripts are tiny, data is huge}
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \node[bx,minimum width=3cm] (s) at (0,0) {scripts, README\\\textbf{kilobytes}};
+    \node[bx,minimum width=3cm] (t) at (4,0) {tables, configs\\\textbf{kilobytes}};
+    \node[bx,minimum width=9cm,minimum height=1.3cm,fill=red!10,draw=red!70!black] (d) at (4,-1.9) {FASTQ, BAM/CRAM, VCF, reference genomes\\\textbf{gigabytes each}};
+  \end{tikzpicture}
+
+  \medskip
+  Plain Git keeps \textbf{every version of every file} forever, and every clone downloads all of it. Large binary files make repositories slow, huge, and impossible to host.
+\end{frame}
+
+\begin{frame}{The idea: Git for the small stuff, annex for the big files}
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \node[bx] (f) at (0,0) {a file};
+    \node[gy] (r) at (3.8,0) {rule:\\\texttt{annex.largefiles}};
+    \node[bx,fill=green!12,draw=green!50!black] (g) at (9,1.3) {\textbf{plain Git}\\scripts, \texttt{.md}, \texttt{.tsv}};
+    \node[bx,fill=smk!30] (a) at (9,-1.3) {\textbf{annex}\\FASTQ, BAM, indices};
+    \draw[ar] (f)--(r); \draw[ar] (r.east)--(g.west); \draw[ar] (r.east)--(a.west);
+    \node[lab,anchor=south east] at (6.2,1.0) {small or text};
+    \node[lab,anchor=north east] at (6.2,-1.0) {large};
+  \end{tikzpicture}
+
+  \medskip
+  One command, \texttt{git annex add .}, sorts them. You commit as usual.
+\end{frame}
+
+\begin{frame}{The picture: what Git stores, what annex stores}
+  \centering
+  \begin{tikzpicture}[font=\scriptsize]
+    \node[bx] (sl) at (0,0) {\texttt{raw/sample1.fastq}\\\textbf{symlink}, in Git ($\sim$200 bytes)};
+    \node[bx] (obj) at (7.4,0) {\texttt{.git/annex/objects/\ldots/}\\\texttt{SHA256E-s3213890--a77f60\ldots}\\\textbf{content} (3 MB here), \emph{not} in Git history};
+    \node[gy,fill=white] (br) at (7.4,-2.1) {\texttt{git-annex} branch:\\which repository holds which content};
+    \draw[ar] (sl)--node[above,lab]{points to}(obj);
+    \draw[ar,dashed] (br)--(obj);
+    \node[lab] at (0,-1.4) {Git history records\\\textbf{only this link}};
+  \end{tikzpicture}
+
+  \medskip
+  \small The name of the content is its \textbf{checksum}: the same content always has the same name.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 1a: create the repository and fake data}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+mkdir ~/annex-practice && cd ~/annex-practice
+git init -b main
+git annex init "workstation"         # name THIS copy
+git status                           # an ordinary repo...
+git branch -a                        # ...plus a git-annex branch
+
+mkdir -p raw ref results
+# make three ~3 MB fake FASTQ files: copy the python3 block from Part A
+ls -lh raw
+echo "# RNA-seq project" > README.md
+\end{lstlisting}
+  \small The Python block that writes \texttt{raw/sample1\_R1.fastq} \ldots{} is in Lesson 1, Part A. \textbf{Discuss:} what does \texttt{git branch -a} show that a normal repository does not?
+\end{frame}
+
+\begin{frame}[fragile]{Activity 1b: set the rule, add everything}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git annex config --set annex.largefiles \
+  'largerthan=100kb and not (include=*.md or include=*.txt or include=*.tsv)'
+git annex add .          # which files say "non-large"?
+git status               # what is staged?
+git commit -m "Add raw FASTQ and README"
+\end{lstlisting}
+  \small \textbf{Expected:} \texttt{README.md} says \emph{non-large file; adding content to git repository}. The three FASTQ files are annexed.
+\end{frame}
+
+\begin{frame}{Before and after \texttt{git annex add}}
+  \centering
+  \resizebox{0.95\linewidth}{!}{\begin{tikzpicture}[font=\scriptsize]
+    \node[lab] at (1.6,1.6) {\textbf{before}};
+    \node[gy,minimum width=3.2cm] at (1.6,0.8) {\texttt{raw/sample1\_R1.fastq}\\regular file, 3 MB};
+    \draw[ar] (3.6,0.8)--node[above,lab]{\texttt{git annex add}}(6.0,0.8);
+    \node[lab] at (9.6,1.6) {\textbf{after}};
+    \node[bx,minimum width=3.4cm] (l) at (8.0,0.8) {\texttt{raw/sample1\_R1.fastq}\\symlink (read-only)};
+    \node[bx,minimum width=3.6cm,fill=smk!30] (o) at (12.3,0.8) {\texttt{.git/annex/objects/\ldots}\\the 3 MB content};
+    \draw[ar] (l)--(o);
+    \node[gy,minimum width=3.4cm] at (8.0,-0.9) {\texttt{README.md}\\regular file, in plain Git};
+  \end{tikzpicture}}
+
+  \medskip
+  \small The data \textbf{moved}: it is not copied twice. The file name is now a link to it.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 1c: look at what annex did}
+  \begin{columns}[T]
+  \column{0.6\textwidth}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+ls -l raw            # symlinks: where do they point?
+ls -l README.md      # a normal file
+git annex whereis raw/sample1_R1.fastq
+git annex info
+head -4 raw/sample1_R1.fastq   # still readable
+du -sh .git          # content lives in .git/annex
+git show --stat HEAD
+git show HEAD:raw/sample1_R1.fastq
+\end{lstlisting}
+  \column{0.38\textwidth}
+    \small \textbf{Expected:}\\[1mm]
+    \texttt{whereis}: \textbf{1 copy}, \texttt{workstation [here]}\\[1mm]
+    \texttt{du}: about 10 MB\\[1mm]
+    \texttt{git show HEAD:\ldots}: only a link path, not data
+  \end{columns}
+  \medskip
+
+  \small \textbf{Discuss:} what does Git actually store for the FASTQ files?
+\end{frame}
+
+\begin{frame}[fragile]{Activity 1d: try to tamper with locked data}
+  \begin{columns}[T]
+  \column{0.55\textwidth}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+echo "oops" >> raw/sample1_R1.fastq
+git status
+\end{lstlisting}
+    \small \textbf{Expected:} \texttt{Permission denied}, and \texttt{git status} shows nothing changed.\\[2mm]
+    Annexed files are \textbf{read-only}: the content is named by its checksum, so changing it in place would break the link. To change a file on purpose you \texttt{git annex unlock} it (Annex Lesson 4).
+  \column{0.42\textwidth}
+  \resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small]
+    \node[bx] (w) at (0,0) {\texttt{echo "oops" >>}};
+    \node[bx,fill=red!10,draw=red!70!black] (l) at (4,0) {read-only\\symlink};
+    \node[gy] (o) at (4,-1.8) {content\\unchanged};
+    \draw[ar,red!70!black] (w)--node[above,lab,red!70!black]{denied}(l);
+    \draw[ar,dashed] (l)--(o);
+  \end{tikzpicture}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Duplicates are free}
+  \begin{columns}[T]
+  \column{0.55\textwidth}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cp raw/sample1_R1.fastq raw/copy.fastq
+git annex add raw
+readlink raw/sample1_R1.fastq
+readlink raw/copy.fastq
+\end{lstlisting}
+    \small Same content, same checksum, \textbf{same target}: the data is stored once. (This is Lesson 1, On your own, item 2.)
+  \column{0.42\textwidth}
+  \resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small]
+    \node[bx] (a) at (0,0.8) {\texttt{sample1\_R1.fastq}};
+    \node[bx] (b) at (0,-0.8) {\texttt{copy.fastq}};
+    \node[bx,fill=smk!30] (o) at (5,0) {one object\\\texttt{SHA256E-\ldots a77f60}};
+    \draw[ar] (a)--(o); \draw[ar] (b)--(o);
+  \end{tikzpicture}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{One copy is not safe}
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \node[bx,minimum width=4cm] (w) at (0,0) {\textbf{workstation}\\1 copy of each file};
+    \node[gy,minimum width=3cm,draw=black!30,text=black!50] (h) at (5.2,0) {lab server\\\emph{not yet}};
+    \node[gy,minimum width=3cm,draw=black!30,text=black!50] (c) at (9,0) {external drive\\\emph{not yet}};
+    \draw[ar,dashed,black!40] (w)--(h); \draw[ar,dashed,black!40] (h)--(c);
+  \end{tikzpicture}
+
+  \medskip
+  \texttt{git annex whereis} says \textbf{1 copy}: one disk failure loses the data. Annex Lessons 2--3 add copies (\texttt{get}, \texttt{drop}, \texttt{sync}, \texttt{fsck}).
+\end{frame}
+
+\begin{frame}[fragile]{Your turn: Annex Lesson 1, on your own}
+  Work through \textbf{On your own} and \textbf{Questions} in the lesson file:
+\begin{lstlisting}[language=bash]
+02_git-annex/annex-lesson-01-first-annex-repo.md
+\end{lstlisting}
+  Try the questions before you open the hidden answers at the bottom.
+\end{frame}
+
+\begin{frame}{Homework 2, then next session}
+  \begin{itemize}
+    \item \textbf{Homework 2:} the pull-request pair (Git Lesson 7). Submit \texttt{homework.md} on Canvas.
+    \item \textbf{Next session:} git-annex Lessons 2--3 (copies, \texttt{get}, \texttt{drop}, special remotes, \texttt{fsck}), then DataLad.
+  \end{itemize}
+  \medskip
+  \textbf{Remember:} the symlink goes in Git, the data goes in the annex, and one copy is not enough.
+\end{frame}
+
+\begin{frame}{Questions}
+  \Large Anything that confused you, or an error you hit?
+\end{frame}
+
+\end{document}
