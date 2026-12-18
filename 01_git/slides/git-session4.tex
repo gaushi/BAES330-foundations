@@ -8,6 +8,15 @@
 \DisableLigatures{encoding=*,family=tt*}
 \usepackage{graphicx}
 \usetikzlibrary{arrows.meta,positioning,calc}
+\tikzset{
+  c/.style={circle,draw=smk,fill=smk!10,minimum size=7mm,inner sep=0pt,thick},
+  cf/.style={circle,draw=smk,fill=smk!40,minimum size=7mm,inner sep=0pt,thick},
+  cg/.style={circle,draw=black!40,dashed,fill=black!5,minimum size=7mm,inner sep=0pt},
+  ar/.style={-{Latex[length=2mm]},thick},
+  ard/.style={-{Latex[length=2mm]},thick,dashed,red!70!black},
+  lab/.style={font=\scriptsize,align=center},
+  bx/.style={draw=smk,rounded corners,fill=smk!10,minimum width=2.6cm,minimum height=0.9cm,align=center,thick,font=\small}
+}
 
 \usetheme{metropolis}
 \setbeamertemplate{navigation symbols}{}
@@ -60,6 +69,8 @@
 \end{frame}
 
 \begin{frame}{What is a pull request?}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
   A \textbf{pull request (PR)} is a \emph{proposal}: ``please merge my branch into yours.''
   \begin{itemize}
     \item see exactly what changed (the diff)
@@ -67,8 +78,21 @@
     \item run automated checks (tests)
     \item approve, request changes, or merge
   \end{itemize}
+  \column{0.48\textwidth}
+  \resizebox{\linewidth}{!}{\begin{tikzpicture}
+    \node[c] (a) at (0,0) {A}; \node[c] (b) at (1.4,0) {B}; \node[c] (m) at (2.8,0) {C};
+    \node[cf] (f1) at (2.2,1.6) {F1}; \node[cf] (f2) at (3.6,1.6) {F2};
+    \node[cg] (x) at (5.2,0) {M?};
+    \draw[ar] (b)--(a); \draw[ar] (m)--(b); \draw[ar] (f1)--(b); \draw[ar] (f2)--(f1);
+    \draw[ard] (x)--(m); \draw[ard] (x)--(f2);
+    \node[lab,below=1mm of m] {\texttt{main}};
+    \node[lab,above=1mm of f1,xshift=6mm] {\texttt{feature} branch};
+    \node[lab,red!70!black,right=1mm of f2,xshift=1mm,yshift=-3mm] {PR};
+  \end{tikzpicture}}
+  \end{columns}
   \medskip
-  Nothing is merged until someone clicks \textbf{Merge}. The PR is a safe gate in front of \texttt{main}.
+
+  Nothing is merged until someone clicks \textbf{Merge} (the dashed commit M). The PR is a safe gate in front of \texttt{main}.
 \end{frame}
 
 \begin{frame}{The feature-branch workflow}
@@ -92,19 +116,46 @@
   Dark boxes happen \textbf{on GitHub}, the rest in your terminal. \alert{Never commit directly to \texttt{main}} on a team project.
 \end{frame}
 
-\begin{frame}{Issues, and three ways to merge}
+\begin{frame}{Issues: tasks linked to pull requests}
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \node[bx] (i) at (0,0) {\textbf{Issue \#1}\\Add a README};
+    \node[bx] (p) at (5.8,0) {\textbf{Pull request \#2}\\``\ldots Closes \#1''};
+    \node[bx,fill=smk!30] (m) at (11.2,0) {\textbf{Merge}\\PR \#2};
+    \node[bx,fill=black!8,draw=black!40] (d) at (11.2,-2.2) {Issue \#1\\\textbf{closed} automatically};
+    \draw[ar] (i)--node[above,lab,font=\tiny]{branch, commit, push}(p);
+    \draw[ar] (p)--node[above,lab]{review}(m);
+    \draw[ar] (m)--(d);
+  \end{tikzpicture}
+
+  \medskip
+  An \textbf{issue} is a task, bug report or question tracked on GitHub. Writing \texttt{Closes \#1} in the PR description links the two.
+\end{frame}
+
+\begin{frame}{Three ways to merge a pull request}
+  \centering
   \begin{columns}[T]
-  \column{0.46\textwidth}
-    \textbf{Issues}\\
-    A task, bug or question tracked on GitHub. Writing \texttt{Closes \#1} in a PR description closes issue 1 automatically when the PR merges.
-  \column{0.52\textwidth}
-    \textbf{Merge buttons}
-    \small
-    \begin{tabular}{@{}p{2.6cm}p{3.7cm}@{}}
-      Merge commit & keeps every commit, adds a merge commit \\
-      Squash & combines the branch into \textbf{one} commit \\
-      Rebase & replays commits in a straight line \\
-    \end{tabular}
+  \column{0.32\textwidth}\centering
+    \resizebox{\linewidth}{!}{\begin{tikzpicture}
+      \node[c] (a) at (0,0) {A}; \node[c] (b) at (1.2,0) {B}; \node[c] (m) at (3.4,0) {M};
+      \node[cf] (f1) at (1.9,1.2) {F1}; \node[cf] (f2) at (3.1,1.2) {F2};
+      \draw[ar] (b)--(a); \draw[ar] (f1)--(b); \draw[ar] (f2)--(f1); \draw[ar] (m)--(b); \draw[ar] (m)--(f2);
+    \end{tikzpicture}}\\[1mm]
+    \textbf{Merge commit}\\{\scriptsize keeps every commit and adds a merge commit M}
+  \column{0.32\textwidth}\centering
+    \resizebox{\linewidth}{!}{\begin{tikzpicture}
+      \node[c] (a) at (0,0) {A}; \node[c] (b) at (1.2,0) {B}; \node[cf] (s) at (2.4,0) {S};
+      \node[cg] (f1) at (1.9,1.2) {F1}; \node[cg] (f2) at (3.1,1.2) {F2};
+      \draw[ar] (b)--(a); \draw[ar] (s)--(b); \draw[ar,dashed,black!40] (f1)--(b); \draw[ar,dashed,black!40] (f2)--(f1);
+    \end{tikzpicture}}\\[1mm]
+    \textbf{Squash and merge}\\{\scriptsize F1 + F2 become \textbf{one} new commit S; the originals are not in \texttt{main}}
+  \column{0.32\textwidth}\centering
+    \resizebox{\linewidth}{!}{\begin{tikzpicture}
+      \node[c] (a) at (0,0) {A}; \node[c] (b) at (1.2,0) {B};
+      \node[cf] (f1) at (2.4,0) {F1'}; \node[cf] (f2) at (3.6,0) {F2'};
+      \draw[ar] (b)--(a); \draw[ar] (f1)--(b); \draw[ar] (f2)--(f1);
+    \end{tikzpicture}}\\[1mm]
+    \textbf{Rebase and merge}\\{\scriptsize copies F1, F2 onto \texttt{main} in a straight line}
   \end{columns}
   \medskip
 
@@ -113,6 +164,8 @@
 
 \begin{frame}{Activity 7a: issue, then pull request}
   \small
+  \begin{columns}[T]
+  \column{0.6\textwidth}
   \begin{enumerate}
     \item On GitHub: \textbf{Issues $\to$ New issue}, title \texttt{Add a README}. Note its number.
     \item Your branch \texttt{feature-readme} is already pushed (Lesson 6). Click \textbf{Compare \& pull request}.
@@ -120,11 +173,25 @@
     \item Open \textbf{Files changed}, click the blue \texttt{+} on a line, and leave one comment.
   \end{enumerate}
   \textbf{With your partner:} show your PR page and explain, in one sentence, what it proposes.
+  \column{0.38\textwidth}
+  \resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small]
+    \draw[rounded corners,thick,fill=white] (0,0) rectangle (6,6);
+    \node[anchor=west,font=\bfseries] at (0.2,5.5) {Add README \textcolor{black!50}{\#2}};
+    \node[anchor=west,font=\scriptsize\ttfamily] at (0.2,4.8) {main $\leftarrow$ feature-readme};
+    \draw[black!30] (0.2,4.4)--(5.8,4.4);
+    \node[anchor=west,font=\scriptsize] at (0.2,4.0) {Conversation \quad \textbf{Files changed}};
+    \draw[smk,very thick] (2.3,3.75)--(4.5,3.75);
+    \node[draw=black!30,fill=black!4,anchor=north west,minimum width=5.6cm,minimum height=1.5cm,align=left,font=\scriptsize] at (0.2,3.5) {Adds a project README.\\Closes \#1};
+    \node[draw=green!50!black,fill=green!50!black,text=white,rounded corners,font=\scriptsize\bfseries,minimum width=4cm,minimum height=0.8cm] at (3,0.8) {Create pull request};
+  \end{tikzpicture}}
+  \end{columns}
 \end{frame}
 
 \begin{frame}[fragile]{Activity 7a: merge, then sync}
   On GitHub: \textbf{Squash and merge $\to$ Confirm $\to$ Delete branch}. Is issue 1 closed?
-\begin{lstlisting}[language=bash]
+  \begin{columns}[T]
+  \column{0.58\textwidth}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 cd ~/git-practice
 git switch main
 git pull                          # README.md arrives
@@ -133,7 +200,16 @@ git branch -d feature-readme      # may fail after a squash
 git fetch --prune                 # forget deleted remote branches
 git branch -a
 \end{lstlisting}
-  \small \textbf{Discuss:} why can \texttt{-d} fail after a squash merge? (Git sees a \emph{new} commit.) If the PR is merged on GitHub, \texttt{-D} is safe.
+  \column{0.4\textwidth}
+  \resizebox{\linewidth}{!}{\begin{tikzpicture}
+    \node[c] (a) at (0,0) {A}; \node[cf] (s) at (1.8,0) {S};
+    \node[cf] (c1) at (1.0,-1.6) {c1}; \node[cf] (c2) at (2.4,-1.6) {c2};
+    \draw[ar] (s)--(a); \draw[ar] (c1)--(a); \draw[ar] (c2)--(c1);
+    \node[lab,right=1mm of s] {\texttt{main}: S = squash};
+    \node[lab,right=1mm of c2] {\texttt{feature-readme}};
+  \end{tikzpicture}}
+  \end{columns}
+  \small \textbf{Discuss:} why can \texttt{-d} fail? S has the same changes but is a \emph{new} commit, so Git does not see c1 and c2 as merged. If the PR is merged on GitHub, \texttt{-D} is safe.
 \end{frame}
 
 \begin{frame}{Activity 7b: a conflict inside a PR}
@@ -188,8 +264,14 @@ git commit                # accept, :wq
 git push                  # updates the PR
 \end{lstlisting}
   \column{0.36\textwidth}
-    \small You are on \textbf{\texttt{feature-b}}, merging \texttt{main} \emph{into} it.\\[2mm]
-    The PR page refreshes, the warning disappears, and you can merge.
+    \resizebox{\linewidth}{!}{\begin{tikzpicture}
+      \node[c] (a) at (0,0) {A}; \node[c] (m) at (1.4,1.0) {MA}; \node[cf] (b) at (1.4,-1.0) {B};
+      \node[cf] (x) at (3.0,-1.0) {X};
+      \draw[ar] (m)--(a); \draw[ar] (b)--(a); \draw[ar] (x)--(b); \draw[ar] (x)--(m);
+      \node[lab,right=1mm of m] {\texttt{main} (A merged)};
+      \node[lab,below=1mm of x] {\texttt{feature-b}};
+    \end{tikzpicture}}\\[1mm]
+    \small You are on \textbf{\texttt{feature-b}}, merging \texttt{main} \emph{into} it (commit X). The PR refreshes and can merge.
   \end{columns}
   \medskip
 
@@ -241,6 +323,24 @@ git push                  # updates the PR
   \end{enumerate}
 \end{frame}
 
+\begin{frame}{What the rule does}
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \node[bx] (pc) at (0,0) {your\\computer};
+    \node[bx,fill=red!10,draw=red!70!black] (rej) at (6,1.3) {\texttt{main}\\protected};
+    \node[bx,fill=smk!25] (br) at (6,-1.3) {branch\\\texttt{feature-x}};
+    \node[bx,fill=green!15,draw=green!50!black] (pr) at (10,-1.3) {pull\\request};
+    \node[bx,fill=red!10,draw=red!70!black] (m2) at (10,1.3) {\texttt{main}\\updated};
+    \draw[ard] (pc)--node[above,sloped,lab,red!70!black]{\texttt{git push} to \texttt{main}: \textbf{rejected}}(rej);
+    \draw[ar,green!50!black] (pc)--node[below,sloped,lab,green!50!black]{\texttt{git push} branch}(br);
+    \draw[ar,green!50!black] (br)--(pr);
+    \draw[ar,green!50!black] (pr)--node[right,lab]{merge}(m2);
+  \end{tikzpicture}
+
+  \medskip
+  With the rule on, the only way into \texttt{main} is a pull request.
+\end{frame}
+
 \begin{frame}[fragile]{Activity 7d: try to break the rule}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 git switch main && git pull
@@ -258,6 +358,19 @@ echo "direct push test" >> notes.md
 git commit -am "Add direct push test note"
 git push -u origin feature-direct-test  # allowed
 \end{lstlisting}
+\end{frame}
+
+\begin{frame}{Homework 2: who does what}
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \node[bx,minimum width=3.4cm] (o) at (0,0) {\textbf{Owner}\\creates the repo,\\protects \texttt{main}};
+    \node[bx,minimum width=3.4cm,fill=smk!30] (g) at (5.4,0) {\textbf{GitHub repo}\\\texttt{main} (protected)};
+    \node[bx,minimum width=3.4cm] (p) at (10.8,0) {\textbf{Partner}\\clones, adds\\own branch};
+    \draw[ar] (o)--node[above,lab]{branch + PR}(g);
+    \draw[ar] (p)--node[above,lab]{branch + PR}(g);
+    \draw[ar,dashed] (o) to[bend left=35] node[above,lab]{reviews Partner's PR}(g);
+    \node[lab,below=6mm of g] {\textbf{Round 1:} same line, different text $\to$ conflict in the second PR\\\textbf{Round 2:} swap roles, close an issue with the PR};
+  \end{tikzpicture}
 \end{frame}
 
 \begin{frame}{Homework 2: a pull-request pair (about 60 min)}
