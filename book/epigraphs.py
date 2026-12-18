@@ -24,7 +24,7 @@ EPIGRAPHS = {
     "lesson-08": ("Civilization advances by extending the number of important operations "
                   "which we can perform without thinking about them.",
                   "Alfred North Whitehead, An Introduction to Mathematics, 1911"),
-    "annex-intro": ("An article about computational science in a scientific publication is not the "
-                    "scholarship itself, it is merely advertising of the scholarship.",
-                    "Buckheit and Donoho, WaveLab and Reproducible Research, 1995, summarising Jon Claerbout"),
+    "annex-intro": ("Git\u2019s man page calls it \u201ca stupid content tracker\u201d. With git-annex, git is instead "
+                    "\u201ca stupid filename and metadata tracker\u201d.",
+                    "Joey Hess, git-annex documentation, \u201chow it works\u201d"),
 }
