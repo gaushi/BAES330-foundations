@@ -88,8 +88,10 @@ def margin_notes(md):
                 NOTES.append({"key": key, "text": block})
                 tex = fix_code(pandoc(block)).strip()
                 out.append("```{=latex}\n\\marginnote{" + tex + "}\n```")
-                i = j
-                continue
+            else:
+                out.extend(lines[i:j])      # stays inline, as one whole callout (never split it)
+            i = j
+            continue
         out.append(ln)
         i += 1
     return "\n".join(out)
