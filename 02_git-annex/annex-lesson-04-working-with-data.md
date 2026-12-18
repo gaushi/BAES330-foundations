@@ -1,7 +1,7 @@
 # Annex Lesson 4 — Working with Real Data
 
 **Goal:** edit and version annexed files, label samples with metadata, register public
-reference data by URL, and organise a real bioinformatics project.
+reference data by URL, and organize a real bioinformatics project.
 
 **Commands:** `git annex unlock` · `git annex lock` · `git annex metadata` ·
 `git annex find --metadata` · `git annex addurl`

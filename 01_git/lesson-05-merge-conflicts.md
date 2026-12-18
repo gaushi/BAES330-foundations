@@ -194,7 +194,7 @@ git branch -d feature-bye
    half is the incoming branch.
 3. `git add` is how you tell Git "I've resolved this file." Until then it stays in the
    "Unmerged paths" list and the merge can't be completed.
-4. When you realise you merged the wrong branch, the conflict is bigger than expected, or
+4. When you realize you merged the wrong branch, the conflict is bigger than expected, or
    you'd like to talk to a teammate first. Abort is free — nothing is lost.
 
 </details>

@@ -206,7 +206,7 @@ Same code + config + data → identical results. *This* is reproducibility.
 <summary><strong>Answers</strong> (try first!)</summary>
 
 1. An unpinned `seqtk` installs the *newest* version at the time — different next year,
-   possibly with different behaviour. Pinning fixes the version.
+   possibly with different behavior. Pinning fixes the version.
 2. Snakemake notices the environment definition changed (the `software-env` trigger) and
    plans to re-run the rules that use it; it also builds the new environment.
 3. When you need the whole OS-level stack fixed, on HPC systems that prefer containers, or

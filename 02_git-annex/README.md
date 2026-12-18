@@ -89,7 +89,7 @@ git-annex keeps **Git for the small stuff** and adds a layer that tracks big fil
 | **Public reference data** | `git annex addurl` records "this file is at this URL" with its checksum — fetch genomes on demand, nothing duplicated. |
 | **Sample metadata** | Attach key-value metadata (`tissue=liver`, `condition=control`) to files and query it. |
 | **Any storage, no central server** | Special remotes for S3, Glacier, rsync/SSH, WebDAV, plain directories, and more — with optional **encryption**. |
-| **Works offline & is decentralised** | It's just Git. Any repo can sync with any other. |
+| **Works offline & is decentralized** | It's just Git. Any repo can sync with any other. |
 
 ## How it compares
 

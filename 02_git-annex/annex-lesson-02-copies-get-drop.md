@@ -93,7 +93,7 @@ cd ~/annex-practice
 git annex drop raw/sample2_R1.fastq   # REFUSED. Read the message.
 ```
 
-### Part D — Synchronise so each repository knows what the other has
+### Part D — Synchronize so each repository knows what the other has
 
 ```bash
 cd ~/annex-laptop

@@ -21,7 +21,7 @@ a leaked credential.
 | Undo a commit by adding a **new, opposite** commit | `git revert <hash>` | ✅ always — history is kept |
 | Move the branch back, **erasing** commits from history | `git reset <hash>` | ⚠️ rewrites history |
 
-## 2. The three flavours of `git reset`
+## 2. The three flavors of `git reset`
 
 `git reset <hash>` moves your branch back to `<hash>`. The changes from the commits you
 "removed" end up in one of three places:

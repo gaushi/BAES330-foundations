@@ -60,7 +60,7 @@ Overview · Data · How to reproduce · Access · License · How to cite · Cont
 
 ## Zenodo in four steps
 Enable the repo in Zenodo → GitHub · tag `vX.Y.Z` · publish a GitHub release · copy the **version DOI** into `CITATION.cff`.
-Concept DOI = all versions; version DOI = exactly this one. Practise at `sandbox.zenodo.org`.
+Concept DOI = all versions; version DOI = exactly this one. Practice at `sandbox.zenodo.org`.
 
 ## Course tools
 ```bash

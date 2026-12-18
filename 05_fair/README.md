@@ -56,7 +56,7 @@ Two ideas matter most:
   as closed as necessary."*
 - **FAIR is for machines first.** The 2016 paper stresses *machine-actionability*: software
   should be able to find, parse and combine data **without a human**. That includes
-  pipelines, search services — and AI agents helping you analyse data.
+  pipelines, search services — and AI agents helping you analyze data.
 
 ## Why genomics is a hard case
 
@@ -98,7 +98,7 @@ license and publication** that make the record useful to others.
 ## Honest limits
 
 - **FAIR is a spectrum, not a certificate.** Scores in this part are *evidence-based
-  judgements*, not a seal of approval.
+  judgments*, not a seal of approval.
 - **Scripts can check presence and consistency, not meaning.** `check_fair.py` can tell you
   a license exists; only a person can tell you it is the *right* one.
 - **Ontologies and standards keep changing**; always record the **version** of what you used.

@@ -40,7 +40,7 @@ higher-level commands that do several steps at once.
 
 DataLad follows git-annex's `annex.largefiles` rule. By default **everything** is annexed
 (even your README and scripts — not what you want). You set the rule in
-`.gitattributes`, which is committed, so everyone who clones gets the same behaviour.
+`.gitattributes`, which is committed, so everyone who clones gets the same behavior.
 
 DataLad ships *procedures* that write common rules for you, e.g.
 `datalad create -c text2git` = "text files → Git, binary files → annex".

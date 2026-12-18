@@ -14,7 +14,7 @@ printf 'NCBI_API_KEY=FAKE-0123456789abcdef-not-real\nDB_PASSWORD=fake-hunter2\n'
 git add .env && git commit -qm "Add settings"
 # problem 2: valuable work, then lost by reset --hard
 printf 'sample\treads\nS1\t1200\nS2\t980\nS3\t1510\nS4\t770\n' > counts.tsv
-cat > analyse.py <<'PY'
+cat > analyze.py <<'PY'
 import csv
 rows = list(csv.DictReader(open("counts.tsv"), delimiter="\t"))
 print("mean reads:", sum(int(r["reads"]) for r in rows) / len(rows))

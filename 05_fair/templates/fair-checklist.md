@@ -12,7 +12,7 @@ evidence does not count.
 | **F1** | Does the dataset have a persistent identifier (DOI/accession) that resolves? Do samples have BioSample accessions? Are authors identified by ORCID? | | |
 | **F2** | Is there a sample sheet / metadata with the organism (taxon ID), collection date, condition, platform, library strategy? | | |
 | **F3** | Does the metadata name the exact files (run accessions or file names + checksums) it describes? | | |
-| **F4** | Is it registered in a searchable resource (ENA/SRA/GEO, Zenodo, institutional catalogue)? | | |
+| **F4** | Is it registered in a searchable resource (ENA/SRA/GEO, Zenodo, institutional catalog)? | | |
 | **A1** | Can you retrieve the data from the identifier using HTTPS/FTP, without asking a person? | | |
 | **A1.2** | If access is restricted, is the procedure (who, how, conditions) written down and are metadata still public? | | |
 | **A2** | Would the metadata remain available if the data files were removed (e.g. separate record)? | | |
@@ -31,7 +31,7 @@ evidence does not count.
 2.
 3.
 
-## Notes on judgement
+## Notes on judgment
 - Prefer *evidence you can paste* over impressions.
 - A restricted-access dataset can still score 2 on A1.2 — FAIR is not "open".
 - If something is unclear, record the question for the data owner; do not guess.

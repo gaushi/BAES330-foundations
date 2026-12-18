@@ -292,12 +292,12 @@ it, commit it, and watch the symbol change. Outside a repository nothing extra i
 Notes:
 
 - The branch and symbols are plain text, so this works in any terminal with no special fonts.
-  The colours are only a bonus: always read the symbols too.
+  The colors are only a bonus: always read the symbols too.
 - **Git Bash on Windows** already shows the branch in its prompt; you do not need this.
 - **macOS with zsh:** download the same file, then put `source ~/.git-prompt.sh`,
   `setopt PROMPT_SUBST` and
   `PROMPT='%n:%~$(__git_ps1 " (%s)") %# '` in `~/.zshrc`.
-- Want a full coloured bar? Tools such as [Starship](https://starship.rs) do this, but they
+- Want a full colored bar? Tools such as [Starship](https://starship.rs) do this, but they
   need an extra font and more set-up. They are optional and not needed for the course.
 
 ---

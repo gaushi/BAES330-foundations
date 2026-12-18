@@ -1,6 +1,6 @@
 # Lesson 5 — Real Projects: DataLad, Git, git-annex & Clusters
 
-**Goal:** organise a workflow like a professional project, wrap it in a **DataLad dataset**
+**Goal:** organize a workflow like a professional project, wrap it in a **DataLad dataset**
 (Git + git-annex) so one commit pins code, data *and the record of the run*, and learn how
 the same workflow scales to a cluster.
 

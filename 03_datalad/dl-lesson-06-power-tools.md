@@ -193,7 +193,7 @@ rm -rf ~/datalad-course
 1. Why is `addurls --fast` convenient but weaker for reproducibility?
 2. What does `containers-run` add to the provenance record compared to `run`?
 3. How can you check that an *entire* analysis is reproducible with one command?
-4. What is the division of labour between Snakemake and DataLad?
+4. What is the division of labor between Snakemake and DataLad?
 5. Why should parallel cluster jobs not all `datalad save` into the same dataset folder?
 
 ---

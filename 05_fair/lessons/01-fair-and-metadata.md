@@ -153,7 +153,7 @@ Human genomes, clinical phenotypes and some pathogen data may not be public. FAI
 ## 6. Machine-readable tables: the rules
 
 1. One **row per sample**, one **column per variable**, a single header row.
-2. TSV or CSV, UTF-8. **Not** `.xlsx`, **not** merged cells, **not** colours as data.
+2. TSV or CSV, UTF-8. **Not** `.xlsx`, **not** merged cells, **not** colors as data.
 3. Dates as `YYYY-MM-DD`. `05/03/2024` is 5 March in Europe and 3 May in the US.
 4. One value per cell; the units go in the **data dictionary** (or the column name).
 5. Empty cell = unknown. Pick **one** convention (not `NA`, `n/a`, `-`, `?` mixed).
@@ -372,7 +372,7 @@ exactly the metadata that must stay findable.
 
 **Questions.**
 1. No. Open and FAIR (E. coli reads in ENA). Closed and FAIR (human genomes with metadata
-   public and an access procedure). Open and not FAIR (a ZIP of unlabelled files on a website).
+   public and an access procedure). Open and not FAIR (a ZIP of unlabeled files on a website).
    Closed and not FAIR (a hard drive in a drawer).
 2. GRCh38 has many patch releases (`GCF_000001405.26` vs `.40`); coordinates and contigs
    differ. The accession *with version*, plus the FASTA md5 and the annotation release,

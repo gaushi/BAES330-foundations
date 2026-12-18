@@ -55,7 +55,7 @@ SAMPLES = sorted(SAMPLES)                             # make the order stable
 ```
 `glob_wildcards` looks at the folder and returns every value `{sample}` matches — no list
 to maintain. (In Lesson 3 you'll move the list into a config file instead, which is
-usually better: it states which samples you *intend* to analyse.)
+usually better: it states which samples you *intend* to analyze.)
 
 ## 4. Collecting results: a rule with many inputs
 

@@ -136,7 +136,7 @@ Details to know:
 - Archives are **immutable**: published files cannot be altered; fix mistakes in a new version.
 - Zenodo has size limits per record (check the current limits; large raw reads belong in ENA/SRA, with Zenodo holding *metadata + derived files*).
 - If both `CITATION.cff` and `.zenodo.json` exist, Zenodo may prefer one; check the current Zenodo docs.
-- Practise on the **Zenodo sandbox** (<https://sandbox.zenodo.org>): a separate site with test DOIs (prefix `10.5072`) that real services ignore.
+- Practice on the **Zenodo sandbox** (<https://sandbox.zenodo.org>): a separate site with test DOIs (prefix `10.5072`) that real services ignore.
 - With DataLad: `datalad export-archive` makes a tarball you can upload; for *raw reads*, deposit in **ENA/SRA/GEO** instead of Zenodo.
 
 After publishing: **put the DOI in `CITATION.cff` and the README**, tag a new release, repeat.
@@ -148,8 +148,8 @@ Data are only half the story; the **workflow** that processes them should be fin
 | Resource | What it is |
 |---|---|
 | **WorkflowHub** (<https://workflowhub.eu>) | registry for workflows (Snakemake, Nextflow, CWL, Galaxy…) with DOIs and metadata |
-| **Dockstore** (<https://dockstore.org>) | registry for tools and workflows, container-centred |
-| **nf-core** / **Snakemake workflow catalog** | curated, standardised pipelines |
+| **Dockstore** (<https://dockstore.org>) | registry for tools and workflows, container-centered |
+| **nf-core** / **Snakemake workflow catalog** | curated, standardized pipelines |
 
 **RO-Crate** (Research Object Crate, <https://www.researchobject.org/ro-crate/>) is a
 lightweight packaging standard: **one JSON-LD file, `ro-crate-metadata.json`**, placed next to
@@ -315,7 +315,7 @@ and record**. Start from `~/BAES330-foundations/05_fair/templates/FAIR-REQUIREME
 cp ~/BAES330-foundations/05_fair/templates/FAIR-REQUIREMENTS.md ~/fair-practice/FAIR-REQUIREMENTS.md
 ```
 1. Replace the `<…>` defaults with your project's real choices (license, reference, access, corresponding author).
-2. Check each row in "MUST PRODUCE" against `check_fair.py`: which items does the script verify? Which are *not* verified (judgement)? Add a line saying how each of those will be checked (a human review, `cffconvert`, …).
+2. Check each row in "MUST PRODUCE" against `check_fair.py`: which items does the script verify? Which are *not* verified (judgment)? Add a line saying how each of those will be checked (a human review, `cffconvert`, …).
 3. Check "MUST RECORD" against your `provenance.json`: is anything required in the block that your file lacks? Add it to both.
 4. Add **two project-specific rules** to "MUST NOT" (for example: "never rename sample IDs", "never use a genome build other than the one in `reference.json`").
 5. **Dry-run the block as the agent would:** delete `LICENSE`, run `check_fair.py` (it must `FAIL`), restore the file (`git checkout LICENSE`), run again (must exit 0). A requirement that no check can detect is not yet a requirement.

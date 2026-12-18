@@ -102,7 +102,7 @@ Lesson 5 you wrap the whole pipeline in `datalad run "snakemake --cores N"` and 
 
 | | Snakemake | Nextflow | Shell script / Make |
 |---|---|---|---|
-| Language | Python-flavoured, rule-based | Groovy-based DSL, dataflow | Bash / Make syntax |
+| Language | Python-flavored, rule-based | Groovy-based DSL, dataflow | Bash / Make syntax |
 | Strength | Readable, Python everywhere, file-based logic | Large community pipelines (nf-core), strong cloud/containers | Ubiquitous, no install |
 | Learning curve | Gentle if you know Python/Make | Moderate | Low, but doesn't scale |
 | Re-run only what changed | ✅ built in | ✅ (`-resume`) | Make: yes (timestamps only) |
