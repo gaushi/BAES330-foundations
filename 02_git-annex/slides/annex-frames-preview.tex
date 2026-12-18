@@ -1,0 +1,222 @@
+% Preview frames for annex Lessons 2-4 (the rest of the Part 2 README). Needs ../../slides/tikz-styles.tex.
+\lstset{basicstyle=\ttfamily\footnotesize}
+
+\begin{frame}[fragile]{A clone is metadata only: \texttt{get} and \texttt{drop}}
+  \begin{columns}[T]
+  \column{0.52\textwidth}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git clone ~/annex-practice ~/annex-laptop
+cd ~/annex-laptop && git annex init "laptop"
+ls -l raw          # dangling symlinks
+git annex get raw/sample1_R1.fastq
+git annex whereis raw/sample1_R1.fastq  # 2 copies
+git annex drop raw/sample1_R1.fastq     # content gone
+git annex list     # files x repositories
+\end{lstlisting}
+  \column{0.46\textwidth}
+  \resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small]
+    \node[bx,minimum width=3cm] (w) at (0,0) {workstation\\symlink + \textbf{content}};
+    \node[gy,minimum width=3cm,dashed] (l) at (5.2,0) {laptop\\symlink only};
+    \draw[ar] ([yshift=3mm]w.east)--node[above,lab]{\texttt{get}}([yshift=3mm]l.west);
+    \draw[ar,dashed] ([yshift=-3mm]l.west)--node[below,lab]{\texttt{drop}}([yshift=-3mm]w.east);
+  \end{tikzpicture}}
+  \end{columns}
+  \medskip
+
+  \small Cloning a 2 TB project takes seconds; you \texttt{get} only the samples you work on.
+\end{frame}
+
+\begin{frame}[fragile]{Number of copies: why \texttt{drop} refuses}
+  \begin{columns}[T]
+  \column{0.52\textwidth}
+  \small \texttt{git annex drop} removes the \emph{local} content, but only if it can \textbf{verify} enough \emph{other} copies.
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git annex drop raw/sample2_R1.fastq
+# REFUSED: no other known copy
+git annex numcopies 2   # keep at least 2
+\end{lstlisting}
+  \small On an HPC cluster: \texttt{drop} regenerable BAMs from scratch when short on quota, \texttt{get} them back later. \alert{\texttt{--force} overrides the check. Don't.}
+  \column{0.46\textwidth}
+  \resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small]
+    \node[bx,minimum width=2.2cm] (a) at (0,0) {laptop\\(drop here?)};
+    \node[bx,minimum width=2.2cm,fill=green!12,draw=green!50!black] (b) at (2.6,0) {server\\\textbf{verified}};
+    \node[bx,minimum width=2.2cm,fill=black!5,draw=black!30,text=black!50] (c) at (5.2,0) {backup\\\emph{none yet}};
+    \node[lab,below=3mm of b,text width=7cm,font=\scriptsize] {numcopies 1: allowed (1 other)\\numcopies 2: \alert{refused} (needs 2 others)};
+  \end{tikzpicture}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{\texttt{get} vs.\ \texttt{sync}: content versus knowledge}
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \node[bx,minimum width=3.2cm] (a) at (0,0) {repository A};
+    \node[bx,minimum width=3.2cm] (b) at (9,0) {repository B};
+    \draw[ar,smk!70!black] ([yshift=3mm]a.east)--node[above,lab]{\texttt{git annex get}: \textbf{file content}}([yshift=3mm]b.west);
+    \draw[ar,black!70] ([yshift=-3mm]b.west)--node[below,lab]{\texttt{git annex sync}: \textbf{history and who-has-what}}([yshift=-3mm]a.east);
+  \end{tikzpicture}
+
+\begin{lstlisting}[language=bash]
+git annex sync              # metadata only
+git annex sync --content    # ...and transfer content too
+git annex move raw/x.fastq --to <remote>
+\end{lstlisting}
+  \small \texttt{sync} creates branches named \texttt{synced/main} and \texttt{synced/git-annex}: this is normal.
+\end{frame}
+
+\begin{frame}[fragile]{Checksums and \texttt{fsck}}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
+  \small Every annexed file's name \emph{contains} its SHA-256, so anything can check it.
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git annex fsck
+git annex fsck --from lab-backup
+git annex get raw/sample3_R1.fastq
+\end{lstlisting}
+  \small Detects bit rot, bad disks, truncated transfers. Corrupt files go to \texttt{.git/annex/bad/}. Run it after moving data between filesystems.
+  \column{0.48\textwidth}
+  \resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small]
+    \node[bx] (f) at (0,0) {file content};
+    \node[gy] (h) at (3.0,0) {SHA-256\\of content};
+    \node[bx,fill=green!12,draw=green!50!black] (ok) at (6.0,0.9) {matches name:\\\textbf{ok}};
+    \node[bx,fill=red!10,draw=red!70!black] (bad) at (6.0,-0.9) {differs:\\\textbf{moved to bad/}};
+    \draw[ar] (f)--(h); \draw[ar] (h)--(ok); \draw[ard] (h)--(bad);
+  \end{tikzpicture}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Remotes and special remotes}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
+  \small
+  \begin{itemize}
+    \item \textbf{Git remote} (GitHub, bare repo): stores \emph{Git history}
+    \item \textbf{Special remote}: stores \emph{file content}; need not be a Git repo; can be \textbf{encrypted}
+  \end{itemize}
+  \scriptsize
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Type & Typical use \\
+    \midrule
+    \texttt{directory} & shared folder, NAS, external drive \\
+    \texttt{rsync} & lab server over SSH \\
+    \texttt{S3} / \texttt{glacier} & object store / cold archive \\
+    \texttt{web} & public URLs (built in) \\
+    \bottomrule
+  \end{tabular}
+  \column{0.48\textwidth}
+  \resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small]
+    \node[bx] (p) at (0,0) {your\\repository};
+    \node[gy] (gh) at (5,1.6) {GitHub\\\emph{history only}};
+    \node[bx,fill=smk!30] (d) at (5,0) {directory / NAS\\\emph{content}};
+    \node[bx,fill=smk!30] (s) at (5,-1.6) {S3 / Glacier\\\emph{content}};
+    \draw[ar] (p)--(gh); \draw[ar] (p)--(d); \draw[ar] (p)--(s);
+  \end{tikzpicture}}
+  \end{columns}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\tiny]
+git annex initremote lab-backup type=directory directory=$HOME/annex-backup encryption=none
+git annex copy raw results ref --to lab-backup
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Locked vs.\ unlocked, and versioning data}
+  \centering\footnotesize
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+     & \textbf{Locked} (default) & \textbf{Unlocked} \\
+    \midrule
+    Looks like & read-only symlink & regular, writable file \\
+    In Git & the symlink & a small pointer file \\
+    Good for & raw data, finished results & files a tool must edit in place \\
+    Convert & \texttt{git annex lock <file>} & \texttt{git annex unlock <file>} \\
+    \bottomrule
+  \end{tabular}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git annex unlock results/aligned.bam
+git annex add results/aligned.bam     # new content -> new key, locked again
+git commit -m "Re-run alignment with new parameters"
+\end{lstlisting}
+  \raggedright\small Check out the old commit and \texttt{git annex get}: the old data comes back, byte for byte (if some repository still holds it).
+\end{frame}
+
+\begin{frame}[fragile]{Metadata and reference data by URL}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git annex metadata -s tissue=liver -s condition=control raw/sample1_R1.fastq
+git annex find --metadata tissue=liver
+git annex get --metadata tissue=liver     # fetch only the liver samples
+
+git annex addurl --relaxed --file ref/genome.fa.gz <URL>  # record URL only
+git annex get ref/genome.fa.gz            # fetch later, on demand
+\end{lstlisting}
+  \small
+  \begin{itemize}
+    \item Metadata is stored in the \texttt{git-annex} branch, so it travels with the repo
+    \item Don't copy a 3 GB genome into every project: record \emph{where it comes from}
+    \item Plain \texttt{addurl} downloads and records checksum + URL; \texttt{--relaxed} records only the URL
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A good project layout}
+  \centering
+  \begin{tikzpicture}[font=\small\ttfamily,
+      g/.style={draw=green!50!black,fill=green!12,rounded corners,minimum height=0.65cm,anchor=west,inner sep=3pt},
+      a/.style={draw=smk,fill=smk!30,rounded corners,minimum height=0.65cm,anchor=west,inner sep=3pt}]
+    \node[anchor=west,font=\bfseries\ttfamily] at (0,0.8) {my-rnaseq/};
+    \node[g] at (0.6,0) {README.md, scripts/, config/*.yaml};
+    \node[g] at (0.6,-0.8) {Snakefile / main.nf};
+    \node[g] at (0.6,-1.6) {sample\_sheet.tsv};
+    \node[a] at (0.6,-2.4) {raw/*.fastq.gz};
+    \node[a] at (0.6,-3.2) {ref/genome.fa};
+    \node[a] at (0.6,-4.0) {results/*.bam};
+    \node[g] at (0.6,-4.8) {results/counts.tsv};
+    \node[anchor=west,font=\scriptsize\sffamily] at (7.4,0) {plain Git};
+    \node[anchor=west,font=\scriptsize\sffamily] at (7.4,-0.8) {plain Git (the pipeline)};
+    \node[anchor=west,font=\scriptsize\sffamily] at (7.4,-1.6) {plain Git (small table)};
+    \node[anchor=west,font=\scriptsize\sffamily] at (7.4,-2.4) {annex (locked, never modified)};
+    \node[anchor=west,font=\scriptsize\sffamily] at (7.4,-3.2) {annex (via addurl)};
+    \node[anchor=west,font=\scriptsize\sffamily] at (7.4,-4.0) {annex};
+    \node[anchor=west,font=\scriptsize\sffamily] at (7.4,-4.8) {plain Git (small, diffable)};
+  \end{tikzpicture}
+
+  \small \textbf{Code $\leftrightarrow$ data pinning:} one commit = exact scripts + exact data checksums.
+\end{frame}
+
+\begin{frame}{How it compares}
+  \footnotesize
+  \begin{tabular}{@{}p{2.1cm}p{2.9cm}p{7.6cm}@{}}
+    \toprule
+    Tool & Where big files go & Trade-offs \\
+    \midrule
+    \textbf{Plain Git} & into \texttt{.git} & simple, but breaks down beyond $\sim$100 MB \\
+    \textbf{Git LFS} & one central LFS server & easy, GitHub-integrated; needs server support \& quota; single central store; no ``where's my copy?'' tracking \\
+    \textbf{DVC} & cloud/remote cache & pipeline definitions, Python-friendly; tied to its own pipeline model \\
+    \textbf{git-annex} & any number of back-ends & most flexible (multi-location, checksums, partial checkouts, offline, encryption); steeper learning curve; symlinks need care on Windows; not a workflow engine \\
+    \textbf{DataLad} & uses git-annex underneath & adds datasets, nesting, provenance (\texttt{datalad run}): an extra layer, see Part 3 \\
+    \bottomrule
+  \end{tabular}
+  \normalsize\medskip
+
+  Pair git-annex with Snakemake or Nextflow: they decide \emph{what to compute}; git-annex decides \emph{where the data lives and what version it is}.
+\end{frame}
+
+\begin{frame}{Pitfalls and honest limits}
+  \small
+  \begin{itemize}
+    \item \textbf{GitHub does not store annexed content}, only symlinks and the \texttt{git-annex} branch. A collaborator's \texttt{git annex get} fails unless the data sits on a special remote (or is registered by URL).
+    \item \textbf{Locked files are read-only.} Tools that edit in place need \emph{unlocked} copies; writing a new file is no problem.
+    \item \textbf{Windows:} use WSL, or git-annex's ``adjusted branches''. Linux and macOS work natively.
+    \item \textbf{Not a compliance tool.} Patient or controlled-access data: follow your institution's rules, never push it to a public remote, use encrypted special remotes.
+    \item \textbf{Cleanup:} annex files are read-only, so run \texttt{chmod -R u+w <dir>} before \texttt{rm -rf}.
+    \item Some HPC parallel filesystems handle many small symlinks slowly: one annex repo per project.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lesson map}
+  \begin{enumerate}
+    \item \textbf{Your first annex repository:} \texttt{init}, \texttt{add}, files become symlinks, \texttt{whereis}
+    \item \textbf{Copies: get, drop \& sync:} \texttt{get}, \texttt{drop}, \texttt{list}, \texttt{numcopies}, \texttt{sync}
+    \item \textbf{Storage \& data integrity:} special remotes, \texttt{copy}, \texttt{fsck}, surviving corruption
+    \item \textbf{Working with real data:} \texttt{unlock}, metadata, \texttt{addurl} for references, project layout
+  \end{enumerate}
+  \bigskip
+  Plus a one-page \textbf{cheat sheet} with every command from this part. Homework 3, ``Where is my data?'', follows Lessons 1--3.
+\end{frame}

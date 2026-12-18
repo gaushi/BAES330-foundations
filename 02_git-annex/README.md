@@ -22,8 +22,8 @@ terminal, in the same style as the [Part 1: Git & GitHub](../01_git/README.md).
 
 ## Slides
 
-- [`slides/annex-intro.pdf`](slides/annex-intro.pdf): the whole of Part 2 (introduction and concepts).
-- [`slides/annex-session4.pdf`](slides/annex-session4.pdf): Session 4 (second half) only: why git-annex, then the Lesson 1 activities with diagrams (15 slides).
+- [`slides/annex-intro.pdf`](slides/annex-intro.pdf): the whole of Part 2 (this introduction as slides, with diagrams; 21 slides).
+- The Session 4 deck, [`../01_git/slides/git-session4.pdf`](../01_git/slides/git-session4.pdf), reuses these slides after Git Lesson 7 and adds the Lesson 1 activities.
 
 ---
 

@@ -1,102 +1,4 @@
-\documentclass[aspectratio=169,11pt]{beamer}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{listings}
-\usepackage{booktabs}
-\usepackage{tikz}
-\usepackage{microtype}
-\DisableLigatures{encoding=*,family=tt*}
-\usepackage{graphicx}
-\usetikzlibrary{arrows.meta,positioning,calc}
-\tikzset{
-  ar/.style={-{Latex[length=2mm]},thick},
-  bx/.style={draw=smk,rounded corners,fill=smk!10,minimum height=9mm,inner sep=4pt,align=center,thick,font=\small},
-  gy/.style={draw=black!50,rounded corners,fill=black!5,minimum height=9mm,inner sep=4pt,align=center,font=\small},
-  lab/.style={font=\scriptsize,align=center}
-}
-
-\usetheme{metropolis}
-\setbeamertemplate{navigation symbols}{}
-
-\definecolor{smk}{HTML}{FF8200}
-\setbeamercolor{frametitle}{bg=smk,fg=white}
-\setbeamercolor{progress bar}{fg=smk}
-\newcommand{\labroot}{../../slides/}
-\input{../../slides/lab-footer.tex}
-
-\lstset{
-  basicstyle=\ttfamily\footnotesize,
-  backgroundcolor=\color{black!5},
-  frame=single, rulecolor=\color{black!20},
-  breaklines=true, showstringspaces=false, columns=fullflexible
-}
-
-\title{git-annex: Your First Annex Repository}
-\subtitle{BAES330 Foundations, Part 2, Session 4 (second half)}
-\author{Hands-on course}
-\date{}
-
-\begin{document}
-
-\begin{frame}
-  \titlepage
-\end{frame}
-
-\begin{frame}{Today}
-  \small
-  \begin{tabular}{@{}rl@{}}
-    \textbf{5 min} & Why Git cannot hold big sequencing files \\
-    \textbf{5 min} & The idea: symlink, content store, \texttt{git-annex} branch \\
-    \textbf{15 min} & \textbf{Activity: your first annex repository} (Annex Lesson 1) \\
-    \textbf{5 min} & Homework 2, questions \\
-  \end{tabular}
-  \medskip
-
-  git-annex \emph{extends} Git: you use the commands you know, plus \texttt{git annex \ldots}
-\end{frame}
-
-\begin{frame}{The problem: scripts are tiny, data is huge}
-  \centering
-  \begin{tikzpicture}[font=\small]
-    \node[bx,minimum width=3cm] (s) at (0,0) {scripts, README\\\textbf{kilobytes}};
-    \node[bx,minimum width=3cm] (t) at (4,0) {tables, configs\\\textbf{kilobytes}};
-    \node[bx,minimum width=9cm,minimum height=1.3cm,fill=red!10,draw=red!70!black] (d) at (4,-1.9) {FASTQ, BAM/CRAM, VCF, reference genomes\\\textbf{gigabytes each}};
-  \end{tikzpicture}
-
-  \medskip
-  Plain Git keeps \textbf{every version of every file} forever, and every clone downloads all of it. Large binary files make repositories slow, huge, and impossible to host.
-\end{frame}
-
-\begin{frame}{The idea: Git for the small stuff, annex for the big files}
-  \centering
-  \begin{tikzpicture}[font=\small]
-    \node[bx] (f) at (0,0) {a file};
-    \node[gy] (r) at (3.8,0) {rule:\\\texttt{annex.largefiles}};
-    \node[bx,fill=green!12,draw=green!50!black] (g) at (9,1.3) {\textbf{plain Git}\\scripts, \texttt{.md}, \texttt{.tsv}};
-    \node[bx,fill=smk!30] (a) at (9,-1.3) {\textbf{annex}\\FASTQ, BAM, indices};
-    \draw[ar] (f)--(r); \draw[ar] (r.east)--(g.west); \draw[ar] (r.east)--(a.west);
-    \node[lab,anchor=south east] at (6.2,1.0) {small or text};
-    \node[lab,anchor=north east] at (6.2,-1.0) {large};
-  \end{tikzpicture}
-
-  \medskip
-  One command, \texttt{git annex add .}, sorts them. You commit as usual.
-\end{frame}
-
-\begin{frame}{The picture: what Git stores, what annex stores}
-  \centering
-  \begin{tikzpicture}[font=\scriptsize]
-    \node[bx] (sl) at (0,0) {\texttt{raw/sample1.fastq}\\\textbf{symlink}, in Git ($\sim$200 bytes)};
-    \node[bx] (obj) at (7.4,0) {\texttt{.git/annex/objects/\ldots/}\\\texttt{SHA256E-s3213890--a77f60\ldots}\\\textbf{content} (3 MB here), \emph{not} in Git history};
-    \node[gy,fill=white] (br) at (7.4,-2.1) {\texttt{git-annex} branch:\\which repository holds which content};
-    \draw[ar] (sl)--node[above,lab]{points to}(obj);
-    \draw[ar,dashed] (br)--(obj);
-    \node[lab] at (0,-1.4) {Git history records\\\textbf{only this link}};
-  \end{tikzpicture}
-
-  \medskip
-  \small The name of the content is its \textbf{checksum}: the same content always has the same name.
-\end{frame}
+% Annex Lesson 1 activity frames. Needs ../../slides/tikz-styles.tex in the host preamble.
 
 \begin{frame}[fragile]{Activity 1a: create the repository and fake data}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
@@ -195,7 +97,7 @@ git annex add raw
 readlink raw/sample1_R1.fastq
 readlink raw/copy.fastq
 \end{lstlisting}
-    \small Same content, same checksum, \textbf{same target}: the data is stored once. (This is Lesson 1, On your own, item 2.)
+    \small Same content, same checksum, \textbf{same target}: the data is stored once. (Lesson 1, On your own, item 2.)
   \column{0.42\textwidth}
   \resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small]
     \node[bx] (a) at (0,0.8) {\texttt{sample1\_R1.fastq}};
@@ -218,26 +120,3 @@ readlink raw/copy.fastq
   \medskip
   \texttt{git annex whereis} says \textbf{1 copy}: one disk failure loses the data. Annex Lessons 2--3 add copies (\texttt{get}, \texttt{drop}, \texttt{sync}, \texttt{fsck}).
 \end{frame}
-
-\begin{frame}[fragile]{Your turn: Annex Lesson 1, on your own}
-  Work through \textbf{On your own} and \textbf{Questions} in the lesson file:
-\begin{lstlisting}[language=bash]
-02_git-annex/annex-lesson-01-first-annex-repo.md
-\end{lstlisting}
-  Try the questions before you open the hidden answers at the bottom.
-\end{frame}
-
-\begin{frame}{Homework 2, then next session}
-  \begin{itemize}
-    \item \textbf{Homework 2:} the pull-request pair (Git Lesson 7). Submit \texttt{homework.md} on Canvas.
-    \item \textbf{Next session:} git-annex Lessons 2--3 (copies, \texttt{get}, \texttt{drop}, special remotes, \texttt{fsck}), then DataLad.
-  \end{itemize}
-  \medskip
-  \textbf{Remember:} the symlink goes in Git, the data goes in the annex, and one copy is not enough.
-\end{frame}
-
-\begin{frame}{Questions}
-  \Large Anything that confused you, or an error you hit?
-\end{frame}
-
-\end{document}

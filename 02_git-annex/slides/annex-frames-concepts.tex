@@ -1,0 +1,98 @@
+% Concept frames (the Part 2 README as slides). Needs ../../slides/tikz-styles.tex in the host preamble.
+\lstset{basicstyle=\ttfamily\footnotesize}
+
+\begin{frame}{A genomics project: scripts are tiny, data is huge}
+  \centering
+  \begin{tikzpicture}[font=\scriptsize,x=0.13cm]
+    \foreach \n/\w/\t/\k in {{{Raw reads (FASTQ.gz), one sample}/25/{1--50 GB}/0},
+      {{Alignments (BAM/CRAM), one sample}/50/{5--100 GB}/1},
+      {{Reference genome (human)}/3/{$\sim$3 GB}/2},
+      {{Aligner index (STAR, BWA)}/15/{5--30 GB}/3},
+      {{Variant calls (VCF.gz), cohort}/30/{1--100 GB}/4}}{
+      \node[anchor=east] at (-0.2,-\k*0.8) {\n};
+      \fill[smk] (0,-\k*0.8-0.25) rectangle (\w,-\k*0.8+0.25);
+      \node[anchor=west] at (\w+0.5,-\k*0.8) {\t};
+    }
+    \node[anchor=east,font=\scriptsize\bfseries] at (-0.2,-4.0) {Scripts, configs, notebooks};
+    \fill[red!70!black] (0,-4.25) rectangle (0.05,-3.75);
+    \node[anchor=west,font=\scriptsize\bfseries] at (0.6,-4.0) {kilobytes (this sliver)};
+  \end{tikzpicture}
+
+  \medskip
+  You want to say exactly: \emph{``this result came from this code run on this data.''}
+\end{frame}
+
+\begin{frame}{Why plain Git is bad for big sequencing files}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
+  \begin{itemize}
+    \item \textbf{Every clone gets every version of every file.}
+    \item \textbf{History bloats forever.} Commit a 20 GB BAM, delete it next week: it is still in \texttt{.git/}.
+    \item \textbf{Hosting limits:} GitHub warns above 50 MB, rejects above 100 MB.
+    \item \textbf{Slow}, and no meaningful diffs for binary files.
+  \end{itemize}
+  \column{0.48\textwidth}
+  \resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small]
+    \node[gy,minimum width=3.4cm,minimum height=3.6cm,align=center,anchor=north] (g) at (0,0) {};
+    \node[font=\scriptsize\bfseries] at (0,-0.35) {\texttt{.git} history};
+    \node[draw=red!70!black,fill=red!10,minimum width=2.6cm,minimum height=0.7cm,font=\scriptsize] at (0,-1.2) {v1: 20 GB BAM};
+    \node[draw=red!70!black,fill=red!10,minimum width=2.6cm,minimum height=0.7cm,font=\scriptsize] at (0,-2.1) {v2: 20 GB BAM};
+    \node[draw=red!70!black,fill=red!10,minimum width=2.6cm,minimum height=0.7cm,font=\scriptsize] at (0,-3.0) {v3 (deleted): still here};
+    \node[bx,minimum width=2.6cm] (l) at (5.6,-1.8) {laptop\\\textbf{60 GB} download};
+    \draw[ar] (g.east)--node[above,lab]{\texttt{git clone}}(l.west);
+  \end{tikzpicture}}
+  \end{columns}
+  \medskip
+
+  \small The workaround, ``data in some folder on the cluster, code in Git'', gives \texttt{final\_v2\_REAL\_fixed.bam} and no record of which copy is where.
+\end{frame}
+
+\begin{frame}{The idea: Git for the small stuff, annex for the big files}
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \node[bx] (f) at (0,0) {a file};
+    \node[gy] (r) at (3.8,0) {rule:\\\texttt{annex.largefiles}};
+    \node[bx,fill=green!12,draw=green!50!black] (g) at (9,1.3) {\textbf{plain Git}\\scripts, \texttt{.md}, \texttt{.tsv}};
+    \node[bx,fill=smk!30] (a) at (9,-1.3) {\textbf{annex}\\FASTQ, BAM, indices};
+    \draw[ar] (f)--(r); \draw[ar] (r.east)--(g.west); \draw[ar] (r.east)--(a.west);
+    \node[lab,anchor=south east] at (6.2,1.0) {small or text};
+    \node[lab,anchor=north east] at (6.2,-1.0) {large};
+  \end{tikzpicture}
+
+  \medskip\small
+  git-annex tracks big files by \textbf{checksum}: \emph{where data is and what it is}, not the data itself. A git-annex repository is an \textbf{ordinary Git repository} plus a content store, the \texttt{git-annex} branch, and symlinks. One command, \texttt{git annex add .}, sorts the files.
+\end{frame}
+
+\begin{frame}{The picture: what Git stores, what annex stores}
+  \centering
+  \begin{tikzpicture}[font=\scriptsize]
+    \node[bx] (sl) at (0,0) {\texttt{raw/sample1.fastq}\\\textbf{symlink}, in Git ($\sim$200 bytes)};
+    \node[bx] (obj) at (7.4,0) {\texttt{.git/annex/objects/\ldots/}\\\texttt{SHA256E-s3213890--a77f60\ldots}\\\textbf{content} (3 MB here), \emph{not} in Git history};
+    \node[gy,fill=white] (br) at (7.4,-2.1) {\texttt{git-annex} branch:\\which repository holds which content};
+    \draw[ar] (sl)--node[above,lab]{points to}(obj);
+    \draw[ar,dashed] (br)--(obj);
+    \node[lab] at (0,-1.4) {Git history records\\\textbf{only this link}};
+  \end{tikzpicture}
+
+  \medskip
+  \small So you can always ask: \emph{``where is this file?''}
+\end{frame}
+
+\begin{frame}[fragile]{What a key is made of}
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \node[bx,minimum width=2.4cm] (a) at (0,0) {\texttt{SHA256E}};
+    \node[bx,minimum width=3cm,fill=smk!25] (b) at (3.4,0) {\texttt{-s3213890}};
+    \node[bx,minimum width=5cm,fill=smk!40] (c) at (8,0) {\texttt{--a77f605031b3\ldots}};
+    \node[lab,below=2mm of a] {\textbf{backend}\\(checksum type)};
+    \node[lab,below=2mm of b] {\textbf{size}\\in bytes};
+    \node[lab,below=2mm of c] {\textbf{checksum}\\of the content};
+  \end{tikzpicture}
+
+  \medskip
+\begin{lstlisting}[language=bash]
+$ ls -l raw/
+sample1.fastq -> ../.git/annex/objects/2q/P0/SHA256E-s3213890--a77f60.../SHA256E-s3213890--a77f60...
+\end{lstlisting}
+  \small Identical content always has the identical key, so duplicates are stored once and corruption is detectable. \textbf{Locked} (the default) means a read-only symlink. You can still \texttt{cat} and \texttt{head} the file.
+\end{frame}

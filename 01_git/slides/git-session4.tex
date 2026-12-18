@@ -7,16 +7,7 @@
 \usepackage{microtype}
 \DisableLigatures{encoding=*,family=tt*}
 \usepackage{graphicx}
-\usetikzlibrary{arrows.meta,positioning,calc}
-\tikzset{
-  c/.style={circle,draw=smk,fill=smk!10,minimum size=7mm,inner sep=0pt,thick},
-  cf/.style={circle,draw=smk,fill=smk!40,minimum size=7mm,inner sep=0pt,thick},
-  cg/.style={circle,draw=black!40,dashed,fill=black!5,minimum size=7mm,inner sep=0pt},
-  ar/.style={-{Latex[length=2mm]},thick},
-  ard/.style={-{Latex[length=2mm]},thick,dashed,red!70!black},
-  lab/.style={font=\scriptsize,align=center},
-  bx/.style={draw=smk,rounded corners,fill=smk!10,minimum width=2.6cm,minimum height=0.9cm,align=center,thick,font=\small}
-}
+\input{../../slides/tikz-styles.tex}
 
 \usetheme{metropolis}
 \setbeamertemplate{navigation symbols}{}
@@ -34,8 +25,8 @@
   breaklines=true, showstringspaces=false, columns=fullflexible
 }
 
-\title{Pull Requests: Activities}
-\subtitle{BAES330 Foundations, Part 1, Session 4}
+\title{Pull Requests and git-annex: Activities}
+\subtitle{BAES330 Foundations, Session 4}
 \author{Hands-on course}
 \date{}
 
@@ -49,10 +40,9 @@
   \small
   \begin{tabular}{@{}rl@{}}
     \textbf{5 min} & Questions on Lessons 5--6 and Lesson 8 (your reading) \\
-    \textbf{10 min} & Pull requests, the feature-branch workflow, issues \\
-    \textbf{25 min} & \textbf{Activity: issue, branch, pull request, merge} (Lesson 7, Parts A--B) \\
-    \textbf{10 min} & \textbf{Activity: protect \texttt{main}} (Part D); forks (Part C) in brief \\
-    \textbf{5 min} & Homework 2, then git-annex starts \\
+    \textbf{35 min} & \textbf{Part 1, Git Lesson 7:} pull requests, issues, forks, protecting \texttt{main} \\
+    \textbf{30 min} & \textbf{Part 2, git-annex:} why Git cannot hold big files, \textbf{Annex Lesson 1} activities, a preview of Lessons 2--4 \\
+    \textbf{5 min} & Homework 2, questions \\
   \end{tabular}
   \medskip
 
@@ -361,6 +351,48 @@ git push -u origin feature-direct-test  # allowed
 \end{lstlisting}
 \end{frame}
 
+\begin{frame}{Part 2: git-annex, Git for the data}
+  Part 1 taught you Git for \emph{code}. Part 2 handles the \emph{data}.
+  \medskip
+  \begin{itemize}
+    \item git-annex = ``Git for the files Git can't handle'': FASTQ, BAM/CRAM, VCF, reference genomes, indices\ldots
+    \item It \emph{extends} Git: same commands you know, plus \texttt{git annex \ldots}
+    \item \textbf{Prerequisite:} Git Lessons 1--6 (commits, branches, remotes)
+  \end{itemize}
+  \bigskip
+  First the \emph{what} and \emph{why}, then \textbf{Annex Lesson 1} at the keyboard.
+\end{frame}
+
+\input{../../02_git-annex/slides/annex-frames-concepts.tex}
+
+\input{../../02_git-annex/slides/annex-frames-lesson1.tex}
+
+\begin{frame}{Preview: what Lessons 2--4 add}
+  \centering
+  You now have an annex repository with \textbf{one copy} of each file. The next slides are a quick \textbf{tour} of what comes next; we practice each in the coming sessions.
+  \bigskip
+
+  \begin{tikzpicture}[font=\small]
+    \node[bx,fill=smk!30] (l1) at (0,0) {Lesson 1\\\textbf{first repository}\\(today)};
+    \node[bx] (l2) at (3.7,0) {Lesson 2\\copies: \texttt{get}, \texttt{drop}};
+    \node[bx] (l3) at (7.4,0) {Lesson 3\\remotes, \texttt{fsck}};
+    \node[bx] (l4) at (11.1,0) {Lesson 4\\\texttt{unlock}, metadata};
+    \draw[ar] (l1)--(l2); \draw[ar] (l2)--(l3); \draw[ar] (l3)--(l4);
+  \end{tikzpicture}
+\end{frame}
+
+\input{../../02_git-annex/slides/annex-frames-preview.tex}
+
+\begin{frame}{Your turn}
+  \begin{itemize}
+    \item Finish \textbf{Git Lesson 7, Parts A--D}, then \textbf{On your own} and \textbf{Questions} (\texttt{01\_git/lesson-07-pull-requests-and-collaboration.md}).
+    \item Do \textbf{Annex Lesson 1, Parts A--D}, then \textbf{On your own} and \textbf{Questions} (\texttt{02\_git-annex/annex-lesson-01-first-annex-repo.md}).
+    \item Next session: git-annex Lessons 2--3 (copies, \texttt{get}, \texttt{drop}, special remotes, \texttt{fsck}), then DataLad.
+  \end{itemize}
+  \medskip
+  \textbf{Remember:} never commit to \texttt{main} on a team project. The symlink goes in Git, the data goes in the annex, and one copy is not enough.
+\end{frame}
+
 \begin{frame}{Homework 2: who does what}
   \centering
   \begin{tikzpicture}[font=\small]
@@ -383,15 +415,6 @@ git push -u origin feature-direct-test  # allowed
     \item \textbf{Done when:} no placeholders or markers, two or three merged PRs, nobody pushed directly to \texttt{main}.
   \end{itemize}
   \textbf{Submit} \texttt{homework.md} on Canvas (the template is in the homework file). Both partners submit their own, in their own words.
-\end{frame}
-
-\begin{frame}{Your turn, then git-annex}
-  \begin{itemize}
-    \item Finish \textbf{Lesson 7 Parts A--D}, then \textbf{On your own} and \textbf{Questions} in the lesson file (\texttt{01\_git/lesson-07-pull-requests-and-collaboration.md}).
-    \item Next: \textbf{git-annex} Lesson 1, big files in Git-style repositories.
-  \end{itemize}
-  \medskip
-  \textbf{Golden rules:} never commit to \texttt{main} on a team project. Pull before you push. Fix conflicts on your branch.
 \end{frame}
 
 \begin{frame}{Questions}
