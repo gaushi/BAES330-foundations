@@ -33,6 +33,50 @@ Then:
 
 *Cleaning up afterwards:* annex files are read-only, so use `chmod -R u+w ~/where && rm -rf ~/where`.
 
+## What to submit (on Canvas)
+
+Upload **two files**:
+
+1. **`homework.md`**: copy this template. Paste the command output where it asks (*no guessing*).
+2. **`<netid>_hw3.zip`**: the whole practice folder, with the usb drive plugged in (a folder called `usb`, not `usb.UNPLUGGED`):
+
+```bash
+cd ~
+zip -ry <netid>_hw3.zip where      # -y keeps the git-annex links as links; replace <netid> with yours
+```
+
+```markdown
+# Homework 3: Where is my data? (<netid>)
+
+## The table (from the start, before any fixes)
+| File | Copies | Where | Safe? |
+|---|---|---|---|
+| A_sample1 | | | |
+| B_sample2 | | | |
+| C_sample3 | | | |
+| D_sample4 | | | |
+
+## 1. `git annex drop reads/C_sample3.fastq`
+- **Output (paste):**
+- **Why git-annex says no:**
+
+## 2. `git annex get reads/B_sample2.fastq`
+- **Why it failed, and what fixed it:**
+
+## 3. `git annex fsck --from server`
+- **Which file is damaged, and what I did about it:**
+
+## 4. Safe state
+- **Final `git annex whereis` (paste):**
+
+## 5. `git annex numcopies 2`
+- **What changes about `drop`:**
+
+## Discussion: what git-annex refused to do, and what plain `cp` and `rm` would have done
+
+## What I learned
+```
+
 ---
 
 ## Hints

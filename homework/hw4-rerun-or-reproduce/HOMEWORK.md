@@ -35,6 +35,46 @@ Fix your table where you were wrong. Then answer:
 
 **Part 4 — say it (5 min).** In two sentences: what does a `datalad run` record promise, and what does it *not* promise?
 
+## What to submit (on Canvas)
+
+Upload **two files**:
+
+1. **`homework.md`**: copy this template. Fill in Part 1 **before** you run anything, and keep your first guesses.
+2. **`<netid>_hw4.zip`**: your whole dataset folder:
+
+```bash
+cd ~
+zip -ry <netid>_hw4.zip rerun      # -y keeps links as links; replace <netid> with yours
+```
+
+```markdown
+# Homework 4: Re-run or reproduce? (<netid>)
+
+## Part 1: prediction (written before running anything)
+| Run | Result file changes? (yes/no) | Why? |
+|---|---|---|
+| RUN1 count | | |
+| RUN2 filter | | |
+| RUN3 report | | |
+| RUN4 mean | | |
+
+## Part 2: test
+- **Corrections to my table (what I got wrong):**
+1. **Reproducible vs just re-runs:**
+2. **The undeclared input, how I would notice it, how to fix the record:**
+3. **The non-deterministic run, and what to check instead of `rerun`:**
+4. **Old result: wrong, or a result of the old data? How to get both versions:**
+
+## Part 3: repair
+- **The `datalad run` command I used (paste):**
+- **`datalad status` (paste):**
+
+## Part 4: in two sentences
+- **What a `datalad run` record promises, and what it does not:**
+
+## What I learned
+```
+
 ---
 
 ## Hints

@@ -28,6 +28,39 @@ which line and why a conflict happened.
 
 **Done when:** `methods.md` has no placeholders and no markers, `main` has two or three merged PRs, and neither of you pushed directly to `main`.
 
+## What to submit (on Canvas)
+
+Upload **one file**, `homework.md` (both partners submit their own, written in their own words). Copy this template:
+
+```markdown
+# Homework 2: Pull-request pair (<netid>)
+
+- **My role in Round 1 / Round 2:** Owner or Partner
+- **My partner:**
+- **Repository URL:** (if it is private, add the instructor as a collaborator first)
+- **Pull-request links:** (all of them)
+
+## The conflict
+- **Which line conflicted, and why did Git stop?**
+- **Who resolved it, and how (commands)?**
+
+## Review
+- **Two line comments I left (a question, a suggestion):**
+- **One comment I received, and what I did about it:**
+
+## Round 2
+- **Issue I opened, and the PR that closed it (`Closes #1`):**
+
+## Show
+- **Output of `git log --graph --oneline --all` (paste):**
+- **Who changed which line, and why a conflict happened (a few sentences):**
+- **Did anyone push directly to `main`? What stopped you?**
+
+## What I learned
+```
+
+There is no zip for this homework: the work lives on GitHub, and the links let your instructor check it.
+
 ---
 
 ## Hints
