@@ -24,7 +24,7 @@ git log --oneline
    in the history (the keys here are fake, but treat them as real). *Write your answer in `RESCUE.md`.*
 3. **Conflict markers were committed.** Fix `notes.md` so it has one primary line (choose V3-V4) and commit with a clear message.
 
-Finish by running `git log --oneline --all` and `git status` and **explain to another pair, in your own words**,
+Finish by running `git log --oneline --all` and `git status`. Then **explain in your own words**, in `homework.md`,
 what each of your three fixes did to the history (added a commit, or rewrote history?).
 
 ## What to submit (on Canvas)
