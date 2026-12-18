@@ -24,7 +24,11 @@ EPIGRAPHS = {
     "lesson-08": ("Civilization advances by extending the number of important operations "
                   "which we can perform without thinking about them.",
                   "Alfred North Whitehead, An Introduction to Mathematics, 1911"),
-    "annex-intro": ("Git\u2019s man page calls it \u201ca stupid content tracker\u201d. With git-annex, git is instead "
-                    "\u201ca stupid filename and metadata tracker\u201d.",
-                    "Joey Hess, git-annex documentation, \u201chow it works\u201d"),
+    "annex-intro": [
+        ("Git\u2019s man page calls it \u201ca stupid content tracker\u201d. With git-annex, git is instead "
+         "\u201ca stupid filename and metadata tracker\u201d.",
+         "Joey Hess, git-annex documentation, \u201chow it works\u201d"),
+        ("It is not the man who has too little, but the man who craves more, that is poor.",
+         "Seneca, Letters to Lucilius, Letter 2 (translated by R. M. Gummere)"),
+    ],
 }

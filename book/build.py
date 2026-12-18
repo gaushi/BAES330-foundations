@@ -209,8 +209,11 @@ def main():
     from epigraphs import EPIGRAPHS
     for name, tex in chapters:
         if name in EPIGRAPHS:
-            q, who = EPIGRAPHS[name]
-            tex = re.sub(r"(\\chapter\{[^\n]*\n)", lambda m: m.group(1) + "\n\\epigr{" + tex_escape(q) + "}{" + tex_escape(who) + "}\n", tex, count=1)
+            eps = EPIGRAPHS[name]
+            if isinstance(eps, tuple):
+                eps = [eps]
+            block = "".join("\\epigr{" + tex_escape(q) + "}{" + tex_escape(who) + "}\n" for q, who in eps)
+            tex = re.sub(r"(\\chapter\{[^\n]*\n)", lambda m: m.group(1) + "\n" + block, tex, count=1)
         (BUILD / f"{name}.tex").write_text(tex, encoding="utf-8")
     (BUILD / "chapters.tex").write_text(
         "\n".join(f"\\input{{build/{n}.tex}}" if True else "" for n, _ in chapters), encoding="utf-8")
