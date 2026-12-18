@@ -15,7 +15,7 @@
 \end{tikzpicture}}{The three areas a change passes through.}}
 
 % ---- Chapter 3
-\newcommand{\figResetGrid}{\wfig[b]{\begin{tikzpicture}[font=\scriptsize,
+\newcommand{\figResetGrid}{\begin{figure}[!h]\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\scriptsize,
   h/.style={font=\bfseries\small,align=center},
   b/.style={rounded corners,draw=black!50,minimum width=3.9cm,minimum height=0.95cm,align=center,inner sep=2pt},
   keep/.style={b,fill=green!25},lose/.style={b,fill=red!22},same/.style={b,fill=black!7},
@@ -35,7 +35,7 @@
   \node[same] at (3.0,-2.6) {\texttt{main} moves back one commit};
   \node[lose] at (7.1,-2.6) {\textbf{emptied}\\(matches the older commit)};
   \node[lose] at (11.2,-2.6) {files reset to the older commit:\\changes \textbf{deleted from disk}};
-\end{tikzpicture}}{Where the changes go after \texttt{git reset}. Green: the changes survive there. Red: they are gone from there. The commit itself is not erased; it stays in \texttt{.git}.}}
+\end{tikzpicture}}\caption{Where the changes go after \texttt{git reset}. Green: the changes survive there. Red: they are gone from there. The commit itself is not erased; it stays in \texttt{.git}.}\end{figure}}
 
 \newcommand{\figReflog}{\mfig{\begin{tikzpicture}[font=\small]
   \node[c] (a) at (0,0) {A}; \node[c] (b) at (1.4,0) {B}; \node[cg] (t) at (2.8,0) {T};
@@ -87,7 +87,7 @@
   \draw[ar] ([xshift=6mm]g.north)--node[right,font=\ttfamily\scriptsize]{pull}([xshift=6mm]l.south);
 \end{tikzpicture}}{A remote is a copy of the repository on another machine.}}
 
-\newcommand{\figSSH}{\mfigup[0.5]{\begin{tikzpicture}[font=\small]
+\newcommand{\figSSH}{\mfig[0.5]{\begin{tikzpicture}[font=\small]
   \node[bx,minimum width=3.6cm,fill=red!12,draw=red!70!black] (p) at (0,0) {\textbf{Private key}\\{\scriptsize stays on your computer}};
   \node[bx,minimum width=3.6cm,fill=green!14,draw=green!50!black] (u) at (0,-2.6) {\textbf{Public key} (\texttt{.pub})\\{\scriptsize you give it to GitHub}};
   \draw[ar] (p)--node[right,font=\scriptsize]{matches}(u);
@@ -129,7 +129,7 @@
   \end{scope}
 \end{tikzpicture}}{Three ways GitHub can merge a pull request.}}
 
-\newcommand{\figSquash}{\mfig{\begin{tikzpicture}[font=\scriptsize]
+\newcommand{\figSquash}{\mfig[0.65]{\begin{tikzpicture}[font=\scriptsize]
   \node[c] (a) at (0,0) {A}; \node[cf] (s) at (1.6,0) {S};
   \node[cf] (c1) at (0.9,-1.4) {c1}; \node[cf] (c2) at (2.3,-1.4) {c2};
   \draw[ar] (s)--(a); \draw[ar] (c1)--(a); \draw[ar] (c2)--(c1);
