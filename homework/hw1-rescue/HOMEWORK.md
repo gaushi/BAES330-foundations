@@ -5,10 +5,14 @@
 > If you get stuck for more than 15 minutes on one part, write down where, and move on.
 
 
+**Before you start.** `setup.sh` is in this folder of the course repository, so you need a copy of the course
+repository on your computer (clone or download it). Build the practice repository in a **new folder outside
+`git-practice`** (never put one repository inside another).
+
 A teammate left you this repository. Three things are wrong. **Do not delete the folder and start over.**
 
 ```bash
-bash setup.sh ~/rescue      # setup.sh is in this folder
+bash setup.sh ~/rescue      # setup.sh is in this folder; ~/rescue must be a new folder
 cd ~/rescue
 git log --oneline
 ```
@@ -23,7 +27,22 @@ git log --oneline
 Finish by running `git log --oneline --all` and `git status` and **explain to another pair, in your own words**,
 what each of your three fixes did to the history (added a commit, or rewrote history?).
 
-Record this session if your instructor says so (`asciinema rec`).
+## What to submit (on Canvas)
+
+Upload **two files** to the Homework 1 assignment:
+
+1. **`homework.md`**: for each of the three problems, say *what was wrong*, *how you fixed it*, whether the fix
+   *added a commit or rewrote history*, and *one thing you learned*.
+2. **`<netid>_hw1.zip`**: your whole repository, including its hidden `.git` folder. The history inside it is how
+   your fixes are checked. Make it from your home folder:
+
+```bash
+cd ~
+zip -r <netid>_hw1.zip rescue      # replace <netid> with yours; install zip first if needed (sudo apt install zip)
+```
+
+Do not rename or delete anything inside `rescue` before zipping. Recording your terminal is optional
+(see `RECORDING.md`); you do not need to submit a recording.
 
 ---
 
