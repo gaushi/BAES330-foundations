@@ -145,7 +145,7 @@ git branch -d feature-todo
 
 > 💡 After the editor closes, Git prints **`Merge made by the 'ort' strategy.`** That is
 > normal. `ort` is the name of Git's default algorithm for combining two lines of history
-> (Git 2.33 and newer; older versions print `recursive`). You don't need to choose or
+> (recent Git versions; older ones print `recursive`). You don't need to choose or
 > configure anything. The message just confirms a real merge happened, unlike a
 > fast-forward, which prints `Fast-forward` instead.
 
