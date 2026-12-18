@@ -143,30 +143,51 @@ git branch -d feature-hi
 
 \begin{frame}[fragile]{Activity 5c: abort a merge}
 \begin{lstlisting}[language=bash]
-git switch -c feature-bye
+git switch -c feature-bye            # now on feature-bye
 echo "Goodbye, Git!" > greeting.md
 git commit -am "Change greeting to Goodbye"
-git switch main
+git switch main                      # back on main
 echo "Welcome, Git!" > greeting.md
 git commit -am "Change greeting to Welcome"
-git merge feature-bye
-git merge --abort
+git merge feature-bye                # on main: CONFLICT
+git merge --abort                    # undo the merge attempt
 git status
+git branch                           # feature-bye is still here
 \end{lstlisting}
-  \textbf{Discuss:} When is \texttt{--abort} the right move? Is anything lost?
+  \textbf{Discuss:} Where are you after the abort, and what happened to \texttt{feature-bye}? (Nothing: it keeps its commit, it is just not merged.)
 \end{frame}
 
-\begin{frame}[fragile]{Activity 5d: two files, with shortcuts}
+\begin{frame}[fragile]{Activity 5d: two files, set up the conflict}
   \small
-  Make both branches create \texttt{notes2.md} and \texttt{todo2.md} differently, then merge (Lesson 5, Part C). Three files conflict:
+  Still on \texttt{main}. Make \textbf{both} branches create the same two files, differently:
 \begin{lstlisting}[language=bash]
-git checkout --ours greeting.md       # keep main's whole version
-git checkout --theirs notes2.md       # take the branch's whole version
-echo "Main and branch todo" > todo2.md    # hand-written blend
-git add greeting.md notes2.md todo2.md    # name each file
-git commit -m "Merge feature-bye, resolving conflicts"
+git switch feature-bye               # the branch from 5c
+echo "Branch version" > notes2.md
+echo "Branch todo" > todo2.md
+git add . && git commit -m "Add notes2 and todo2 on branch"
+git switch main                      # back on main
+echo "Main version" > notes2.md
+echo "Main todo" > todo2.md
+git add . && git commit -m "Add notes2 and todo2 on main"
+git merge feature-bye                # on main: 3 files conflict
+git status
 \end{lstlisting}
-  \textbf{Discuss:} When would you take one whole side, and when blend by hand?
+  \textbf{Discuss:} Which three files conflict, and why does \texttt{greeting.md} again?
+\end{frame}
+
+\begin{frame}[fragile]{Activity 5e: resolve with shortcuts}
+  \small
+  You are on \texttt{main}, in the middle of the merge:
+\begin{lstlisting}[language=bash]
+git checkout --ours greeting.md          # keep main's whole version
+git checkout --theirs notes2.md          # take feature-bye's whole version
+echo "Main and branch todo" > todo2.md   # hand-written blend
+git add greeting.md notes2.md todo2.md   # name each resolved file
+git commit -m "Merge feature-bye, resolving conflicts"
+git log --oneline --graph --all
+git branch -d feature-bye
+\end{lstlisting}
+  \textbf{Discuss:} \texttt{ours} is the branch you are on (\texttt{main}); \texttt{theirs} is the one coming in. When would you take one whole side, and when blend by hand?
 \end{frame}
 
 \begin{frame}[fragile]{Your turn: Lesson 5, on your own}

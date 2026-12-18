@@ -139,6 +139,7 @@ git merge feature-bye               # CONFLICT again
 git merge --abort                   # changed your mind
 git status                          # clean — as if nothing happened
 cat greeting.md                     # "Welcome, Git!"
+git branch                          # feature-bye still exists (we use it in Part C)
 ```
 
 ### Part C — Two files, resolved with shortcuts
