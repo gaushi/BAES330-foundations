@@ -199,10 +199,10 @@
   \node[anchor=west,font=\scriptsize] at (1.6,-2.4) {checksum};
 \end{tikzpicture}}{A git-annex key: backend, size in bytes, and the checksum of the content.}}
 
-\newcommand{\figTeasdale}{\wfig{\begin{tikzpicture}[font=\small]
+\newcommand{\figTeasdale}{\begin{figure}[!h]\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\Large]
   \node[gy,minimum width=3cm] (you) at (0,0) {a reader's clone\\\texttt{git annex get <path>}};
   \node[bx,minimum width=4.6cm,minimum height=1.5cm] (gh) at (6.4,0) {\textbf{GitHub}\\\texttt{coevolutionlab/teasdale-2025-public}\\{\scriptsize code, symlinks, \texttt{git-annex} branch}};
   \node[bx,minimum width=4cm,fill=smk!30,minimum height=1.5cm] (s3) at (12.9,0) {\textbf{S3 bucket}\\\texttt{mpcdf-s3}\\{\scriptsize the large data files}};
   \draw[ar] (you)--node[above,lab]{\texttt{git clone}}(gh);
   \draw[ar,smk!70!black] (gh)--node[above,lab]{points to}(s3);
-\end{tikzpicture}}{The data of Teasdale et al. (2025) reach readers through the GitHub repository, which points to an S3 bucket.}}
+\end{tikzpicture}}\caption{The data of Teasdale et al. (2025) reach readers through the GitHub repository, which points to an S3 bucket.}\end{figure}}
