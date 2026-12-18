@@ -55,6 +55,19 @@ GitHub checks that you hold the private key matching the public key on your acco
 > 💡 You can have many keys. Use a **separate key for GitHub** so you can revoke it
 > independently.
 
+### Other Git hosts
+
+GitHub is not the only place to keep a remote. **GitLab**, **Bitbucket**, **Codeberg** (which runs the
+open-source Forgejo software), self-hosted **Gitea/Forgejo**, and **SourceHut** all work the same way. Even any
+machine you can reach over SSH works if you create a bare repository on it (`git init --bare`).
+
+- **Everything in this lesson works on any host:** `remote add`, `push`, `pull`, `fetch`, `clone`.
+  Only two things change: the **URL** you give to `git remote add origin`, and the **page where you upload
+  your public SSH key** (every host has one under its account settings).
+- The names differ a little: GitLab calls a pull request a **merge request**.
+- We use **GitHub** in this course because it is what most bioinformatics projects, preprint and data-archive
+  links, and workflow collections use, and Lesson 7 uses its pull-request pages.
+
 ---
 
 ## Exercise 6
