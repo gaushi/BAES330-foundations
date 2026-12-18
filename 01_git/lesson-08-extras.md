@@ -273,14 +273,16 @@ and a few symbols for the state:
 
 ```bash
 # 1. Download the script into your home folder
-curl -o ~/.git-prompt.sh https://raw.githubusercontent.com/git/git/master/contrib/completion/git-prompt.sh
+repo=https://raw.githubusercontent.com/git/git/master
+curl -o ~/.git-prompt.sh "$repo/contrib/completion/git-prompt.sh"
 
 # 2. Add these lines to the END of ~/.bashrc (open it with: nano ~/.bashrc)
 source ~/.git-prompt.sh
 GIT_PS1_SHOWDIRTYSTATE=1
 GIT_PS1_SHOWUNTRACKEDFILES=1
 GIT_PS1_SHOWUPSTREAM=auto
-PS1='\[\e[32m\]\u\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]\[\e[33m\]$(__git_ps1 " (%s)")\[\e[0m\] \$ '
+PS1='\[\e[32m\]\u\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]'
+PS1+='\[\e[33m\]$(__git_ps1 " (%s)")\[\e[0m\] \$ '
 
 # 3. Load it in the current terminal
 source ~/.bashrc
