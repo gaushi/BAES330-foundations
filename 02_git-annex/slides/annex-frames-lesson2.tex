@@ -1,0 +1,100 @@
+% Annex Lesson 2 activity frames. Needs ../../slides/tikz-styles.tex in the host preamble.
+
+\begin{frame}{Predict first}
+  You \texttt{git clone} the repository to a second computer. It holds 10 MB of FASTQ files.
+  \medskip
+  \begin{itemize}
+    \item How big will the clone be?
+    \item What will \texttt{cat raw/sample1\_R1.fastq} print?
+  \end{itemize}
+  \medskip
+  \small Write your guess down, then run Activity 2a.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 2a: the ``laptop'', a clone with no data}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git clone ~/annex-practice ~/annex-laptop
+cd ~/annex-laptop
+git annex init "laptop"
+ls -l raw                              # broken (red) symlinks
+du -sh .git                            # tiny
+cat raw/sample1_R1.fastq 2>&1 | head -2
+git annex whereis raw/sample1_R1.fastq
+\end{lstlisting}
+  \small \textbf{Expected:} \texttt{No such file or directory}; \texttt{whereis} shows one copy, \texttt{workstation [origin]}.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 2b: get what you need}
+  \begin{columns}[T]
+  \column{0.62\textwidth}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git annex get raw/sample1_R1.fastq
+head -4 raw/sample1_R1.fastq
+git annex whereis raw/sample1_R1.fastq
+git annex list
+git annex find
+git annex find --not --in here
+\end{lstlisting}
+  \column{0.36\textwidth}
+    \small \textbf{Reading \texttt{list}:} one column per repository, \texttt{X} means ``has the content''.
+    The first column is \emph{here}, the second \emph{origin}.
+  \end{columns}
+  \medskip
+  \small \textbf{Expected:} \texttt{XX\_\_} for sample1, \texttt{\_X\_\_} for samples 2 and 3.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 2c: drop, and the safety net}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git annex drop raw/sample1_R1.fastq    # on the laptop
+ls -l raw/sample1_R1.fastq             # the symlink stays
+
+cd ~/annex-practice                    # on the workstation
+git annex drop raw/sample2_R1.fastq    # read the message
+\end{lstlisting}
+  \small \textbf{Expected:} the first drop works (the workstation has a copy). The second is \textbf{refused}: \emph{could only verify the existence of 0 out of 1 necessary copy}.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 2d: tell each repository what the other has}
+  \begin{columns}[T]
+  \column{0.56\textwidth}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cd ~/annex-laptop
+git annex get raw/sample2_R1.fastq
+git annex sync --no-content
+
+cd ~/annex-practice
+git remote add laptop ~/annex-laptop
+git annex sync --no-content
+git annex whereis raw/sample2_R1.fastq
+git annex list
+\end{lstlisting}
+  \column{0.42\textwidth}
+  \resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small]
+    \node[bx] (w) at (0,0) {workstation};
+    \node[bx] (l) at (5,0) {laptop};
+    \draw[ar,smk!70!black] ([yshift=3mm]w.east)--node[above,lab]{\texttt{get}: content}([yshift=3mm]l.west);
+    \draw[ar,black!70] ([yshift=-3mm]l.west)--node[below,lab]{\texttt{sync}: who has what}([yshift=-3mm]w.east);
+  \end{tikzpicture}}
+
+  \medskip
+  \small \texttt{--no-content} means: exchange history and location records, move no files.
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Activity 2e: require two copies}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cd ~/annex-practice
+git annex numcopies 2
+git annex numcopies
+git annex drop raw/sample2_R1.fastq    # allowed or not?
+\end{lstlisting}
+  \small Two copies exist (workstation and laptop). \textbf{Predict, then run.} Why does the answer follow from ``how many copies would be \emph{left}''?
+\end{frame}
+
+\begin{frame}{Check yourself}
+  \begin{enumerate}
+    \item Why are the symlinks broken in a fresh clone?
+    \item Why was \texttt{drop} allowed on the laptop but refused on the workstation?
+    \item What is the difference between \texttt{get} and \texttt{sync}?
+  \end{enumerate}
+\end{frame}

@@ -1,0 +1,74 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{microtype}
+\DisableLigatures{encoding=*,family=tt*}
+\usepackage{graphicx}
+\input{../../slides/tikz-styles.tex}
+
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{smk}{HTML}{FF8200}
+\setbeamercolor{frametitle}{bg=smk,fg=white}
+\setbeamercolor{progress bar}{fg=smk}
+\newcommand{\labroot}{../../slides/}
+\input{../../slides/lab-footer.tex}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{black!5},
+  frame=single, rulecolor=\color{black!20},
+  breaklines=true, showstringspaces=false, columns=fullflexible
+}
+
+\title{git-annex: Your First Repository, and Copies}
+\subtitle{BAES330 Foundations, Session 5}
+\author{Hands-on course}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Today}
+  \small
+  \begin{tabular}{@{}rl@{}}
+    \textbf{5 min} & Recap, and check that \texttt{git annex version} works \\
+    \textbf{20 min} & \textbf{Annex Lesson 1:} \texttt{init}, \texttt{add}, symlinks, \texttt{whereis} \\
+    \textbf{25 min} & \textbf{Annex Lesson 2:} \texttt{get}, \texttt{drop}, \texttt{sync}, \texttt{numcopies} \\
+    \textbf{25 min} & Questions, and time to catch up \\
+  \end{tabular}
+  \medskip
+
+  Type along. The full text is in \texttt{02\_git-annex/}, Lessons 1 and 2.
+\end{frame}
+
+\begin{frame}{Recap: predict}
+  From last session: you commit a 3 MB FASTQ file with \texttt{git annex add}.
+  \medskip
+  \begin{itemize}
+    \item What goes into Git history?
+    \item Where do the 3 MB go?
+  \end{itemize}
+\end{frame}
+
+\input{annex-frames-lesson1.tex}
+\input{annex-frames-lesson2.tex}
+
+\begin{frame}{At home, and next session}
+  \begin{itemize}
+    \item \textbf{Finish} the \emph{On your own} tasks and \emph{Questions} in annex Lessons 1 and 2. Keep \texttt{\textasciitilde/annex-practice} and \texttt{\textasciitilde/annex-laptop}: the next lessons use them.
+    \item \textbf{Read} annex Lesson 3 (storage and integrity).
+    \item \textbf{Next session:} special remotes and \texttt{fsck}, then DataLad.
+  \end{itemize}
+  \medskip
+  \textbf{Exit ticket:} one thing I would still get wrong.
+\end{frame}
+
+\end{document}

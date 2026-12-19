@@ -23,6 +23,7 @@ terminal, in the same style as the [Part 1: Git & GitHub](../01_git/README.md).
 ## Slides
 
 - [`slides/annex-intro.pdf`](slides/annex-intro.pdf): the whole of Part 2 (this introduction as slides, with diagrams; 22 slides).
+- [`slides/annex-session5.pdf`](slides/annex-session5.pdf): Session 5, activity slides for Lessons 1 and 2.
 - The Session 4 Git deck, [`../01_git/slides/git-session4.pdf`](../01_git/slides/git-session4.pdf), ends with the first slides of this introduction (the idea and the Teasdale et al. example, no typing).
 
 ---
