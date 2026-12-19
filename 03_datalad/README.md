@@ -112,6 +112,11 @@ DataLad adds three things on top of Git + git-annex:
    README](../01_git/README.md).
 3. Use a filesystem that supports symlinks (any Linux/macOS disk).
 
+## Slides
+
+- [`slides/datalad-intro.pdf`](slides/datalad-intro.pdf): introduction to Part 3.
+- [`slides/datalad-session6.pdf`](slides/datalad-session6.pdf): Session 6, activity slides for annex Lesson 3 and DataLad Lessons 1 and 2.
+
 ## How to work through the lessons
 
 - Type the commands yourself and **read the output** — especially the `git log` after
