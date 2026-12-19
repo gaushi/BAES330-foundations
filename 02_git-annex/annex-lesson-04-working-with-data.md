@@ -70,8 +70,9 @@ my-dnaseq/
 ├── sample_sheet.tsv       ← plain Git (small table)
 ├── raw/        *.fastq.gz ← annex (locked, never modified)
 ├── ref/        genome.fa  ← annex (via addurl)
-├── results/    *.bam      ← annex
-└── results/    variants.tsv ← plain Git (small, diffable)
+└── results/
+    ├── *.bam              ← annex (large)
+    └── variants.tsv       ← plain Git (small, diffable)
 ```
 - **Code ↔ data pinning:** one commit = exact scripts + exact data checksums.
 - **Snakemake / Nextflow:** let them run; then `git annex add results && git commit`.
@@ -167,7 +168,40 @@ git annex info
 git log --oneline --stat | head -20
 ```
 
-### Part G — What about GitHub?
+### Part G — Build the layout yourself
+
+Start a new project with the layout from section 5. The rule below sends files over 100 kB
+to the annex, but always keeps Markdown and TSV tables in plain Git.
+
+```bash
+mkdir ~/annex-layout && cd ~/annex-layout
+git init -b main
+git annex init "my-project"
+git annex config --set annex.largefiles 'largerthan=100kb and not (include=*.md or include=*.tsv)'
+
+mkdir -p config scripts raw results
+echo "# DNA-seq: variant calling" > README.md
+printf 'sample\tpopulation\tcollected\nsample1\tnorth\t2025\n' > sample_sheet.tsv
+echo "min_quality: 20" > config/params.yaml
+echo 'wc -l "$@"' > scripts/count_lines.sh
+cp -L ~/annex-practice/raw/sample1_R1.fastq raw/
+head -c 2000000 /dev/urandom > results/aligned.bam       # fake 2 MB BAM
+printf 'chrom\tpos\tref\talt\nchr1\t12345\tA\tG\n' > results/variants.tsv
+```
+
+**Predict first:** which files will become symlinks? Then check:
+
+```bash
+git annex add .
+git commit -m "Set up project layout"
+ls -l raw results scripts          # symlinks are in the annex
+git annex find                     # the annexed files, listed
+cd ~/annex-practice
+```
+You should find two files in the annex, `raw/sample1_R1.fastq` and `results/aligned.bam`.
+Everything else is in plain Git.
+
+### Part H — What about GitHub?
 
 *(Read, don't run — unless you want to.)* To share the project's *Git* side via GitHub:
 ```bash
@@ -183,8 +217,8 @@ or the files must be registered by URL. GitHub does **not** host the content.
 Annex makes its object files read-only, so you must unlock permissions first:
 
 ```bash
-chmod -R u+w ~/annex-practice ~/annex-laptop ~/annex-backup ~/annex-fresh
-rm -rf ~/annex-practice ~/annex-laptop ~/annex-backup ~/annex-fresh
+chmod -R u+w ~/annex-practice ~/annex-laptop ~/annex-backup ~/annex-fresh ~/annex-layout
+rm -rf ~/annex-practice ~/annex-laptop ~/annex-backup ~/annex-fresh ~/annex-layout
 ```
 *(Or inside a repo: `git annex uninit` removes annex bookkeeping and turns the files into
 ordinary files again.)*
