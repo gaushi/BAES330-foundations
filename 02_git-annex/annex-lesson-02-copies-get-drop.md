@@ -36,7 +36,7 @@ This is the superpower for big projects: **cloning a 2 TB project takes seconds*
 | `git annex list [path]` | A table of files × repositories (✔ marks where content is) |
 | `git annex find [--in/--not --in here]` | List files whose content is (not) here |
 | `git annex numcopies N` | Require at least N copies before `drop` is allowed (stored in the repo) |
-| `git annex sync` | Exchange Git and annex *metadata* with other repos |
+| `git annex sync --no-content` | Exchange Git and annex *metadata* with other repos |
 | `git annex move --to <remote>` | Move content to another repository |
 
 ## 3. `drop` is guarded
@@ -53,6 +53,9 @@ Git doesn't automatically know what other repos have done. `git annex sync` comm
 merges and pushes the Git branches **and the `git-annex` branch** — so each repo learns
 where content now lives. (Content itself moves only with `get`, `copy`, `move` — or
 `sync --content`, Lesson 3.)
+
+We write `sync --no-content` to say "metadata only" explicitly: a plain `git annex sync` warns
+that a future git-annex version will transfer content too.
 
 ---
 
@@ -98,15 +101,15 @@ git annex drop raw/sample2_R1.fastq   # REFUSED. Read the message.
 ```bash
 cd ~/annex-laptop
 git annex get raw/sample2_R1.fastq    # the laptop now holds sample2
-git annex sync                        # push what the laptop knows
+git annex sync --no-content           # push what the laptop knows
 
 cd ~/annex-practice
 git remote add laptop ~/annex-laptop  # the workstation must know the laptop exists
-git annex sync                        # pull what the laptop knows
+git annex sync --no-content           # pull what the laptop knows
 git annex whereis raw/sample2_R1.fastq    # now lists the laptop too
 git annex list
 ```
-> `git annex sync` creates and merges branches named `synced/main` and
+> `git annex sync --no-content` creates and merges branches named `synced/main` and
 > `synced/git-annex` — this is normal; it's how it exchanges state without touching your
 > checked-out branch.
 
@@ -121,14 +124,36 @@ git annex drop raw/sample2_R1.fastq   # 2 copies exist (workstation + laptop). A
 
 ### On your own
 
+First, set the safety level back to one copy, so the drops below are allowed:
+
+```bash
+cd ~/annex-practice
+git annex numcopies 1
+git annex sync --no-content
+cd ~/annex-laptop
+git annex sync --no-content
+```
+
 1. On the laptop, `git annex get raw/` to fetch the whole folder. Then drop only
    `sample3_R1.fastq`. Check with `git annex list`.
-2. Run `git annex whereis` on **all** files from the workstation. Which file exists in
-   only one place?
+2. Run `git annex sync --no-content` on the laptop, then on the workstation. Now run
+   `git annex whereis` on **all** files from the workstation. Which file exists in only one
+   place?
 3. `git annex get` accepts the same matching options as `find`. Drop `sample1` and
    `sample2` on the laptop, then run `git annex get --not --in here` — what does it fetch?
-4. Try `git annex drop --force` on a file with a single copy **in your scratch clone only**
-   — never on data you care about. What changes in `git annex whereis`?
+4. See what `--force` can cost you, using a throwaway file that exists **only on the
+   laptop**:
+   ```bash
+   cd ~/annex-laptop
+   head -c 200000 /dev/urandom > raw/scratch.bin
+   git annex add raw/scratch.bin
+   git commit -m "Add a throwaway file"
+   git annex drop raw/scratch.bin            # refused: no other copy
+   git annex drop --force raw/scratch.bin    # never do this with data you care about
+   git annex whereis raw/scratch.bin         # what does it say now?
+   git rm raw/scratch.bin                    # tidy up
+   git commit -m "Remove the throwaway file"
+   ```
 
 ### Questions
 
