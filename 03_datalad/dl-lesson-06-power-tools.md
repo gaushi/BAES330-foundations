@@ -19,7 +19,7 @@ CSV/TSV/JSON table and a **filename template**:
 datalad addurls samples.csv '{url}' 'raw/{sample}_{read}.fastq.gz'
 ```
 Every column can be used in the template — and extra columns become **git-annex metadata**
-(`git annex metadata`, `git annex find --metadata condition=treated`).
+(`git annex metadata`, `git annex find --metadata population=north`).
 
 | Option | Effect |
 |--------|--------|
