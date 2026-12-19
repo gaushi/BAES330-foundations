@@ -1,5 +1,27 @@
 % Annex Lesson 3 activity frames. Needs ../../slides/tikz-styles.tex in the host preamble.
 
+\begin{frame}{\texttt{init} or \texttt{initremote}?}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+     & \texttt{git annex init "laptop"} & \texttt{git annex initremote lab-backup ...} \\
+    \midrule
+    Sets up & this Git repo & a \textbf{special remote}: storage, not a Git repo \\
+    Work in it? & yes: edit, commit, sync & no, it only holds file contents \\
+    Holds & files and history & contents only, under hashed names \\
+    How often & once in every clone & once per storage; other clones \texttt{enableremote} \\
+    \bottomrule
+  \end{tabular}
+  \medskip
+
+  \textbf{One storage, two names:}
+  \begin{itemize}
+    \item \texttt{\textasciitilde/annex-backup} is the folder on disk (you \texttt{mkdir} it).
+    \item \texttt{lab-backup} is what git-annex calls it (\texttt{copy -{}-to lab-backup}), like \texttt{origin} for a Git remote.
+  \end{itemize}
+\end{frame}
+
 \begin{frame}[fragile]{Activity 3a: add a storage place}
   \begin{columns}[T]
   \column{0.6\textwidth}

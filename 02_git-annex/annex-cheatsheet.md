@@ -33,7 +33,7 @@ git annex numcopies 2             # always keep ≥2 copies
 ```bash
 git annex initremote lab-backup type=directory directory=/path encryption=none
 git annex initremote s3 type=S3 encryption=hybrid keyid=KEY bucket=NAME
-git annex enableremote lab-backup        # on another clone
+git annex enableremote lab-backup directory=/path   # on another clone
 git remote add cluster user@host:/path   # SSH repo; then: git annex sync --no-content
 ```
 

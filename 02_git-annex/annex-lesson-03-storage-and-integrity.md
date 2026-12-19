@@ -34,7 +34,7 @@ You create one with `git annex initremote`, then `git annex copy --to <name>`.
 | Command | What it does |
 |---------|--------------|
 | `git annex initremote <name> type=<t> …` | Defines a new special remote (run once; shared via the repo) |
-| `git annex enableremote <name>` | Enables an already-defined remote on another clone |
+| `git annex enableremote <name>` | Enables an already-defined remote on another clone (a folder remote also needs `directory=/path`) |
 | `git annex copy <path> --to <remote>` | Upload content, keep local copy |
 | `git annex copy <path> --from <remote>` | Download from a specific remote |
 | `git annex move <path> --to <remote>` | Upload and drop the local copy |
