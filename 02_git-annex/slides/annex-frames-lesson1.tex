@@ -96,6 +96,7 @@ cp raw/sample1_R1.fastq raw/copy.fastq
 git annex add raw
 readlink raw/sample1_R1.fastq
 readlink raw/copy.fastq
+git rm -f raw/copy.fastq          # tidy up before Lesson 2
 \end{lstlisting}
     \small Same content, same checksum, \textbf{same target}: the data is stored once. (Lesson 1, On your own, item 2.)
   \column{0.42\textwidth}
