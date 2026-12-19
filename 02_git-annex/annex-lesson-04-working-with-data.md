@@ -74,7 +74,7 @@ my-dnaseq/
     ├── *.bam              ← annex (large)
     └── variants.tsv       ← plain Git (small, diffable)
 ```
-- **Code ↔ data pinning:** one commit = exact scripts + exact data checksums.
+- **Code and data pinning:** one commit = exact scripts + exact data checksums.
 - **Snakemake / Nextflow:** let them run; then `git annex add results && git commit`.
   If a tool must overwrite its own outputs, `git annex unlock` them first.
 

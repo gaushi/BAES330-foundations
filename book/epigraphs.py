@@ -24,6 +24,16 @@ EPIGRAPHS = {
     "lesson-08": ("Civilization advances by extending the number of important operations "
                   "which we can perform without thinking about them.",
                   "Alfred North Whitehead, An Introduction to Mathematics, 1911"),
+    "annex-lesson-01": ("That which we call a rose / By any other name would smell as sweet.",
+                        "William Shakespeare, Romeo and Juliet, Act 2, Scene 2"),
+    "annex-lesson-02": ("Let us save what remains: not by vaults and locks \u2026 but by such a multiplication "
+                        "of copies, as shall place them beyond the reach of accident.",
+                        "Thomas Jefferson, letter to Ebenezer Hazard, 18 February 1791"),
+    "annex-lesson-03": ("Trust, but verify.",
+                        "Soviet-era saying, made famous by Ronald Reagan, 1987"),
+    "annex-lesson-04": ("The core guiding principle is simple: Someone unfamiliar with your project should be able "
+                        "to look at your computer files and understand in detail what you did and why.",
+                        "William Stafford Noble, PLoS Computational Biology, 2009"),
     "annex-intro": [
         ("Git\u2019s man page calls it \u201ca stupid content tracker\u201d. With git-annex, git is instead "
          "\u201ca stupid filename and metadata tracker\u201d.",

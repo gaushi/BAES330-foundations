@@ -33,7 +33,7 @@ This is the superpower for big projects: **cloning a 2 TB project takes seconds*
 | `git annex get <path>` | Download content from any repository that has it |
 | `git annex drop <path>` | Remove the **local** content (the symlink stays) — only if enough other copies exist |
 | `git annex whereis <path>` | Which repositories hold this file? |
-| `git annex list [path]` | A table of files × repositories (✔ marks where content is) |
+| `git annex list [path]` | A table of files × repositories (`X` marks where content is) |
 | `git annex find [--in/--not --in here]` | List files whose content is (not) here |
 | `git annex numcopies N` | Require at least N copies before `drop` is allowed (stored in the repo) |
 | `git annex sync --no-content` | Exchange Git and annex *metadata* with other repos |

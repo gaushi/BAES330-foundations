@@ -206,3 +206,26 @@
   \draw[ar] (you)--node[above,lab]{\texttt{git clone}}(gh);
   \draw[ar,smk!70!black] (gh)--node[above,lab]{points to}(s3);
 \end{tikzpicture}}\caption{The data of Teasdale et al. (2025) reach readers through the GitHub repository, which points to an S3 bucket.}\end{figure}}
+
+% ---- git-annex lessons
+\newcommand{\figGetSync}{\mfig[0.95]{\begin{tikzpicture}[font=\small]
+  \node[bx,minimum width=2.6cm] (w) at (0,0) {workstation};
+  \node[bx,minimum width=2.6cm] (l) at (0,-2.6) {laptop};
+  \draw[ar,smk!70!black] ([xshift=-7mm]w.south)--node[left,lab]{\texttt{get}\\content}([xshift=-7mm]l.north);
+  \draw[ar,black!70] ([xshift=7mm]l.north)--node[right,lab]{\texttt{sync}\\who has what}([xshift=7mm]w.south);
+\end{tikzpicture}}{\texttt{get} moves file content; \texttt{sync -{}-no-content} exchanges history and location records only.}}
+
+\newcommand{\figSpecial}{\mfig[0.95]{\begin{tikzpicture}[font=\small]
+  \node[bx,minimum width=2.6cm] (w) at (0,0) {workstation};
+  \node[bx,minimum width=2.6cm] (l) at (-1.7,-2.2) {laptop};
+  \node[bx,minimum width=2.6cm,fill=smk!30] (b) at (1.7,-2.2) {lab-backup};
+  \draw[ar] (w)--(l); \draw[ar] (w)--(b);
+\end{tikzpicture}}{The laptop is a clone; \texttt{lab-backup} is a special remote that holds content only.}}
+
+\newcommand{\figVersions}{\mfig[0.95]{\begin{tikzpicture}[font=\small]
+  \node[gy,minimum width=2cm] (c1) at (0,0) {commit 1};
+  \node[gy,minimum width=2cm] (c2) at (0,-1.5) {commit 2};
+  \node[bx,minimum width=2cm] (a) at (3.4,0) {key \texttt{\ldots aaa}};
+  \node[bx,minimum width=2cm,fill=smk!30] (b) at (3.4,-1.5) {key \texttt{\ldots bbb}};
+  \draw[ar] (c1)--(a); \draw[ar] (c2)--(b); \draw[ar] (c1)--(c2);
+\end{tikzpicture}}{Each commit points to the checksum of the data as it was then.}}

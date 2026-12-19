@@ -2,7 +2,7 @@
 """Build the Tufte-style manual from the course Markdown lessons.
 
 Usage: python3 build.py          (needs pandoc, xelatex, the tufte-latex package)
-Reads  ../01_git/*.md and ../02_git-annex/README.md; writes build/*.tex and the PDF.
+Reads  ../01_git/*.md and ../02_git-annex/*.md; writes build/*.tex and the PDF.
 """
 import re, subprocess, sys, pathlib
 
@@ -14,7 +14,7 @@ BUILD.mkdir(exist_ok=True)
 EMOJI = {  # not in the book fonts: replace with words
     "⚠️ ": "Caution: ", "⚠️": "Caution:", "⚠ ": "Caution: ", "⚠": "Caution:",
     "✅": "Yes:", "❌": "No:", "💡": "Tip:", "📝": "Note:", "🧹": "Clean up:",
-    "🛑": "Stop:", "🎉": "", "⭐": "", "⏱️": "Timing:", "⏱": "Timing:", "\ufe0f": "",
+    "🛑": "Stop:", "🎉": "", "⭐": "", "⏱️": "Timing:", "⏱": "Timing:", "🔥": "", "\ufe0f": "",
 }
 MARGIN_MAX = 330
 DEMOTE_FILE = HERE / "demote.txt"      # keys of margin notes that did not fit on their page (written by fit_margins.py)
@@ -39,6 +39,9 @@ FIGURES = {
     ("annex-intro", "What this gives"): ["figRouting"],
     ("annex-intro", "How it compares"): ["figKey"],
     ("annex-intro", "A real example"): ["figTeasdale"],
+    ("annex-lesson-02", "Why `sync`"): ["figGetSync"],
+    ("annex-lesson-03", "Where does the data"): ["figSpecial"],
+    ("annex-lesson-04", "Versioning data"): ["figVersions"],
 }   # blockquotes shorter than this become margin notes
 
 
@@ -204,9 +207,18 @@ def main():
     body = re.sub(r"## How it works in one picture.*", "", body, flags=re.S)
     chapters.append(("annex-intro", chapter(body, "git-annex: Git for the Data", stem="annex-intro")))
 
-    # Cheat sheet (appendix)
+    titles = {1: "Your First Annex Repository", 2: "Copies: get, drop and sync",
+              3: "Storage and Data Integrity", 4: "Working with Real Data"}
+    for f in sorted((ROOT / "02_git-annex").glob("annex-lesson-0*.md")):
+        n = int(f.name[13:15])
+        stem = f"annex-lesson-0{n}"
+        chapters.append((stem, chapter(f.read_text(encoding="utf-8"), f"git-annex Lesson {n}: {titles[n]}", stem=stem)))
+
+    # Cheat sheets (appendices)
     cheat = (git / "git-cheatsheet.md").read_text(encoding="utf-8")
     chapters.append(("cheatsheet", chapter(cheat, "Git Cheat Sheet")))
+    acheat = (ROOT / "02_git-annex" / "annex-cheatsheet.md").read_text(encoding="utf-8")
+    chapters.append(("annex-cheatsheet", chapter(acheat, "git-annex Cheat Sheet")))
 
     from epigraphs import EPIGRAPHS
     for name, tex in chapters:
@@ -216,6 +228,8 @@ def main():
                 eps = [eps]
             block = "".join("\\epigr{" + tex_escape(q) + "}{" + tex_escape(who) + "}\n" for q, who in eps)
             tex = re.sub(r"(\\chapter\{[^\n]*\n)", lambda m: m.group(1) + "\n" + block, tex, count=1)
+        if name.startswith("annex-lesson"):
+            tex = "\\begingroup\\sloppy\n" + tex + "\n\\par\\endgroup\n"   # long inline commands
         (BUILD / f"{name}.tex").write_text(tex, encoding="utf-8")
     (BUILD / "chapters.tex").write_text(
         "\n".join(f"\\input{{build/{n}.tex}}" if True else "" for n, _ in chapters), encoding="utf-8")
