@@ -91,5 +91,7 @@ git annex fsck --from lab-backup        # backup too
     \bottomrule
   \end{tabular}
   \end{columns}
-  \small \textbf{Expected:} \texttt{Bad file size}, the file is moved to \texttt{bad/}, and \texttt{get} restores a good copy.
+  \small \textbf{Expected:} \texttt{Bad file size}, the file is moved to \texttt{bad/}, and \texttt{get} restores a good copy.\\
+  \smallskip
+  A \textbf{checksum} is a fingerprint computed from a file's bytes: change one byte and it changes. git-annex keeps the size and SHA256 checksum in the file's name (\texttt{ls -l} shows it).
 \end{frame}
