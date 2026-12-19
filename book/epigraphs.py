@@ -24,13 +24,12 @@ EPIGRAPHS = {
     "lesson-08": ("Civilization advances by extending the number of important operations "
                   "which we can perform without thinking about them.",
                   "Alfred North Whitehead, An Introduction to Mathematics, 1911"),
-    "annex-lesson-01": ("That which we call a rose / By any other name would smell as sweet.",
-                        "William Shakespeare, Romeo and Juliet, Act 2, Scene 2"),
-    "annex-lesson-02": ("Let us save what remains: not by vaults and locks \u2026 but by such a multiplication "
-                        "of copies, as shall place them beyond the reach of accident.",
-                        "Thomas Jefferson, letter to Ebenezer Hazard, 18 February 1791"),
-    "annex-lesson-03": ("Trust, but verify.",
-                        "Soviet-era saying, made famous by Ronald Reagan, 1987"),
+    "annex-lesson-01": ("A map is not the territory \u2026",
+                        "Alfred Korzybski, Science and Sanity, 1933"),
+    "annex-lesson-02": ("Lots of copies keep stuff safe.",
+                        "Motto of the LOCKSS Program, Stanford Libraries"),
+    "annex-lesson-03": ("\u0414\u043e\u0432\u0435\u0440\u044f\u0439, \u043d\u043e \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0439.\nTrust, but verify.",
+                        "Russian proverb; Ronald Reagan learned it from Suzanne Massie"),
     "annex-lesson-04": ("The core guiding principle is simple: Someone unfamiliar with your project should be able "
                         "to look at your computer files and understand in detail what you did and why.",
                         "William Stafford Noble, PLoS Computational Biology, 2009"),

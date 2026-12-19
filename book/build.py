@@ -108,6 +108,12 @@ def tex_escape(t):
     return "".join(TEX_SPECIAL.get(c, c) for c in t)
 
 
+def rich(q):
+    """Epigraph text: a newline becomes a line break; Cyrillic is set in a font that has it."""
+    t = re.sub(r"[\u0400-\u04ff][\u0400-\u04ff ,.]*", lambda m: "\\leavevmode{\\cyrfont " + m.group(0) + "}", tex_escape(q))
+    return t.replace("\n", "\\\\\n")
+
+
 def fix_code(tex):
     """pandoc --listings output -> plain \\texttt (inline) and fvextra Verbatim (blocks): both handle Unicode."""
     tex = re.sub(r"\\passthrough\{\\lstinline(.)(.*?)\1\}", lambda m: "\\texttt{" + tex_escape(re.sub(r"\\([_#%&{}^~\\])", r"\1", m.group(2))) + "}", tex, flags=re.S)
@@ -226,7 +232,7 @@ def main():
             eps = EPIGRAPHS[name]
             if isinstance(eps, tuple):
                 eps = [eps]
-            block = "".join("\\epigr{" + tex_escape(q) + "}{" + tex_escape(who) + "}\n" for q, who in eps)
+            block = "".join("\\epigr{" + rich(q) + "}{" + tex_escape(who) + "}\n" for q, who in eps)
             tex = re.sub(r"(\\chapter\{[^\n]*\n)", lambda m: m.group(1) + "\n" + block, tex, count=1)
         if name.startswith("annex-lesson"):
             tex = "\\begingroup\\sloppy\n" + tex + "\n\\par\\endgroup\n"   # long inline commands
