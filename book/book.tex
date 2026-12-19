@@ -3,15 +3,13 @@
 
 \title{Foundations of Reproducibility in Bioinformatics}
 \author{Gautam Shirsekar, Ph.D.}
+\usetikzlibrary{calc}
+\newcommand{\covertitle}[1]{\fontsize{57.5}{62}\selectfont #1}
 
 \begin{document}
 \frontmatter
 % Tufte's own \maketitle breaks on current LaTeX kernels (soul + \MakeUppercase), so the title page is set by hand
-\thispagestyle{empty}
-% full-page cover image: scaled to the page height, so a little is trimmed from each side
-\begin{tikzpicture}[remember picture,overlay]
-  \node[inner sep=0pt] at (current page.center) {\includegraphics[height=\paperheight]{cover.jpg}};
-\end{tikzpicture}
+\input{cover.tex}
 \cleardoublepage
 
 \newpage
