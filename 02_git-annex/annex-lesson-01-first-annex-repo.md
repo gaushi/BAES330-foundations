@@ -74,7 +74,7 @@ for i in (1, 2, 3):
             f.write(f"@read{r}\n{seq}\n+\n{'I' * 100}\n")
 EOF
 ls -lh raw                            # three ~3 MB "FASTQ" files
-echo "# RNA-seq project" > README.md
+echo "# DNA-seq project" > README.md
 ```
 
 ### Part B — Tell annex what counts as large, then add everything

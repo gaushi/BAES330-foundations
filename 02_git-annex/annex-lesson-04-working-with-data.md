@@ -60,7 +60,7 @@ the checksum if known.
 ## 5. A good project layout
 
 ```
-my-rnaseq/
+my-dnaseq/
 ├── README.md              ← plain Git
 ├── Snakefile / main.nf    ← plain Git (the pipeline)
 ├── config/*.yaml          ← plain Git
@@ -69,7 +69,7 @@ my-rnaseq/
 ├── raw/        *.fastq.gz ← annex (locked, never modified)
 ├── ref/        genome.fa  ← annex (via addurl)
 ├── results/    *.bam      ← annex
-└── results/    counts.tsv ← plain Git (small, diffable)
+└── results/    variants.tsv ← plain Git (small, diffable)
 ```
 - **Code ↔ data pinning:** one commit = exact scripts + exact data checksums.
 - **Snakemake / Nextflow:** let them run; then `git annex add results && git commit`.
@@ -91,12 +91,12 @@ git annex numcopies 1                   # let's relax it for the next experiment
 python3 - <<'EOF'
 import os
 open("results/aligned.bam", "wb").write(os.urandom(2_000_000))   # fake 2 MB BAM
-open("results/counts.tsv", "w").write("gene\tsample1\tsample2\nBRCA1\t10\t12\n")
+open("results/variants.tsv", "w").write("chrom\tpos\tref\talt\nchr1\t12345\tA\tG\n")
 EOF
 git annex add .
 git status
 ls -l results                           # which is a symlink, which is a normal file?
-git commit -m "Add alignment and counts"
+git commit -m "Add alignment and variants"
 ```
 
 ### Part B — Locked files protect you

@@ -160,14 +160,14 @@ git annex get ref/genome.fa.gz            # fetch later, on demand
   \begin{tikzpicture}[font=\small\ttfamily,
       g/.style={draw=green!50!black,fill=green!12,rounded corners,minimum height=0.65cm,anchor=west,inner sep=3pt},
       a/.style={draw=smk,fill=smk!30,rounded corners,minimum height=0.65cm,anchor=west,inner sep=3pt}]
-    \node[anchor=west,font=\bfseries\ttfamily] at (0,0.8) {my-rnaseq/};
+    \node[anchor=west,font=\bfseries\ttfamily] at (0,0.8) {my-dnaseq/};
     \node[g] at (0.6,0) {README.md, scripts/, config/*.yaml};
     \node[g] at (0.6,-0.8) {Snakefile / main.nf};
     \node[g] at (0.6,-1.6) {sample\_sheet.tsv};
     \node[a] at (0.6,-2.4) {raw/*.fastq.gz};
     \node[a] at (0.6,-3.2) {ref/genome.fa};
     \node[a] at (0.6,-4.0) {results/*.bam};
-    \node[g] at (0.6,-4.8) {results/counts.tsv};
+    \node[g] at (0.6,-4.8) {results/variants.tsv};
     \node[anchor=west,font=\scriptsize\sffamily] at (7.4,0) {plain Git};
     \node[anchor=west,font=\scriptsize\sffamily] at (7.4,-0.8) {plain Git (the pipeline)};
     \node[anchor=west,font=\scriptsize\sffamily] at (7.4,-1.6) {plain Git (small table)};

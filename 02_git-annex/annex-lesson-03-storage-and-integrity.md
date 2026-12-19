@@ -133,7 +133,7 @@ git annex initremote s3-data type=S3 encryption=hybrid keyid=YOUR_GPG_KEY \
                               bucket=my-lab-data datacenter=eu-west-1
 
 # A lab server over SSH — add it as a regular git remote and annex-enable it:
-git remote add cluster user@cluster.example.org:/projects/rnaseq
+git remote add cluster user@cluster.example.org:/projects/dnaseq
 git annex sync --no-content                     # learns what the cluster holds
 git annex get --from cluster raw/sample1_R1.fastq
 git annex copy results --to cluster
