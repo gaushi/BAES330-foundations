@@ -67,14 +67,14 @@ downloads the file, saves it, **and records the URL** as a source. Any clone can
 
 ```bash
 cd ~/datalad-course
-datalad clone rnaseq laptop
+datalad clone dnaseq laptop
 cd laptop
 
 ls -l raw                           # symlinks are there...
 head -2 raw/sample1_R1.fastq        # ...but the content is not
 du -sh .git                         # tiny
 git log --oneline                   # full history, including run records
-datalad siblings                    # here + origin (the rnaseq folder)
+datalad siblings                    # here + origin (the dnaseq folder)
 datalad status --annex all          # how much is present vs. total?
 ```
 

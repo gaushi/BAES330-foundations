@@ -121,7 +121,7 @@ DataLad adds three things on top of Git + git-annex:
 
   | Folder | Role |
   |--------|------|
-  | `rnaseq/` | the main dataset ("workstation"), Lessons 1–2 |
+  | `dnaseq/` | the main dataset ("workstation"), Lessons 1–2 |
   | `laptop/` | a clone of it, Lesson 3 |
   | `ecoli-ref/` | a reference-genome dataset, Lesson 3 |
   | `ecoli-analysis/` | a YODA analysis using both as subdatasets, Lessons 4–6 |

@@ -80,7 +80,7 @@ If outputs differ, you get a new commit and can `datalad diff` / `git diff` to c
 ### Part A — A script, saved before it's used
 
 ```bash
-cd ~/datalad-course/rnaseq
+cd ~/datalad-course/dnaseq
 datalad status                      # must be clean before run
 
 cat > code/count_reads.sh <<'EOF'
@@ -154,14 +154,15 @@ script. To check that an old result still reproduces with the code it was made w
 replay it on top of the commit **before** it, on a separate branch:
 
 ```bash
+start=$(git branch --show-current)           # your branch: main or master
 git log --oneline --grep "all samples"       # take the OLDER of the two run commits
 datalad rerun --onto <that>^ --branch check <that>
 cat code/count_reads.sh                      # the old script version is checked out
 git diff <that> check --stat                 # empty → reproduced exactly
-git switch master && git branch -D check
+git switch "$start" && git branch -D check
 ```
 > `--onto <commit>^` starts from the commit's parent (old code, old inputs);
-> `--branch check` keeps your `master` untouched. Lesson 6 replays *all* runs this way.
+> `--branch check` keeps your own branch untouched. Lesson 6 replays *all* runs this way.
 
 ### Part G — Why the dataset must be clean
 

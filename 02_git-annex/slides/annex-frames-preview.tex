@@ -114,7 +114,7 @@ git annex get raw/sample3_R1.fastq
   \end{columns}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\tiny]
 git annex initremote lab-backup type=directory directory=$HOME/annex-backup encryption=none
-git annex copy raw results ref --to lab-backup
+git annex copy raw --to lab-backup
 \end{lstlisting}
 \end{frame}
 

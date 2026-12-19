@@ -1,0 +1,183 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{textcomp}
+\AtBeginDocument{\lstset{upquote=true}}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{microtype}
+\DisableLigatures{encoding=*,family=tt*}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{smk}{HTML}{FF8200}
+\setbeamercolor{frametitle}{bg=smk,fg=white}
+\setbeamercolor{progress bar}{fg=smk}
+\newcommand{\labroot}{../../slides/}
+\input{../../slides/lab-footer.tex}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{black!5},
+  frame=single, rulecolor=\color{black!20},
+  breaklines=true, showstringspaces=false, columns=fullflexible
+}
+
+\newcommand{\cmd}[1]{\texttt{#1}}
+\input{../../slides/tikz-styles.tex}
+
+\title{Keeping Data Safe, and Recording How Results Are Made}
+\subtitle{BAES330 Foundations, Session 6}
+\author{Hands-on course}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Today}
+  \small
+  \begin{tabular}{@{}rl@{}}
+    \textbf{5 min} & Recap, and check that \cmd{datalad --version} works \\
+    \textbf{20 min} & \textbf{Annex Lesson 3:} special remotes, \cmd{fsck} \\
+    \textbf{18 min} & \textbf{DataLad Lesson 1:} \cmd{create}, \cmd{save}, the largefiles rule \\
+    \textbf{22 min} & \textbf{DataLad Lesson 2:} \cmd{run}, \cmd{rerun} \\
+    \textbf{10 min} & Questions \\
+  \end{tabular}
+  \medskip
+
+  You need \cmd{\textasciitilde/annex-practice} and \cmd{\textasciitilde/annex-laptop} from last session.
+\end{frame}
+
+\begin{frame}{Recap: predict}
+  Last session, \cmd{git annex drop} was refused.
+  \medskip
+  \begin{itemize}
+    \item What was annex protecting you from?
+    \item What would you need so that \cmd{numcopies 2} lets you drop a file?
+  \end{itemize}
+\end{frame}
+
+\input{../../02_git-annex/slides/annex-frames-lesson3.tex}
+
+\begin{frame}{DataLad: what it adds}
+  git-annex answers \emph{``where is my data, and is it intact?''} It does not answer \emph{``how was this file made?''}
+  \medskip
+  \begin{itemize}
+    \item A \textbf{dataset} is a Git repository with an annex: every \cmd{git} and \cmd{git annex} command still works.
+    \item \cmd{datalad save} = \cmd{git annex add} + \cmd{git commit}
+    \item \cmd{datalad run} = run a command and record it in the commit
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Activity 4a: create a dataset and set the rule}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+mkdir ~/datalad-course && cd ~/datalad-course
+datalad create dnaseq
+cd dnaseq
+git log --oneline                   # one commit already
+cat .gitattributes
+cat >> .gitattributes <<'EOT'
+* annex.largefiles=(largerthan=100kb)
+*.md annex.largefiles=nothing
+EOT
+datalad save -m "Annex files larger than 100 kB"
+\end{lstlisting}
+  \small \textbf{Discuss:} why is it useful that this rule is committed?
+\end{frame}
+
+\begin{frame}[fragile]{Activity 4b: add data and save}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+mkdir -p raw code
+# the python3 block from Lesson 1, Part B (three fake FASTQ files)
+echo "# DNA-seq practice dataset" > README.md
+datalad status
+datalad save -m "Add raw FASTQ and README"
+ls -l raw ; ls -l README.md
+git annex whereis raw/sample1_R1.fastq
+datalad status --annex all
+\end{lstlisting}
+  \small \textbf{Expected:} the FASTQ files are symlinks, \cmd{README.md} is a normal file.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 4c: locked by default}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+echo "@oops" >> raw/sample1_R1.fastq      # Permission denied
+datalad unlock raw/sample1_R1.fastq
+echo "@extra" >> raw/sample1_R1.fastq
+datalad save -m "Append a read to sample1 (demo)"
+ls -l raw/sample1_R1.fastq                # a symlink again
+\end{lstlisting}
+  \small \cmd{save} adds the new content and locks the file again. The old version is still in the annex.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 4d: the text2git trap}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cd ~/datalad-course
+datalad create -c text2git trap-demo
+cp dnaseq/raw/sample2_R1.fastq trap-demo/
+cd trap-demo
+datalad save -m "Add a FASTQ"
+ls -l ; du -sh .git
+cd ~/datalad-course
+chmod -R u+w trap-demo && rm -rf trap-demo
+\end{lstlisting}
+  \small \textbf{Expected:} a regular file, \emph{in Git}. FASTQ is text, and this rule sorts by type, not by size.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 5a: your first \texttt{datalad run}}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cd ~/datalad-course/dnaseq
+# write code/count_reads.sh (Lesson 2, Part A)
+datalad save -m "Add read-counting script" code/
+mkdir -p results
+datalad run -m "Count reads in sample1" \
+    -i raw/sample1_R1.fastq \
+    -o results/sample1.tsv \
+    "bash code/count_reads.sh {inputs} > {outputs}"
+git log -1
+\end{lstlisting}
+  \small \textbf{Discuss:} what in this commit message could go straight into a methods section?
+\end{frame}
+
+\begin{frame}[fragile]{Activity 5b: all samples, then rerun}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+datalad run -m "Count reads in all samples" \
+    -i 'raw/*.fastq' \
+    -o results/all_counts.tsv \
+    "bash code/count_reads.sh {inputs} > {outputs}"
+datalad rerun
+git log --oneline -3                 # a new commit?
+\end{lstlisting}
+  \small \textbf{Predict first:} will \cmd{rerun} make a new commit? Why?
+\end{frame}
+
+\begin{frame}[fragile]{Activity 5c: change the script, rerun}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+sed -i 's/\\t/\\t reads=/' code/count_reads.sh
+datalad save -m "Change count output format" code/
+datalad rerun HEAD~1
+git show HEAD -- results/all_counts.tsv
+\end{lstlisting}
+  \small On macOS, \cmd{sed -i} needs an empty argument: \cmd{sed -i '' ...}\\
+  \smallskip
+  Same command, new script, new result, and all of it is in the history.
+\end{frame}
+
+\begin{frame}{At home}
+  \begin{itemize}
+    \item \textbf{Homework HW3, ``Where is my data?''} in \cmd{homework/hw3-where-is-my-data/}.
+    \item \textbf{Read} annex Lesson 4 (working with real data).
+    \item \textbf{Finish} DataLad Lesson 2, Parts D, F and G, and the \emph{On your own} tasks. Keep \cmd{\textasciitilde/datalad-course}.
+  \end{itemize}
+  \medskip
+  \textbf{Exit ticket:} one thing I would still get wrong.
+\end{frame}
+
+\end{document}

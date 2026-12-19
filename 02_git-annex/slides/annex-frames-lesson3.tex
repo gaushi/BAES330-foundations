@@ -1,0 +1,56 @@
+% Annex Lesson 3 activity frames. Needs ../../slides/tikz-styles.tex in the host preamble.
+
+\begin{frame}[fragile]{Activity 3a: add a storage place}
+  \begin{columns}[T]
+  \column{0.6\textwidth}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cd ~/annex-practice
+git annex numcopies 2
+mkdir ~/annex-backup
+git annex initremote lab-backup \
+    type=directory directory=$HOME/annex-backup \
+    encryption=none
+git annex copy raw --to lab-backup
+git annex whereis raw/sample2_R1.fastq
+git annex list
+\end{lstlisting}
+  \column{0.38\textwidth}
+  \resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small]
+    \node[bx] (w) at (0,0) {workstation};
+    \node[bx] (l) at (3.6,1.1) {laptop};
+    \node[bx,fill=smk!30] (b) at (3.6,-1.1) {lab-backup};
+    \draw[ar] (w)--(l); \draw[ar] (w)--node[below,lab]{\texttt{copy}}(b);
+  \end{tikzpicture}}
+
+  \medskip
+  \small A \textbf{special remote} holds file \emph{content}, not Git history. Here it is a folder; it could be a server or S3.
+  \end{columns}
+  \medskip
+  \small \textbf{Expected:} \texttt{whereis} shows \textbf{3 copies}.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 3b: free space, bring it back}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git annex drop raw/sample2_R1.fastq    # allowed with numcopies 2?
+git annex get raw/sample2_R1.fastq
+git annex sync --content               # history AND content
+git annex list
+\end{lstlisting}
+  \small \textbf{Predict first:} two other copies exist, on the laptop and in \texttt{lab-backup}.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 3c: the corruption drill (practice data only)}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git annex fsck                          # all ok
+f=$(readlink -f raw/sample3_R1.fastq)   # the real file
+chmod u+w "$f" "$(dirname "$f")"
+echo "CORRUPTION" >> "$f"               # damage it
+git annex fsck raw/sample3_R1.fastq     # read the output
+ls .git/annex/bad
+git annex whereis raw/sample3_R1.fastq
+git annex get raw/sample3_R1.fastq
+git annex fsck raw/sample3_R1.fastq
+git annex fsck --from lab-backup        # check the backup too
+\end{lstlisting}
+  \small \textbf{Expected:} \texttt{Bad file size}, the file is moved to \texttt{bad/}, and \texttt{get} restores a good copy.
+\end{frame}

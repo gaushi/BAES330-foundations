@@ -80,7 +80,7 @@
 
 \begin{frame}[fragile]{Create, save, status}
 \begin{lstlisting}[language=bash]
-datalad create rnaseq        # git init + git annex init + dataset ID
+datalad create dnaseq        # git init + git annex init + dataset ID
                              # + one commit: "[DATALAD] new dataset"
 datalad status               # like git status
 datalad save -m "Add raw FASTQ and README"   # add + annex add + commit
@@ -183,7 +183,7 @@ datalad rerun --onto <that>^ --branch check <that>
 \begin{frame}[fragile]{Clone, get, drop}
   \cmd{datalad clone} = \cmd{git clone} + \cmd{git annex init}. You get every file \emph{name}, every commit and every run record, but \textbf{no annexed content}.
 \begin{lstlisting}[language=bash]
-datalad clone rnaseq laptop        # cheap: broken symlinks, tiny .git
+datalad clone dnaseq laptop        # cheap: broken symlinks, tiny .git
 datalad get raw/sample1_R1.fastq   # fetch content (files or directories)
 datalad drop raw/sample2_R1.fastq  # OK only if a copy verifiably exists elsewhere
 datalad siblings                   # other copies this dataset knows about
@@ -252,7 +252,7 @@ datalad download-url -m "msg" -O ref/genome.fa.gz <URL>   # records the URL as a
     \node[box] (top) at (0,0) {\textbf{ecoli-}\\\textbf{analysis/}\\superdataset};
     \node[box,anchor=west] (code) at (1.5,1.5) {code/ (Git)};
     \node[sub,anchor=west] (ref) at (1.5,0.5) {inputs/ref @ 3f9c\ldots};
-    \node[sub,anchor=west] (rna) at (1.5,-0.5) {inputs/rnaseq @ 8a12\ldots};
+    \node[sub,anchor=west] (rna) at (1.5,-0.5) {inputs/dnaseq @ 8a12\ldots};
     \node[box,anchor=west] (res) at (1.5,-1.5) {results/ (datalad run)};
     \foreach \n in {code,ref,rna,res} \draw[ar] (top.east) -- (\n.west);
     \node[font=\scriptsize,below=2mm of res.south west,anchor=north west] {gray = pinned subdatasets};
@@ -326,7 +326,7 @@ datalad rerun --branch=verify --since=  # replay ALL runs on a new branch ...
 git diff main..verify --stat            # ... empty diff = reproduced exactly
 datalad rerun --script - --since=       # all commands as a shell script (methods!)
 
-datalad run -m "RNA-seq pipeline v1.2" \
+datalad run -m "DNA-seq pipeline v1.2" \
     -i 'inputs/raw/*.fastq.gz' -i inputs/ref \
     -o results/ \
     "snakemake --cores 8"

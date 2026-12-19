@@ -21,7 +21,7 @@ ecoli-analysis/                 ← superdataset (your analysis)
 ├── code/                       ← your scripts (Git)
 ├── inputs/
 │   ├── ref/        ──────────▶ ecoli-ref dataset   @ commit 3f9c…   (pinned!)
-│   └── rnaseq/     ──────────▶ rnaseq dataset      @ commit 8a12…   (pinned!)
+│   └── dnaseq/     ──────────▶ dnaseq dataset      @ commit 8a12…   (pinned!)
 └── results/                    ← outputs of datalad run (annex/Git)
 ```
 
@@ -78,7 +78,7 @@ git log --oneline
 
 ```bash
 datalad clone -d . ../ecoli-ref inputs/ref
-datalad clone -d . ../rnaseq    inputs/rnaseq
+datalad clone -d . ../dnaseq    inputs/dnaseq
 
 datalad subdatasets
 cat .gitmodules                   # Git submodules, with DataLad IDs
@@ -153,13 +153,13 @@ That last commit is the **record that the analysis moved to a new reference vers
 
 ### On your own
 
-1. Use `datalad run` to count reads across `inputs/rnaseq/raw/*.fastq` from inside
-   `ecoli-analysis` (re-use `inputs/rnaseq/code/count_reads.sh`!). Look at the run record.
+1. Use `datalad run` to count reads across `inputs/dnaseq/raw/*.fastq` from inside
+   `ecoli-analysis` (re-use `inputs/dnaseq/code/count_reads.sh`!). Look at the run record.
 2. Create an empty subdataset for results that will be large:
    `datalad create -d . results/alignments`. What appears in `git log`?
 3. Run `datalad status -r` and `datalad save -r -m "..."` after editing a file inside
-   `inputs/rnaseq`. How many commits are made, and where? *(Rule 2 of YODA says inputs
-   shouldn't be modified — undo afterwards with `git -C inputs/rnaseq reset --hard HEAD~1`
+   `inputs/dnaseq`. How many commits are made, and where? *(Rule 2 of YODA says inputs
+   shouldn't be modified — undo afterwards with `git -C inputs/dnaseq reset --hard HEAD~1`
    and `datalad save`.)*
 4. Sketch the dataset tree for one of **your** projects: which subdatasets (references,
    raw runs, indices), and where should results go?

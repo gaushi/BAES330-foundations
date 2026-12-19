@@ -12,7 +12,7 @@ changes with a single command.
 ## 1. A dataset is a Git repo with an annex — plus an ID
 
 ```bash
-datalad create rnaseq
+datalad create dnaseq
 ```
 does, roughly:
 
@@ -70,8 +70,8 @@ For genomics use a **size rule** instead:
 
 ```bash
 mkdir ~/datalad-course && cd ~/datalad-course
-datalad create rnaseq
-cd rnaseq
+datalad create dnaseq
+cd dnaseq
 ls -a                               # .datalad .git .gitattributes
 cat .datalad/config                 # the dataset ID
 git log --oneline                   # one commit already
@@ -98,7 +98,7 @@ for i in (1, 2, 3):
             seq = "".join(random.choice("ACGT") for _ in range(100))
             f.write(f"@read{r}\n{seq}\n+\n{'I' * 100}\n")
 EOF
-echo "# RNA-seq practice dataset" > README.md
+echo "# DNA-seq practice dataset" > README.md
 ls -lh raw                          # three ~3 MB FASTQ files
 
 datalad status                      # untracked: raw, README.md
@@ -136,7 +136,7 @@ git log --oneline -3
 ```bash
 cd ~/datalad-course
 datalad create -c text2git trap-demo
-cp rnaseq/raw/sample2_R1.fastq trap-demo/
+cp dnaseq/raw/sample2_R1.fastq trap-demo/
 cd trap-demo
 datalad save -m "Add a FASTQ"
 ls -l                               # a regular file, NOT a symlink!
@@ -151,11 +151,11 @@ chmod -R u+w trap-demo && rm -rf trap-demo  # throw it away (some files are read
 
 ### On your own
 
-1. In `rnaseq`, create `code/README.md` and a small `samples.tsv` (sample, condition).
+1. In `dnaseq`, create `code/README.md` and a small `samples.tsv` (sample, condition).
    `datalad save` them. Are they in Git or annex? How can you tell?
 2. Make a 200 kB text file (`yes ACGT | head -c 200000 > big.txt`) and save it. Annexed?
    Why? Then remove it with `git rm big.txt && datalad save -m "remove"`.
-3. Run `git annex info --fast` inside `rnaseq`. Which annex name did DataLad give this copy?
+3. Run `git annex info --fast` inside `dnaseq`. Which annex name did DataLad give this copy?
 4. Look at `git log -p .gitattributes`. Why is it valuable that this rule is *committed*?
 5. DataLad (like `git init`) creates **no `.gitignore`**. Add one for tool clutter that
    should never be saved — e.g. `.snakemake/`, `work/` (Nextflow), `*.tmp` — and

@@ -34,7 +34,7 @@ ria-store/
 ├── alias/ecoli-analysis → ../e27/d3902-…     ← human-friendly name
 ├── e27/d3902-7153-…/                          ← ecoli-analysis  (by dataset ID)
 ├── b3f/daa42-e399-…/                          ← its subdataset ecoli-ref
-└── cd1/e3946-ce3f-…/                          ← its subdataset rnaseq
+└── cd1/e3946-ce3f-…/                          ← its subdataset dnaseq
 ```
 
 - Needs **no server software** — just a filesystem, locally (`ria+file://`) or over SSH

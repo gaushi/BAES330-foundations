@@ -63,7 +63,7 @@ datalad run --dry-run basic "…"         # show what run would do
 DataLad records *one* command; the workflow manager handles the DAG. Combine them:
 
 ```bash
-datalad run -m "RNA-seq pipeline v1.2" \
+datalad run -m "DNA-seq pipeline v1.2" \
     -i 'inputs/raw/*.fastq.gz' -i inputs/ref \
     -o results/ \
     "snakemake --cores 8"

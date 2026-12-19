@@ -67,16 +67,17 @@ S3 bucket, etc.
 
 ```bash
 cd ~/annex-practice
+git annex numcopies 2                    # Lesson 2 "On your own" set it to 1
 mkdir ~/annex-backup
 git annex initremote lab-backup type=directory directory=$HOME/annex-backup encryption=none
-git annex info lab-backup | head
+git annex info lab-backup
 git annex whereis raw/sample1_R1.fastq   # does it know about lab-backup yet? (no)
 ```
 
 ### Part B — Copy data to it
 
 ```bash
-git annex copy raw results ref --to lab-backup   # (results/ref may be empty — that's fine)
+git annex copy raw --to lab-backup
 git annex whereis raw/sample2_R1.fastq           # now 3 places
 git annex list
 ls ~/annex-backup | head                         # content stored under hashed names
