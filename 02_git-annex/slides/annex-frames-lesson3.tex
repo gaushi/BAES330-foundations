@@ -62,17 +62,34 @@ git annex list
 \end{frame}
 
 \begin{frame}[fragile]{Activity 3c: the corruption drill (practice data only)}
+\begin{columns}[T]
+  \column{0.6\textwidth}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 git annex fsck                          # all ok
-f=$(readlink -f raw/sample3_R1.fastq)   # the real file
+f=$(readlink -f raw/sample3_R1.fastq)   # real file
 chmod u+w "$f" "$(dirname "$f")"
 echo "CORRUPTION" >> "$f"               # damage it
-git annex fsck raw/sample3_R1.fastq     # read the output
+git annex fsck raw/sample3_R1.fastq     # read it
 ls .git/annex/bad
 git annex whereis raw/sample3_R1.fastq
 git annex get raw/sample3_R1.fastq
 git annex fsck raw/sample3_R1.fastq
-git annex fsck --from lab-backup        # check the backup too
+git annex fsck --from lab-backup        # backup too
 \end{lstlisting}
+  \column{0.38\textwidth}
+  \footnotesize \texttt{fsck} = \textbf{f}ile \textbf{s}ystem \textbf{c}heck
+  \medskip
+
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.5\linewidth}@{}}
+    \toprule
+    Command & Checks \\
+    \midrule
+    \texttt{fsck} & a disk's filesystem \\
+    \texttt{git fsck} & Git's commits, trees and blobs \\
+    \texttt{git annex fsck} & annexed contents: size, checksum, number of copies \\
+    \bottomrule
+  \end{tabular}
+  \end{columns}
   \small \textbf{Expected:} \texttt{Bad file size}, the file is moved to \texttt{bad/}, and \texttt{get} restores a good copy.
 \end{frame}
