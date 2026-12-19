@@ -95,6 +95,7 @@ git annex whereis raw/sample1_R1.fastq
 git annex info
 cat raw/sample1_R1.fastq | head -4    # you can still read it as usual
 du -sh .git                           # how big is .git? (the content lives in .git/annex)
+du -sh raw/                           # only symlinks: how big?
 git show --stat HEAD                  # what did the commit actually record?
 git show HEAD:raw/sample1_R1.fastq    # the content Git stores: just a link path
 ```

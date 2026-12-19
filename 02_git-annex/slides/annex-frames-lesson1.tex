@@ -54,13 +54,14 @@ git annex whereis raw/sample1_R1.fastq
 git annex info
 head -4 raw/sample1_R1.fastq   # still readable
 du -sh .git          # content lives in .git/annex
+du -sh raw/                           # only symlinks: how big?
 git show --stat HEAD
 git show HEAD:raw/sample1_R1.fastq
 \end{lstlisting}
   \column{0.38\textwidth}
     \small \textbf{Expected:}\\[1mm]
     \texttt{whereis}: \textbf{1 copy}, \texttt{workstation [here]}\\[1mm]
-    \texttt{du}: about 10 MB\\[1mm]
+    \texttt{du}: \texttt{.git} about 10 MB, \texttt{raw/} only a few KB\\[1mm]
     \texttt{git show HEAD:\ldots}: only a link path, not data
   \end{columns}
   \medskip
