@@ -56,9 +56,9 @@ git annex dropunused N            # delete them
 
 ## Metadata & references (Lesson 4)
 ```bash
-git annex metadata -s tissue=liver <file>
-git annex find --metadata tissue=liver
-git annex get --metadata tissue=liver
+git annex metadata -s population=north <file>
+git annex find --metadata population=north
+git annex get --metadata population=north
 git annex addurl --relaxed --file ref/genome.fa.gz <URL>   # record, don't download
 git annex addurl --file ref/genome.fa.gz <URL>             # download + record
 ```

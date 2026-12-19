@@ -93,7 +93,7 @@ git-annex keeps **Git for the small stuff** and adds a layer that tracks big fil
 | **Detect corruption & verify transfers** | Every file has a checksum. `git annex fsck` re-verifies your data — bit rot, interrupted copies, and bad drives are caught. |
 | **Reproducibility** | A Git commit pins the exact *checksum* of every input and output. Check out an old commit → get the exact old data. |
 | **Public reference data** | `git annex addurl` records "this file is at this URL" with its checksum — fetch genomes on demand, nothing duplicated. |
-| **Sample metadata** | Attach key-value metadata (`tissue=liver`, `condition=control`) to files and query it. |
+| **Sample metadata** | Attach key-value metadata (`population=north`, `collected=2025`) to files and query it. |
 | **Any storage, no central server** | Special remotes for S3, Glacier, rsync/SSH, WebDAV, plain directories, and more — with optional **encryption**. |
 | **Works offline & is decentralized** | It's just Git. Any repo can sync with any other. |
 

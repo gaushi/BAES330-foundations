@@ -40,8 +40,8 @@ Check out commit 1 and `git annex get` → you get the **old data back**, byte f
 Attach key-value labels to any annexed file, then query by them:
 
 ```bash
-git annex metadata -s tissue=liver -s condition=control raw/sample1_R1.fastq
-git annex find --metadata tissue=liver
+git annex metadata -s population=north -s collected=2025 raw/sample1_R1.fastq
+git annex find --metadata population=north
 ```
 Metadata is stored in the `git-annex` branch, so it travels with the repo.
 
@@ -54,8 +54,10 @@ git annex addurl --file ref/genome.fa.gz <URL>          # download + checksum + 
 git annex addurl --relaxed --file ref/genome.fa.gz <URL> # record the URL only; no download
 git annex get ref/genome.fa.gz                           # fetch it later, on demand
 ```
-annex remembers the URL as a source (`web`), so any clone can `get` it — and it verifies
-the checksum if known.
+annex remembers the URL as a source (`web`), so any clone can `get` it. Plain `addurl`
+records a checksum, so later downloads are verified. `--relaxed` records **no checksum**:
+annex cannot tell if the file at that URL has changed. After downloading,
+`git annex migrate <file>` (then `git commit`) gives it one.
 
 ## 5. A good project layout
 
@@ -128,15 +130,16 @@ Then restore with `git checkout HEAD -- results/aligned.bam`.
 ### Part D — Metadata
 
 ```bash
-git annex metadata -s tissue=liver -s condition=control raw/sample1_R1.fastq
-git annex metadata -s tissue=brain  -s condition=treated raw/sample2_R1.fastq
-git annex metadata -s tissue=liver  -s condition=treated raw/sample3_R1.fastq
+git annex metadata -s population=north -s collected=2025 raw/sample1_R1.fastq
+git annex metadata -s population=south -s collected=2026 raw/sample2_R1.fastq
+git annex metadata -s population=north -s collected=2026 raw/sample3_R1.fastq
 
 git annex metadata raw/sample1_R1.fastq         # list one file's labels
-git annex find --metadata tissue=liver          # which files are liver?
-git annex find --metadata condition=treated
+git annex find --metadata population=north      # which files are from the north?
+git annex find --metadata collected=2026
 git annex find --largerthan 2MB                 # query by size too
-git annex get --metadata tissue=liver           # fetch only the liver samples!
+git annex get --metadata population=north       # fetch only the northern samples
+                                                # (nothing to do: this copy has them all)
 ```
 
 ### Part E — Reference data by URL
@@ -180,21 +183,28 @@ or the files must be registered by URL. GitHub does **not** host the content.
 Annex makes its object files read-only, so you must unlock permissions first:
 
 ```bash
-chmod -R u+w ~/annex-practice ~/annex-laptop ~/annex-backup
-rm -rf ~/annex-practice ~/annex-laptop ~/annex-backup
+chmod -R u+w ~/annex-practice ~/annex-laptop ~/annex-backup ~/annex-fresh
+rm -rf ~/annex-practice ~/annex-laptop ~/annex-backup ~/annex-fresh
 ```
 *(Or inside a repo: `git annex uninit` removes annex bookkeeping and turns the files into
 ordinary files again.)*
 
 ### On your own
 
-1. Add a `sample_sheet.tsv` (sample, tissue, condition) to plain Git. Then label each FASTQ
+1. Add a `sample_sheet.tsv` (sample, population, collected) to plain Git. Then label each FASTQ
    via a shell loop using `git annex metadata -s`. Verify with `git annex find --metadata`.
-2. On the **laptop**, clone fresh, `git annex sync --no-content`, then `git annex get --metadata
-   tissue=liver`. Does it fetch only the liver samples? Use `git annex list` to check.
+2. Make a third, empty copy and fetch only part of the data into it. Does it get only the
+   northern samples?
+   ```bash
+   git clone ~/annex-practice ~/annex-fresh && cd ~/annex-fresh
+   git annex init "fresh"
+   git annex get --metadata population=north
+   git annex list
+   cd ~/annex-practice
+   ```
 3. Re-run Part C twice more. Run `git annex unused` — what does it list, and what would
-   `git annex dropunused` do to your ability to go back in time? (Don't run `dropunused`
-   on data you care about.)
+   `git annex dropunused 1` say? What would forcing it do to your ability to go back in time?
+   (Don't use `--force` on data you care about.)
 4. Sketch the layout of one of **your own** projects: which files go in plain Git, which
    in annex, and which storage remotes would hold the content?
 
@@ -218,12 +228,14 @@ ordinary files again.)*
 2. The old content still exists under its old key (as long as some repository holds it) and
    the earlier commit still points to it; you can check out that commit and `get` the file.
    `git annex unused` lists keys that the *current* files no longer use (old versions);
-   `dropunused` deletes that content for good — after which old commits can no longer
-   fetch it (unless another repository still has a copy). Use it to reclaim space only
+   `dropunused` deletes that content. It refuses if it cannot verify enough other copies;
+   `--force` deletes it anyway, after which old commits can no longer fetch it (unless
+   another repository still has a copy). Use it to reclaim space only
    when you're sure you won't need those versions.
-3. Plain `addurl` **downloads** the file and records its checksum + URL. `--relaxed` only
-   records the URL (and size/checksum is filled in when someone actually downloads) —
-   perfect for huge references you may never fetch.
+3. Plain `addurl` **downloads** the file and records its checksum + URL. `--relaxed` records
+   only the URL: nothing is downloaded, and no size or checksum is recorded, even after a
+   later `get`. It suits huge references you may never fetch, but the content is not
+   verified.
 4. **Plain Git:** code, pipelines, configs, sample sheets, small result tables.
    **Annex:** FASTQ, BAM/CRAM, VCF, indices, large matrices, images, references.
 5. GitHub only holds the symlinks and metadata, not the content. The data must be reachable

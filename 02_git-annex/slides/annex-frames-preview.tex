@@ -140,9 +140,9 @@ git commit -m "Re-run alignment with new parameters"
 
 \begin{frame}[fragile]{Metadata and reference data by URL}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
-git annex metadata -s tissue=liver -s condition=control raw/sample1_R1.fastq
-git annex find --metadata tissue=liver
-git annex get --metadata tissue=liver     # fetch only the liver samples
+git annex metadata -s population=north -s collected=2025 raw/sample1_R1.fastq
+git annex find --metadata population=north
+git annex get --metadata population=north # fetch only the northern samples
 
 git annex addurl --relaxed --file ref/genome.fa.gz <URL>  # record URL only
 git annex get ref/genome.fa.gz            # fetch later, on demand
