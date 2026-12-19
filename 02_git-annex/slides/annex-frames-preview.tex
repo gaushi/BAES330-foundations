@@ -56,7 +56,7 @@ git annex numcopies 2   # keep at least 2
   \end{tikzpicture}
 
 \begin{lstlisting}[language=bash]
-git annex sync              # metadata only
+git annex sync --no-content # metadata only
 git annex sync --content    # ...and transfer content too
 git annex move raw/x.fastq --to <remote>
 \end{lstlisting}

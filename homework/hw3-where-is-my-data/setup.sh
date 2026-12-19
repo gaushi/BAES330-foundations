@@ -19,7 +19,7 @@ cd laptop
 git remote add server ../server; git remote add usb ../usb
 git annex copy -q --to server reads/A_sample1.fastq reads/D_sample4.fastq
 git annex copy -q --to usb reads/A_sample1.fastq reads/B_sample2.fastq
-git annex sync -q >/dev/null 2>&1 || true
+git annex sync --no-content -q >/dev/null 2>&1 || true
 git annex drop -q --force reads/B_sample2.fastq 2>/dev/null || git annex drop -q reads/B_sample2.fastq
 # corrupt the server copy of D
 k=$(git annex lookupkey reads/D_sample4.fastq)

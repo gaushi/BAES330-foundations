@@ -169,7 +169,7 @@ git log --oneline --stat | head -20
 *(Read, don't run — unless you want to.)* To share the project's *Git* side via GitHub:
 ```bash
 git remote add origin git@github.com:<you>/annex-practice.git
-git annex sync                          # pushes main, synced/*, and the git-annex branch
+git annex sync --no-content             # pushes main, synced/*, and the git-annex branch
 ```
 Collaborators can clone and see all the symlinks and metadata. To let them `get` the
 **data**, they need access to *storage* — a special remote (S3, a server, a shared folder),
@@ -190,7 +190,7 @@ ordinary files again.)*
 
 1. Add a `sample_sheet.tsv` (sample, tissue, condition) to plain Git. Then label each FASTQ
    via a shell loop using `git annex metadata -s`. Verify with `git annex find --metadata`.
-2. On the **laptop**, clone fresh, `git annex sync`, then `git annex get --metadata
+2. On the **laptop**, clone fresh, `git annex sync --no-content`, then `git annex get --metadata
    tissue=liver`. Does it fetch only the liver samples? Use `git annex list` to check.
 3. Re-run Part C twice more. Run `git annex unused` — what does it list, and what would
    `git annex dropunused` do to your ability to go back in time? (Don't run `dropunused`

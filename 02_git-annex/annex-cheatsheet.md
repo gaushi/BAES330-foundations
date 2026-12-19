@@ -24,7 +24,7 @@ git annex drop <path>             # free local space (safe: checks numcopies)
 git annex copy <path> --to <remote>
 git annex copy <path> --from <remote>
 git annex move <path> --to <remote>
-git annex sync                    # exchange Git + annex metadata
+git annex sync --no-content       # exchange Git + annex metadata
 git annex sync --content          # ...and transfer content
 git annex numcopies 2             # always keep ≥2 copies
 ```
@@ -34,7 +34,7 @@ git annex numcopies 2             # always keep ≥2 copies
 git annex initremote lab-backup type=directory directory=/path encryption=none
 git annex initremote s3 type=S3 encryption=hybrid keyid=KEY bucket=NAME
 git annex enableremote lab-backup        # on another clone
-git remote add cluster user@host:/path   # SSH repo; then: git annex sync
+git remote add cluster user@host:/path   # SSH repo; then: git annex sync --no-content
 ```
 
 ## Integrity (Lesson 3)
