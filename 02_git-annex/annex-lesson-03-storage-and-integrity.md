@@ -120,6 +120,15 @@ git annex get raw/sample3_R1.fastq      # re-fetch a good copy from another repo
 git annex fsck raw/sample3_R1.fastq     # healthy again
 ```
 
+**What happens to the damaged copy?** `git annex get` doesn't touch it. It stays in
+`.git/annex/bad/`, set aside in case you can salvage something from it, and it is not
+deleted for you. Once `fsck` says the fresh copy is ok, you can remove it:
+
+```bash
+ls .git/annex/bad                       # check what you are about to delete
+rm .git/annex/bad/SHA256E-*
+```
+
 ### Part F — Verify a remote too
 
 ```bash
