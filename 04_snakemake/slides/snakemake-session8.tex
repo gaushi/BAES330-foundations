@@ -86,12 +86,18 @@
 
 \input{sm-frames-demo-dataset.tex}
 
-\begin{frame}{At home}
+\begin{frame}[fragile]{At home}
   \begin{itemize}
     \item Homework HW5, ``Why did it re-run?'' (posted by your instructor).
     \item Finish the On your own tasks of Snakemake Lessons 2 and 3.
-    \item Read Snakemake Lesson 4 (environments and provenance). It needs a recent conda: check your machine.
-    \item The graded DataLad mini-task is due Tue Feb 16.
+    \item Read Snakemake Lesson 4, and \textbf{upgrade conda first} (once, about 6 minutes; start it and leave it):
+  \end{itemize}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+conda install -n datalad -c conda-forge "conda>=24.7.1"
+conda activate datalad && conda --version        # 24.7.1 or newer
+\end{lstlisting}
+  \begin{itemize}
+    \item Next Tuesday (Feb 16): Snakemake software environments, and the graded DataLad mini-task is due.
     \item Keep \texttt{\textasciitilde/snakemake-practice}: it is now a DataLad dataset.
   \end{itemize}
   \medskip
