@@ -184,15 +184,19 @@ ls -l raw/sample1_R1.fastq                # a symlink again
 \begin{frame}[fragile]{Activity 5d: the text2git trap}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 cd ~/datalad-course
+# -c NAME = after creating the dataset, run a ready-made setup recipe
+#   ("procedure") called cfg_NAME. text2git writes one rule to .gitattributes:
+#   text files -> plain Git, binary files -> annex (decided by file TYPE, not size)
 datalad create -c text2git trap-demo
 cp dnaseq/raw/sample2_R1.fastq trap-demo/
 cd trap-demo
 datalad save -m "Add a FASTQ"
-ls -l ; du -sh .git
+ls -l ; du -sh .git                 # regular file; .git grew by the whole FASTQ
+cat .gitattributes                  # the rule: only binary files are annexed
 cd ~/datalad-course
 chmod -R u+w trap-demo && rm -rf trap-demo
 \end{lstlisting}
-  \small \textbf{Expected:} a regular file, \emph{in Git}. FASTQ is text, and this rule sorts by type, not by size.
+  \small \textbf{Expected:} a regular file, \emph{in Git}. FASTQ is text, so \cmd{text2git} keeps it out of the annex.
 \end{frame}
 
 \begin{frame}{At home}
