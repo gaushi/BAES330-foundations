@@ -92,13 +92,15 @@ git show HEAD -- results/all_counts.tsv
 \begin{frame}[fragile]{Activity 6e: reproduce an \emph{old} result exactly}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 start=$(git branch --show-current)
-git log --oneline --grep "all samples"       # take the OLDER one
-datalad rerun --onto <that>^ --branch check <that>
+git log --oneline --grep "all samples"       # two run commits: note both
+that=$(git log --format=%h --grep "all samples" | tail -1)   # the OLDER one
+echo $that                                   # a short commit hash
+datalad rerun --onto ${that}^ --branch check $that
 cat code/count_reads.sh                      # the old script is back
-git diff <that> check --stat                 # empty = reproduced exactly
+git diff $that check --stat                  # empty = reproduced exactly
 git switch "$start" && git branch -D check
 \end{lstlisting}
-  \small \cmd{rerun} alone uses the \emph{current} files. \cmd{--onto <that>\^{}} starts from the commit's parent, so the old code and inputs are used; \cmd{--branch check} leaves your own branch alone.
+  \small \cmd{\$that} is the \textbf{commit hash} of the older ``all samples'' run. \cmd{\$that\^{}} means \emph{its parent}: the state just before that run, so the old script is used. \cmd{--onto} says where to replay, \cmd{--branch check} keeps your own branch untouched.
 \end{frame}
 
 \begin{frame}[fragile]{Activity 6f: why the dataset must be clean}

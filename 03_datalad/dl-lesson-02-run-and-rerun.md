@@ -155,13 +155,16 @@ replay it on top of the commit **before** it, on a separate branch:
 
 ```bash
 start=$(git branch --show-current)           # your branch: main or master
-git log --oneline --grep "all samples"       # take the OLDER of the two run commits
-datalad rerun --onto <that>^ --branch check <that>
+git log --oneline --grep "all samples"       # two run commits: note both
+that=$(git log --format=%h --grep "all samples" | tail -1)   # the OLDER one (a short commit hash)
+echo $that
+datalad rerun --onto ${that}^ --branch check $that
 cat code/count_reads.sh                      # the old script version is checked out
-git diff <that> check --stat                 # empty → reproduced exactly
+git diff $that check --stat                  # empty → reproduced exactly
 git switch "$start" && git branch -D check
 ```
-> `--onto <commit>^` starts from the commit's parent (old code, old inputs);
+> `$that` is the commit hash of the older run. `--onto ${that}^` starts from its parent
+> (old code, old inputs);
 > `--branch check` keeps your own branch untouched. Lesson 6 replays *all* runs this way.
 
 ### Part G — Why the dataset must be clean
