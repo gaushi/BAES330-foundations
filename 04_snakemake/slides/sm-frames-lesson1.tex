@@ -57,23 +57,41 @@ snakemake --cores 1                 # what does it say now?
 \end{lstlisting}
 \end{frame}
 
-\begin{frame}[fragile]{Demo: the same kind of rule, recorded by DataLad}
+\begin{frame}[fragile]{Demo, step 1: a workflow with two rules, in a dataset}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 cd ~/datalad-course/dnaseq             # a DataLad dataset, NOT ~/snakemake-practice
 cat > Snakefile <<'EOT'
+rule all:
+    input: "results/sample1.count.txt", "results/sample1.first_read.fastq"
 rule count:
     input:  "raw/sample1_R1.fastq"
     output: "results/sample1.count.txt"
     shell:  "echo $(( $(wc -l < {input}) / 4 )) > {output}"
+rule first_read:
+    input:  "raw/sample1_R1.fastq"
+    output: "results/sample1.first_read.fastq"
+    shell:  "head -n 4 {input} > {output}"
 EOT
 echo ".snakemake/" > .gitignore       # keep Snakemake's bookkeeping out of Git
 datalad save -m "Add Snakefile" Snakefile .gitignore
-datalad run -m "Run the workflow" -i raw/sample1_R1.fastq \
-    -o results/sample1.count.txt "snakemake --cores 1"
-git log -1                            # the record: command, inputs, outputs
 \end{lstlisting}
-  \small Save the \cmd{Snakefile} and \cmd{.gitignore} \emph{first}: the dataset must be clean.\\
-  \textbf{Existing folder}, e.g. \cmd{\textasciitilde/snakemake-practice}? Run \cmd{datalad create --force .} there first, add the Lesson 1 size rule to \cmd{.gitattributes}, then \cmd{datalad save}.
+  \small Save the \cmd{Snakefile} and \cmd{.gitignore} \emph{first}: the dataset must be clean.
+\end{frame}
+
+\begin{frame}[fragile]{Demo, step 2: run it with DataLad}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+datalad run -m "Run the workflow" -i raw/ -o results/ "snakemake --cores 1"
+git log -1                             # the record: command, inputs, outputs
+ls results
+datalad rerun                          # replay it: identical, so nothing new to save
+\end{lstlisting}
+  \small \textbf{Why \cmd{-i} and \cmd{-o} again?} DataLad does not read the \cmd{Snakefile}. \cmd{-i} makes it \cmd{get} the inputs first; \cmd{-o} makes it unlock the outputs and records them.\\
+  \smallskip
+  \textbf{Use directories}, \cmd{-i raw/ -o results/}: in a bigger workflow you do not list every file, and Snakemake still decides what actually runs.\\
+  \smallskip
+  In a fresh clone, \cmd{datalad rerun} fetches \cmd{raw/} and rebuilds the results.\\
+  \smallskip
+  \textbf{Existing folder}, e.g. \cmd{\textasciitilde/snakemake-practice}? \cmd{datalad create --force .} first, add the Lesson 1 size rule, then \cmd{datalad save}.
 \end{frame}
 
 \begin{frame}[fragile]{Activity 8c: what makes it run again?}
