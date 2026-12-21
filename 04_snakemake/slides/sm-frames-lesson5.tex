@@ -1,0 +1,257 @@
+% Snakemake Lesson 5 frames (session 10): layout, run and record, clone and reproduce, failures, cluster profile; Activities 12a-12e.
+
+\begin{frame}[fragile]{A project, not a folder of files}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{7.5pt}{9pt}\selectfont]
+my-project/
+  README.md
+  .gitignore
+  config/config.yaml
+  workflow/
+    Snakefile
+    rules/qc.smk
+    rules/report.smk
+    envs/   scripts/   report/
+  resources/
+  data/      <- annex
+  results/   <- annex (big)
+\end{lstlisting}
+\end{column}
+\begin{column}{0.46\textwidth}
+  \small
+  \begin{itemize}
+    \item Run \cmd{snakemake} from the \textbf{project root}: it finds \cmd{workflow/Snakefile}.
+    \item Paths in rules (\cmd{data/...}, \cmd{results/...}) are relative to the root.
+    \item Paths in \cmd{include:}, \cmd{script:}, \cmd{conda:} and report captions are relative to \textbf{the file they are written in}.
+    \item \cmd{include: "rules/qc.smk"} splits rules into files.
+  \end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Who keeps what}
+  \centering
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    & \textbf{Snakemake} & \textbf{DataLad} \\
+    \midrule
+    does & the DAG: which jobs run, in what order & wraps the \emph{whole} invocation \\
+    records & code, params, environment per output & command, inputs, outputs, in Git history \\
+    \bottomrule
+  \end{tabular}
+  \bigskip
+
+  \begin{tabular}{@{}ll@{}}
+    \textbf{Git} & workflow, config, README, small tables \\
+    \textbf{git-annex} & FASTQ, references, big results \\
+    \textbf{ignored} & \cmd{.snakemake/}, \cmd{logs/}, \cmd{report.html} \\
+  \end{tabular}
+  \bigskip
+
+  \small You saw the \cmd{datalad run} pair last time on a practice folder. Today it carries a whole project.
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 12a: the dataset and its data}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+datalad create -c text2git -c yoda ~/snakemake-project
+cd ~/snakemake-project
+mkdir -p workflow/rules workflow/envs workflow/report config data
+cp ~/snakemake-practice/data/sample{1,2,3}.fastq data/
+echo "Run with: datalad run -i data/ -o results/ 'snakemake --cores 2'" >> README.md
+echo '*.fastq annex.largefiles=anything' >> .gitattributes     # the text2git trap
+\end{lstlisting}
+  \small \cmd{text2git} keeps text files in Git, and FASTQ \emph{is} text. The \cmd{.gitattributes} line sends it to the annex anyway. \cmd{yoda} adds a README; we use the Snakemake-standard \cmd{workflow/} instead of its \cmd{code/} folder.
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 12a: config and Snakefile}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cat > config/config.yaml <<'EOT'
+samples: [sample1, sample2, sample3]
+min_length: 100
+EOT
+cat > workflow/Snakefile <<'EOT'
+configfile: "config/config.yaml"
+include: "rules/qc.smk"
+include: "rules/report.smk"
+rule all:
+    input: "results/summary.tsv"
+EOT
+\end{lstlisting}
+  \small The Snakefile now only says what to build and where the rules are. The rules follow on the next slides.
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 12a: the rule files}
+  \cmd{workflow/rules/qc.smk}:
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\fontsize{7pt}{8.4pt}\selectfont]
+rule filter_reads:
+    input:  "data/{sample}.fastq"
+    output: "results/filtered/{sample}.fastq"
+    params: min_len = config["min_length"]
+    log:    "logs/filter_reads/{sample}.log"
+    shell: """
+        awk -v min={params.min_len} '
+            NR % 4 == 1 {{ h = $0 }}  NR % 4 == 2 {{ s = $0 }}  NR % 4 == 3 {{ p = $0 }}
+            NR % 4 == 0 {{ if (length(s) >= min) {{ print h; print s; print p; print $0 }} }}
+        ' {input} > {output} 2> {log}
+        """
+rule count_reads:
+    input:  "results/filtered/{sample}.fastq"
+    output: "results/{sample}.read_count.txt"
+    shell:  "echo $(( $(wc -l < {input}) / 4 )) > {output}"
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 12a: the report rule, then check}
+  \cmd{workflow/rules/report.smk}:
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\fontsize{7pt}{8.4pt}\selectfont]
+rule summarize:
+    input:  expand("results/{sample}.read_count.txt", sample=config["samples"])
+    output: report("results/summary.tsv", caption="../report/summary.rst", category="Summary")
+    shell:  "for f in {input}; do echo -e \"$(basename $f .read_count.txt)\\t$(cat $f)\"; done > {output}"
+\end{lstlisting}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+echo "Reads kept per sample after length filtering." > workflow/report/summary.rst
+snakemake -n                      # from the project root: finds workflow/Snakefile
+snakemake --lint 2>&1 | head -20
+\end{lstlisting}
+  \small The caption path is \cmd{../report/...}: relative to \cmd{report.smk}, not to the root.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 12b: save, then run it recorded}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+printf '.snakemake/\nlogs/\nreport.html\n' > .gitignore
+datalad save -m "Add raw data" data .gitattributes
+datalad save -m "Add workflow, config and README"
+ls -l data                         # symlinks into .git/annex: annexed
+\end{lstlisting}
+  The run needs a \textbf{clean dataset}, so the workflow is saved first. Now the whole pipeline in one command:
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+datalad run -m "Run workflow (min_length=100)" -i data/ -o results/ "snakemake --cores 2"
+cat results/summary.tsv
+git log -1                         # the record: command, inputs, outputs
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Activity 12c: change, rerun, replay}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+sed -i 's/min_length: 100/min_length: 120/' config/config.yaml
+datalad save -m "Use min_length=120" config
+snakemake -n                       # the reason? (Params have changed...)
+datalad run -m "Re-run with min_length=120" -i data/ -o results/ "snakemake --cores 2"
+git tag -a v1.0 -m "Results with min_length=120"
+git log --oneline
+datalad rerun HEAD                 # replay the last run
+\end{lstlisting}
+  Look for \cmd{save (notneeded)}: the results are byte-identical, so there is nothing new to commit.
+\end{frame}
+
+\begin{frame}{What does a clone bring?}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[bx,minimum width=3.6cm,minimum height=2.0cm,text width=3.4cm] (o) at (-4.6,0) {\footnotesize\textbf{your dataset}\\[-1pt]\scriptsize code, config, full history\\ \scriptsize data and results content};
+    \node[bx,minimum width=3.6cm,minimum height=2.0cm,text width=3.4cm,fill=white] (c) at (3.2,0) {\footnotesize\textbf{the clone}\\[-1pt]\scriptsize code, config, full history\\ \scriptsize \textbf{symlinks only}, no content};
+    \draw[ar] (o)--node[above,font=\scriptsize]{\cmd{datalad clone}} (c);
+  \end{tikzpicture}
+  \par\medskip
+  \small \cmd{datalad get data} fetches the inputs. The small results (in Git) came along, so Snakemake thinks the work is \emph{done}.
+  \par\smallskip
+  \small To prove the workflow reproduces them, delete the results and recompute.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 12d: reproduce from a clone}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+datalad clone ~/snakemake-project ~/snakemake-clone
+cd ~/snakemake-clone
+ls -l data                       # broken symlinks: no input content yet
+snakemake -n                     # "Nothing to be done". Why?
+datalad get data                 # fetch the inputs
+rm -rf results
+snakemake --cores 2
+diff results/summary.tsv ~/snakemake-project/results/summary.tsv && echo REPRODUCED
+git restore results              # back to the committed versions
+cd ~ && chmod -R u+w snakemake-clone && rm -rf snakemake-clone
+\end{lstlisting}
+  \small \cmd{git log} in the clone shows \emph{how} each result was made: the \cmd{[DATALAD RUNCMD]} commits.
+\end{frame}
+
+\begin{frame}{A trap: \texttt{datalad rerun} in a fresh clone}
+  Replaying the last run in a new clone looks like the natural test. It is not.
+  \medskip
+  \begin{enumerate}
+    \item DataLad \textbf{deletes} the annexed outputs it recorded (\cmd{results/filtered/*}).
+    \item Snakemake sees the final tables already exist, so it rebuilds \textbf{nothing}.
+    \item The new commit \textbf{removes} three files.
+  \end{enumerate}
+  \medskip
+  \textbf{Use \cmd{datalad rerun} where the run was made} (Activity 12c). \textbf{To reproduce in a clone, delete \cmd{results/} and run Snakemake} (Activity 12d).
+\end{frame}
+
+\begin{frame}[fragile]{Activity 12e: when a job fails}
+  In \cmd{workflow/rules/qc.smk}, replace the \cmd{shell:} of \cmd{count\_reads}:
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\scriptsize]
+    shell:
+        """
+        if [ "{wildcards.sample}" = "sample2" ]; then echo "simulated failure" >&2; exit 1; fi
+        echo $(( $(wc -l < {input}) / 4 )) > {output}
+        """
+\end{lstlisting}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cd ~/snakemake-project
+rm -rf results
+snakemake --cores 1                 # stops at the first failure
+ls results results/filtered
+rm -rf results
+snakemake --cores 1 --keep-going    # sample1 and sample3 still complete
+ls results
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Activity 12e: repair and resume}
+  Restore the one-line command, then finish only what is missing:
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+snakemake --cores 2 --rerun-incomplete
+cat results/summary.tsv
+datalad status                      # modified (symlink)? why?
+git restore results                 # back to the committed versions
+\end{lstlisting}
+  \begin{tabular}{@{}ll@{}}
+    \cmd{--keep-going} & finish everything that can finish: one bad sample among 200 \\
+    \cmd{--rerun-incomplete} & redo jobs interrupted mid-write \\
+    \cmd{--printshellcmds} & show the commands, good for logs \\
+  \end{tabular}
+  \medskip
+
+  \small While debugging, call \cmd{snakemake} directly. Record the final, working run with \cmd{datalad run}. Homework 6 is this, on a broken project.
+\end{frame}
+
+\begin{frame}{The same Snakefile on a cluster}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[bx,minimum width=3.0cm,minimum height=1.3cm,text width=2.8cm] (sf) at (-5.0,0) {\footnotesize\textbf{Snakefile}\\[-1pt]\scriptsize unchanged};
+    \node[bx,fill=smk!25,minimum width=3.0cm,minimum height=1.3cm,text width=2.8cm] (p) at (-0.7,0) {\footnotesize\textbf{profile}\\[-1pt]\scriptsize executor, limits, defaults};
+    \node[gy,minimum width=3.2cm,minimum height=1.3cm,text width=3.0cm] (cl) at (4.2,0) {\footnotesize\textbf{SLURM jobs}\\[-1pt]\scriptsize \cmd{threads}, \cmd{resources} become the request};
+    \draw[ar] (sf)--(p); \draw[ar] (p)--(cl);
+  \end{tikzpicture}
+  \par\medskip
+  \small This is why the benchmarks of Lesson 3 matter: they tell you what to request. Run Snakemake itself on a login node; it submits the real work.
+\end{frame}
+
+\begin{frame}[fragile]{A SLURM profile (read it, do not run it yet)}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\fontsize{7pt}{8.2pt}\selectfont]
+# profiles/slurm/config.yaml
+executor: slurm
+jobs: 100                    # at most 100 jobs queued at once
+default-resources:
+  slurm_account: "my_lab"
+  slurm_partition: "standard"
+  mem_mb: 4000
+  runtime: 60                # minutes
+use-conda: true
+keep-going: true
+rerun-incomplete: true
+printshellcmds: true
+\end{lstlisting}
+  \small \cmd{snakemake --profile profiles/slurm} needs \cmd{pip install snakemake-executor-plugin-slurm}; without it Snakemake says \cmd{invalid choice: 'slurm'}. We run this on ISAAC in the HPC session, with limits.
+\end{frame}

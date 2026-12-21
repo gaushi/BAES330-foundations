@@ -1,0 +1,84 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{textcomp}
+\AtBeginDocument{\lstset{upquote=true}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{microtype}
+\DisableLigatures{encoding=*,family=tt*}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{smk}{HTML}{FF8200}
+\setbeamercolor{frametitle}{bg=smk,fg=white}
+\setbeamercolor{progress bar}{fg=smk}
+\newcommand{\labroot}{../../slides/}
+\input{../../slides/lab-footer.tex}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{black!5},
+  frame=single, rulecolor=\color{black!20},
+  breaklines=true, showstringspaces=false, columns=fullflexible
+}
+
+\newcommand{\cmd}[1]{\texttt{#1}}
+\input{../../slides/tikz-styles.tex}
+
+\title{From Practice to Project}
+\subtitle{BAES330 Foundations, Session 10}
+\author{Hands-on course}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Today}
+  \small
+  \begin{tabular}{@{}rl@{}}
+    \textbf{5 min} & Recap, and your \cmd{\textasciitilde/snakemake-practice} \\
+    \textbf{12 min} & \textbf{Snakemake Lesson 5:} a project layout inside a DataLad dataset \\
+    \textbf{10 min} & Run it recorded, change a parameter, replay \\
+    \textbf{12 min} & Reproduce from a clone, and a trap \\
+    \textbf{10 min} & When a job fails: \cmd{--keep-going} \\
+    \textbf{6 min} & The same workflow on a cluster: a profile \\
+    \textbf{15 min} & Questions \\
+  \end{tabular}
+  \medskip
+
+  Run \cmd{conda activate datalad} first. You need \cmd{data/sample1..3.fastq} in \cmd{\textasciitilde/snakemake-practice}.
+\end{frame}
+
+\begin{frame}{Recap: predict}
+  Last time you pinned the software a rule uses.
+  \medskip
+  \begin{itemize}
+    \item Edit \cmd{envs/seqtk.yaml}. What does Snakemake do, and why?
+    \item Which file do you share with a colleague: the recipe or the built environment?
+    \item A colleague clones your repository. What do they still need before they can run it?
+  \end{itemize}
+\end{frame}
+
+\input{sm-frames-lesson5.tex}
+
+\begin{frame}[fragile]{At home}
+  \begin{itemize}
+    \item \textbf{Homework HW6, ``Fail on purpose''} (posted by your instructor): a broken project, failing jobs and a cluster profile to review. We use it in the HPC session.
+    \item Finish the On your own tasks of Snakemake Lesson 5. Task 1, a SLURM profile for your cluster, is the one HW6 builds on.
+    \item Optional: HW5b, ``Pin the tool'' (2 bonus points).
+    \item Next Tuesday (Feb 23): FAIR and metadata. Read FAIR Lesson 1 first.
+  \end{itemize}
+  \medskip
+  \textbf{Exit ticket:} one thing I would still get wrong.
+\end{frame}
+
+\end{document}
