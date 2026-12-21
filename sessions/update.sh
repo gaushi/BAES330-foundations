@@ -13,4 +13,5 @@ cp ../03_datalad/slides/datalad-session7.pdf session7-recording-how-results-are-
 cp ../04_snakemake/slides/snakemake-session8.pdf session8-one-workflow-many-samples.pdf
 cp ../04_snakemake/slides/snakemake-session9.pdf session9-which-software-made-this.pdf
 cp ../04_snakemake/slides/snakemake-session10.pdf session10-from-practice-to-project.pdf
+cp ../05_fair/slides/fair-session11.pdf session11-fair-and-metadata.pdf
 echo "copied $(ls session*.pdf | wc -l) decks"

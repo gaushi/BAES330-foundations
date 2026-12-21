@@ -1,0 +1,428 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{textcomp}
+\AtBeginDocument{\lstset{upquote=true}}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{microtype}
+\DisableLigatures{encoding=*,family=tt*}
+\usepackage{graphicx}\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning}
+
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{smk}{HTML}{FF8200}
+\setbeamercolor{frametitle}{bg=smk,fg=white}
+\setbeamercolor{progress bar}{fg=smk}
+\newcommand{\labroot}{../../slides/}
+\input{../../slides/lab-footer.tex}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{black!5},
+  frame=single, rulecolor=\color{black!20},
+  breaklines=true, showstringspaces=false, columns=fullflexible
+}
+
+\newcommand{\tx}[1]{\texttt{#1}}
+
+
+\newcommand{\cmd}[1]{\texttt{#1}}
+\title{FAIR and Metadata}
+\subtitle{BAES330 Foundations, Session 11}
+\author{Hands-on course}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Today}
+  \small
+  \begin{tabular}{@{}rl@{}}
+    \textbf{5 min} & Recap, and what FAIR means \\
+    \textbf{8 min} & The 15 principles and persistent identifiers \\
+    \textbf{14 min} & \textbf{FAIR Lesson 1:} audit a messy sample sheet, write a data dictionary, validate \\
+    \textbf{8 min} & Checksums and the reference record \\
+    \textbf{3 min} & Controlled access: sort the data \\
+    \textbf{20 min} & \textbf{Core of FAIR Lesson 2:} license, \cmd{CITATION.cff}, the checker, the requirements block \\
+    \textbf{12 min} & Questions \\
+  \end{tabular}
+  \medskip
+
+  No bioinformatics software today: \cmd{python3}, \cmd{md5sum}, \cmd{curl} and small fake files.
+\end{frame}
+
+\begin{frame}{Recap: predict}
+  Last time you ran a whole project from a clone.
+  \medskip
+  \begin{itemize}
+    \item In a fresh clone, which files are present as real content, and which are only links?
+    \item Your workflow ran perfectly. A stranger finds the repository in two years. What questions can they \emph{not} answer from the code?
+    \item Which of these can you answer today: the reference build, the sample dates, the license?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{What FAIR is}
+  A postdoc leaves; a reviewer asks \emph{which reference build?} The answer is in \tx{final\_v3\_REAL} and one person's memory. The data exist; the \textbf{knowledge needed to use them} is gone.
+  \medskip
+  \centering\footnotesize
+  \begin{tabular}{@{}cll@{}}
+    \toprule
+    & Means & In one line\\
+    \midrule
+    \textbf{F} & Findable & persistent identifier, described richly enough to be discovered\\
+    \textbf{A} & Accessible & retrievable by that identifier via a standard protocol, \emph{with} authentication where needed\\
+    \textbf{I} & Interoperable & shared formats, vocabularies and references to other data\\
+    \textbf{R} & Reusable & clear license, provenance, community-standard documentation\\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{FAIR is not the same as open}
+  \centering
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    \textbf{FAIR} & well-described, identified, standard formats, clear conditions of reuse\\
+    \textbf{Open} & anyone may download it without restriction\\
+    \bottomrule
+  \end{tabular}
+  \bigskip
+
+  \raggedright
+  Human genomes can (and should) be FAIR \emph{and} access-controlled.\\
+  \medskip
+  \textbf{``As open as possible, as closed as necessary.''}
+  \bigskip
+
+  \textbf{FAIR is for machines first:} software, including AI agents, finds, parses and combines data \emph{without a human}.\\
+  \smallskip
+  \textbf{FAIR is a spectrum, not a certificate.} Scripts check presence and consistency, not meaning.
+\end{frame}
+
+\begin{frame}{The 15 principles, one line each}
+  \footnotesize
+  \begin{tabular}{@{}lp{4.4cm}p{6.4cm}@{}}
+    \toprule
+    ID & Principle (short) & In genomics practice\\
+    \midrule
+    \textbf{F1} & Persistent identifier & accession, DOI, ORCID, assembly accession \textbf{with version}\\
+    \textbf{F2--F3} & Rich metadata naming the data & sample sheet + dictionary; names the exact file\\
+    \textbf{F4} & Registered where searchable & ENA/SRA/GEO, Zenodo\\
+    \textbf{A1--A2} & Retrievable by standard protocol; metadata outlive data & HTTPS; authentication where needed\\
+    \textbf{I1--I3} & Shared language, FAIR vocabularies, qualified references & TSV/VCF; NCBI Taxonomy; VCF $\rightarrow$ assembly\\
+    \textbf{R1} & Rich, accurate attributes & complete, correct metadata\\
+    \textbf{R1.1} & Clear license & \tx{LICENSE}, SPDX id\\
+    \textbf{R1.2} & Provenance & checksums, versions, workflow\\
+    \textbf{R1.3} & Community standards & MIxS, INSDC, VCF/CRAM specs\\
+    \bottomrule
+  \end{tabular}
+  \medskip
+
+  \scriptsize Today: Lesson 1 builds F2, F3, I1--I3, R1.2. The Lesson 2 core builds F1, R1.1 and the requirements block.
+\end{frame}
+
+\begin{frame}{Persistent identifiers in genomics}
+  \footnotesize
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Identifies & Pattern & Example\\
+    \midrule
+    Study (BioProject) & \tx{PRJNA\ldots}, \tx{PRJEB\ldots} & \tx{PRJEB1787}\\
+    Sample (BioSample) & \tx{SAMN\ldots}, \tx{SAMEA\ldots} & \tx{SAMEA2591098}\\
+    Experiment / Run & \tx{SRX\ldots} \tx{ERX\ldots} / \tx{SRR\ldots} \tx{ERR\ldots} & \tx{ERX289006} / \tx{ERR315859}\\
+    Genome assembly & \tx{GCF\_\#\#\#\#\#\#\#\#\#.v} & \tx{GCF\_000005845.2}\\
+    Organism & \tx{NCBITaxon:n} & \tx{NCBITaxon:511145}\\
+    Person & ORCID & \tx{0000-0002-1825-0097}\\
+    Dataset / software release & DOI & \tx{10.5281/zenodo.\ldots}\\
+    \bottomrule
+  \end{tabular}
+  \medskip
+
+  \normalsize Three habits: \textbf{version-qualified} identifiers (\tx{GRCh38} is not enough; keep the \tx{.2}), store the identifier \textbf{next to the data}, never invent your own scheme if a standard one exists.
+\end{frame}
+
+\begin{frame}{The INSDC accession hierarchy}
+  \centering
+  \begin{tikzpicture}[node distance=7mm, every node/.style={font=\footnotesize},
+      box/.style={draw=smk,rounded corners,fill=smk!10,minimum height=11mm,minimum width=3.2cm,align=center,inner sep=4pt},
+      ar/.style={-{Latex[length=2.5mm]},thick}]
+    \node[box] (p) {\textbf{Study}\\\tx{PRJEB1787}};
+    \node[box,right=of p] (s) {\textbf{Sample}\\\tx{SAMEA2591098}};
+    \node[box,right=of s] (e) {\textbf{Experiment}\\\tx{ERX289006}};
+    \node[box,right=of e] (r) {\textbf{Run}\\\tx{ERR315859}};
+    \draw[ar] (p) -- (s);
+    \draw[ar] (s) -- (e);
+    \draw[ar] (e) -- (r);
+    \node[below=3mm of p,font=\scriptsize,text width=3cm,align=center] {the project};
+    \node[below=3mm of s,font=\scriptsize,text width=3.2cm,align=center] {the material: what, where, when};
+    \node[below=3mm of e,font=\scriptsize,text width=3cm,align=center] {library prep + platform};
+    \node[below=3mm of r,font=\scriptsize,text width=3cm,align=center] {the FASTQ files};
+  \end{tikzpicture}
+  \bigskip
+
+  NCBI SRA, ENA and DDBJ share this hierarchy. At home (Lesson 1, On your own 1): trace it with \tx{curl} and the ENA \tx{filereport} API.
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 13a: set up and audit by eye}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+mkdir ~/fair-practice && cd ~/fair-practice
+git init -b main
+python3 ~/BAES330-foundations/05_fair/materials/make_fake_data.py
+mkdir metadata
+cp ~/BAES330-foundations/05_fair/materials/messy_samples.tsv metadata/samples.tsv
+git add . && git commit -m "Add raw data and the messy sample sheet"
+
+column -t -s$'\t' metadata/samples.tsv
+\end{lstlisting}
+  \small
+  \textbf{In pairs, 3 minutes:} write down every problem you can see, one line each. Aim for at least eight. Then compare with the Lesson 1 answers.
+\end{frame}
+
+\begin{frame}{What was wrong with the sheet?}
+  \small
+  \begin{itemize}
+    \item Column names with spaces and mixed case (\tx{Sample ID}); a space inside an ID (\tx{S 03})
+    \item Three spellings of the organism; lower-case strain; four spellings of the platform and library
+    \item Four date formats in one column; \tx{NA} for a missing date, answer in a lab book
+    \item \tx{Control} vs \tx{control}; \tx{heat shock} vs \tx{heat\_shock}
+    \item R2 missing for \tx{S04} (but the file exists on disk); file names without the folder
+    \item A \tx{Notes} column: metadata hiding in free text
+  \end{itemize}
+  \medskip
+  A human reads past all of this. A pipeline stops at the first one. \textbf{Fix the data once, in the sheet, not in every script.}
+\end{frame}
+
+\begin{frame}[fragile]{Data dictionary: a table that describes the table}
+\begin{lstlisting}
+name  description  type  required  unit  allowed_values  pattern  standard
+\end{lstlisting}
+  \footnotesize
+  \begin{tabular}{@{}lllll@{}}
+    \toprule
+    name & type & required & allowed\_values & pattern\\
+    \midrule
+    \tx{sample\_id} & string & yes & & \tx{[A-Za-z0-9\_]+}\\
+    \tx{biosample\_accession} & string & no & & \tx{SAM[NEA][0-9]+}\\
+    \tx{collection\_date} & date & yes & & ISO 8601\\
+    \tx{condition} & enum & yes & \tx{control|heat\_shock} & \\
+    \bottomrule
+  \end{tabular}
+  \medskip
+
+  \small It makes the sheet \emph{interpretable} and lets a script \textbf{validate} it. Tab-separated: \cmd{cat -A} shows tabs as \cmd{\textasciicircum I}.
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 13b: dictionary, then validate}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cp ~/BAES330-foundations/05_fair/materials/data_dictionary_template.tsv \
+   metadata/data_dictionary.tsv
+cat metadata/data_dictionary.tsv
+
+python3 ~/BAES330-foundations/05_fair/materials/validate_samples.py \
+   metadata/samples.tsv metadata/data_dictionary.tsv
+\end{lstlisting}
+  \small
+  \begin{enumerate}
+    \item The template describes 3 columns. Add one row for each remaining column (the target list is in Lesson 1, Part C).
+    \item First validator run: it complains about the \emph{column names}. Rename the header, add the missing columns, delete \tx{Notes}.
+    \item Then fix \emph{values}, one problem at a time. Aim for \tx{OK: sample sheet is valid}. Stuck? See \cmd{materials/solutions/}.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 13b: the fixes that trip people}
+  \small
+  \begin{itemize}
+    \item Missing date for \tx{S06}? Do not guess: pretend you asked, ``6 March 2024''.
+    \item \tx{S 03} $\rightarrow$ \tx{S03}; \tx{fastq\_r1} is the \textbf{full relative path}: \tx{data/S03\_R1.fastq.gz}
+    \item \tx{05/03/2024} with the note ``5 March'' $\rightarrow$ \tx{2024-03-05}. Convert; do not guess.
+    \item \tx{S04}: check with \cmd{ls data} before deciding R2 is lost.
+    \item Use \textbf{real tab characters}. Check: \cmd{cat -A metadata/data\_dictionary.tsv | head -3}
+  \end{itemize}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git add metadata && git commit -m "Machine-readable sample sheet and data dictionary"
+\end{lstlisting}
+  \small A list of allowed values in the dictionary beats a sentence in a README: the \textbf{machine} enforces it.
+\end{frame}
+
+\begin{frame}[fragile]{Checksums: are these the right bytes?}
+  FASTQ carries almost no metadata, so a sidecar sheet plus checksums ties each file to its record (F3, R1.2).
+\begin{lstlisting}[language=bash]
+md5sum data/* > checksums.md5
+md5sum -c checksums.md5          # verifies every file
+\end{lstlisting}
+  \small
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Format & Must also record\\
+    \midrule
+    FASTQ & sample, run, platform, md5 (sidecar sheet)\\
+    BAM/CRAM & \tx{@SQ} (with \tx{AS}, \tx{M5}), \tx{@RG}, \tx{@PG}; CRAM needs the exact reference\\
+    VCF & \tx{\#\#reference}, \tx{\#\#contig}, \tx{\#\#source}\\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 13c: record the reference}
+  \tx{GRCh38} alone is not a record: patches change coordinates (\tx{GCF\_000001405.26} vs \tx{.40}).
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{7.5pt}{9pt}\selectfont]
+{
+  "assembly_name": "ASM584v2",
+  "assembly_accession": "GCF_000005845.2",
+  "organism": "Escherichia coli str. K-12 substr. MG1655",
+  "source_url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/...",
+  "fasta_path": "ref/ecoli_fake.fa",
+  "fasta_md5": "PUT_MD5_HERE"
+}
+\end{lstlisting}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+md5sum ref/ecoli_fake.fa                      # paste this value
+python3 -m json.tool metadata/reference.json  # does it parse?
+\end{lstlisting}
+  \small Then (Lesson 1, Part F) add \tx{\#\#source}, \tx{\#\#reference}, \tx{\#\#contig} to the VCF header. At home.
+\end{frame}
+
+\begin{frame}{Activity 13d: sort the data}
+  For each item choose \textbf{A} public in the repository, \textbf{B} public metadata but data behind an access procedure, \textbf{C} never leaves the institution.
+  \medskip
+  \small
+  \begin{enumerate}
+    \item FASTQ files of 200 consented human whole genomes
+    \item The sample sheet for them: de-identified \tx{sample\_id}, tissue, platform
+    \item The same sheet with birth dates and postcodes
+    \item The \emph{E. coli} FASTQ files from today
+    \item A VCF of population allele frequencies over 10\,000 people (no individual genotypes)
+    \item The data dictionary describing the columns of item 2
+  \end{enumerate}
+  \medskip
+  \textbf{Discuss with a neighbor, 2 minutes.} Answers are in Lesson 1, Part H.
+\end{frame}
+
+\begin{frame}{Provenance: what produced this file?}
+  \scriptsize
+  \begin{tabular}{@{}lp{4.6cm}p{3.6cm}@{}}
+    \toprule
+    Part & Record it as & Tool that helps\\
+    \midrule
+    \textbf{Inputs}: exact bytes & checksums, accessions with versions & git-annex, DataLad\\
+    \textbf{Reference}: exact version & assembly accession + md5 & \tx{reference.json}\\
+    \textbf{Code}: exact version & git commit hash (and tag) & Git\\
+    \textbf{Software}: exact versions & \tx{conda list --export}, container digest & conda, Snakemake\\
+    \textbf{Execution}: what, who, when & command, parameters, date, person/agent & \tx{datalad run}, \tx{provenance.json}\\
+    \bottomrule
+  \end{tabular}
+  \normalsize
+  \bigskip
+
+  Parts 3 and 4 already record most of this. FAIR is about \textbf{packaging} it so others can find and trust it. \textbf{Lesson 2 core starts here.}
+\end{frame}
+
+\begin{frame}{Licenses: who may do what?}
+  \textbf{No license is not the same as free to use.} Default copyright applies: nobody may legally copy, modify or redistribute your work.
+  \smallskip
+
+  \footnotesize
+  \begin{tabular}{@{}llp{5.5cm}@{}}
+    \toprule
+    What & SPDX id & Notes\\
+    \midrule
+    Data and metadata & \tx{CC0-1.0} & no conditions; maximal reuse\\
+    & \tx{CC-BY-4.0} & reuse freely, \textbf{cite the authors}\\
+    Code & \tx{MIT}, \tx{Apache-2.0} & permissive, keep the notice\\
+    & \tx{GPL-3.0-or-later} & copyleft: derivatives stay open\\
+    Text, figures & \tx{CC-BY-4.0} & attribution\\
+    \bottomrule
+  \end{tabular}
+  \normalsize
+  \medskip
+  \begin{itemize}
+    \item \textbf{Avoid \tx{-NC} and \tx{-ND}} unless required.
+    \item \textbf{A license is not consent:} it never overrides consent terms or data-use agreements for human data.
+    \item \textbf{Choosing a license is the owner's decision}, not yours (and not an agent's).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{CITATION.cff: citable by machines}
+  GitHub shows a ``Cite this repository'' button; Zenodo reads it.
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{8pt}{9.6pt}\selectfont]
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "E. coli heat-shock teaching dataset"
+authors:
+  - family-names: Student
+    given-names: Sam
+    orcid: "https://orcid.org/0000-0002-1825-0097"
+version: 1.0.0
+date-released: 2026-01-15
+license: CC-BY-4.0
+\end{lstlisting}
+  \textbf{Never invent an ORCID iD or a DOI.} Placeholders look real and end up in papers. A GitHub repository is not an archive: Zenodo mints a DOI from a release (practice at \tx{sandbox.zenodo.org}).
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 13e: license, then the checker}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cd ~/fair-practice
+python3 ~/BAES330-foundations/05_fair/materials/check_fair.py .
+
+curl -sL https://raw.githubusercontent.com/spdx/license-list-data/main/text/CC-BY-4.0.txt -o LICENSE
+head -3 LICENSE ; wc -l LICENSE
+
+python3 ~/BAES330-foundations/05_fair/materials/check_fair.py . ; echo "exit status: $?"
+\end{lstlisting}
+  \small
+  \begin{itemize}
+    \item First run: \tx{PASS} for sheet, checksums and \tx{reference.json}; \tx{FAIL} for license, README, citation and the VCF header (Part F, at home); \tx{WARN} for BioSample.
+    \item After \tx{LICENSE}: one \tx{FAIL} fewer. The script \textbf{exits 1 while any FAIL remains}, 0 when none.
+    \item README and \tx{CITATION.cff} are written at home (Lesson 2, Part D).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Automated checker versus human audit}
+  \small
+  \begin{tabular}{@{}p{2.4cm}p{4.9cm}p{4.9cm}@{}}
+    \toprule
+    & Strength & Weakness\\
+    \midrule
+    \textbf{Automated} & \tx{check\_fair.py}: fast, repeatable; catches missing or inconsistent files & cannot judge whether content is \emph{meaningful}\\
+    \textbf{Human} & checklist; judges quality (``is \tx{tbd} acceptable?'') & slow, subjective: always \textbf{write the evidence}\\
+    \bottomrule
+  \end{tabular}
+  \bigskip
+
+  A script can tell you a license exists; only a person can tell you it is the \emph{right} one.\\
+  \smallskip
+  Use both: \textbf{the script first, then a person.}
+\end{frame}
+
+\begin{frame}{The deliverable: the FAIR requirements block}
+  A section, with checks, saying what a person \textbf{or an AI agent} must produce and record. Paste it into a README, lab SOP, or an agent's instruction file. The work is \textbf{not done} until every item is satisfied.
+  \smallskip
+
+  \footnotesize
+  \begin{description}
+    \item[MUST PRODUCE] metadata + dictionary, \tx{reference.json}, \tx{checksums.md5}, README, \tx{LICENSE}, \tx{CITATION.cff}, VCF/BAM headers, \tx{ro-crate-metadata.json}
+    \item[MUST RECORD] in \tx{metadata/provenance.json}: who or what ran it, date, exact command, workflow commit, software versions, input checksums, reference accession, parameters
+    \item[MUST NOT] \textbf{invent} identifiers; \textbf{guess} missing metadata; overwrite raw data; publish controlled-access data; put personal data in any file; choose a license alone
+    \item[DONE] \tx{check\_fair.py} exits 0, every WARN explained, MISSING items listed for a human
+  \end{description}
+  \smallskip
+  Template: \tx{05\_fair/templates/FAIR-REQUIREMENTS.md}. \textbf{A requirement no check can detect is not yet a requirement.}
+\end{frame}
+
+\begin{frame}[fragile]{At home}
+  \begin{itemize}
+    \item Finish Lesson 1 (Parts C--G, On your own) in \cmd{\textasciitilde/fair-practice}, then \textbf{read FAIR Lesson 2} and do Parts B--F and H. Part G (Zenodo) is optional and needs an account.
+    \item \textbf{Homework HW7, review a sample sheet} (posted by your instructor). \textbf{HW8, audit a dataset,} is due after the project briefing (Feb 25).
+    \item \textbf{FAIR requirements block} (Lesson 2, Part H): due at the start of the HPC session, Tue Mar 2. It becomes an agent skill later in the course.
+    \item Optional reading: Wilkinson \emph{et al.} 2016, doi:10.1038/sdata.2016.18
+    \item Thursday (Feb 25): the project briefing. \textbf{There is no exam}: the homework is the assessment.
+  \end{itemize}
+\end{frame}
+
+\end{document}
