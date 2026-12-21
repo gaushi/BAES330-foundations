@@ -217,8 +217,10 @@ snakemake -F --cores 1                         # force everything
    requested file, then recursively finds how to make *that* rule's inputs. Without declared
    outputs it couldn't build the graph or check what's up to date.
 5. *(On your own #4)* `.snakemake/` holds Snakemake's bookkeeping: logs of every run, and
-   metadata (code, parameters, input info) of each job — used to detect changes. Deleting it
-   makes Snakemake forget how existing files were made, so it may re-run more than needed.
+   metadata (code, parameters, input info) of each job — used to detect changes. After you
+   delete it, Snakemake still says "Nothing to be done" (the outputs exist and are newer than
+   the inputs), but warns that the jobs have *missing provenance/metadata*: it can no longer
+   notice that you changed the rule's code or parameters, only missing or updated files.
 
 </details>
 
