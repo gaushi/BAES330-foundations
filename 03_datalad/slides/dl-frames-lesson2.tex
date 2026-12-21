@@ -96,11 +96,13 @@ git log --oneline --grep "all samples"       # two run commits: note both
 that=$(git log --format=%h --grep "all samples" | tail -1)   # the OLDER one
 echo $that                                   # a short commit hash
 datalad rerun --onto ${that}^ --branch check $that
-cat code/count_reads.sh                      # the old script is back
+cat code/count_reads.sh                      # the old script: NO "reads="
 git diff $that check --stat                  # empty = reproduced exactly
 git switch "$start" && git branch -D check
 \end{lstlisting}
-  \small \cmd{\$that} is the \textbf{commit hash} of the older ``all samples'' run. \cmd{\$that\^{}} means \emph{its parent}: the state just before that run, so the old script is used. \cmd{--onto} says where to replay, \cmd{--branch check} keeps your own branch untouched.
+  \small \cmd{\$that} is the \textbf{commit hash} of the older ``all samples'' run. \cmd{\$that\^{}} means \emph{its parent}: the state just before that run, so the old script is used. \cmd{--onto} says where to replay, \cmd{--branch check} keeps your own branch untouched.\\
+  \smallskip
+  \textbf{Which script am I looking at?} The old one has no \cmd{reads=} in its \cmd{echo} line; the new one has. After \cmd{git switch}, you have the new one again.
 \end{frame}
 
 \begin{frame}[fragile]{Activity 6f: why the dataset must be clean}
