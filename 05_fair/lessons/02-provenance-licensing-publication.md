@@ -219,7 +219,8 @@ cd ~/fair-practice
 python3 ~/BAES330-foundations/05_fair/materials/check_fair.py .
 ```
 You should still see `FAIL` for: `R1.1` (no license), `R1` (no `CITATION.cff`), `R1.3` (no
-README) — plus `WARN` for DOI, ORCID, BioSample, provenance and RO-Crate. Copy the
+README) — plus `WARN` for BioSample, provenance and RO-Crate (the DOI warning appears after Part D,
+once a `CITATION.cff` exists). Copy the
 checklist to `audit-own.md` and fill it in **by hand** too, including what the script cannot see
 (is the data dictionary actually clear? are the allowed values sensible?).
 
@@ -331,6 +332,8 @@ Target: exit status **0**, no `FAIL`, and every `WARN` understood (typically: no
 
 1. **Cite it.** Install `cffconvert` (`pip install cffconvert`) and run
    `cffconvert -f bibtex -i CITATION.cff`. Paste the result into a `.bib` file. Does it look like something a journal would accept?
+   (Look at the citation key and the `url`: the placeholder `<you>/<repo>` passes validation, but should not reach a paper.
+   If `pip` warns that `conda` wants a newer `packaging`, that is the harmless warning from Snakemake Lesson 4.)
 2. **Provenance by machine.** Write a Snakemake rule `provenance` that creates `metadata/provenance.json`
    from `shell`: `git rev-parse --short HEAD`, `date +%F`, and `snakemake --version`. Hint: use `shell:` with a heredoc, and `{{ }}` for literal braces (Snakemake Lesson 1).
 3. **Add a failure mode.** Extend `check_fair.py` with a check you care about — for example, "no file in `data/` is larger than 1 GB" or "`samples.tsv` has no `NA` strings". Add the matching row to your requirements block.
