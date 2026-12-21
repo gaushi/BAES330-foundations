@@ -130,13 +130,17 @@ job); it submits the real work. Ask your cluster admins about Snakemake/SLURM co
 ```bash
 datalad create -c text2git -c yoda ~/snakemake-project
 cd ~/snakemake-project
+echo '* annex.largefiles=((mimeencoding=binary)or(largerthan=100kb))' >> .gitattributes
 mkdir -p workflow/rules workflow/envs workflow/report config data
 cp ~/snakemake-practice/data/sample{1,2,3}.fastq data/
 echo "Run with: datalad run -i data/ -o results/ 'snakemake --cores 2'" >> README.md
 ```
-`text2git` keeps small text files in Git; `yoda` adds a `README.md`, `CHANGELOG.md` and a
+`text2git` keeps *all* text files in Git, however large (a 2 GB `.sam` included). The first
+`.gitattributes` line adds a size rule: anything binary or over 100 kB goes to the annex.
+**Set it when you create the project, before the first `datalad save`**: the rule only affects
+files saved afterwards; a big file already committed to Git stays in Git history. `yoda` adds a `README.md`, `CHANGELOG.md` and a
 `code/` folder (we use the Snakemake-standard `workflow/` instead — that's fine).
-FASTQ files *are* text, so tell DataLad to annex them anyway (the "text2git trap" from
+FASTQ files *are* text and our samples are tiny, so also tell DataLad to annex them regardless of size (the "text2git trap" from
 DataLad Lesson 1):
 ```bash
 echo '*.fastq annex.largefiles=anything' >> .gitattributes
