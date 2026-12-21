@@ -78,12 +78,13 @@ git log --oneline -3                # a new commit?
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 sed -i 's/\\t/\\t reads=/' code/count_reads.sh
 datalad save -m "Change count output format" code/
-datalad rerun --report HEAD~2       # what would happen?
+datalad rerun --report HEAD~2       # dry run: show, don't execute
 datalad rerun HEAD~2                # HEAD~2 = the "all samples" run
 git log --oneline -3                # this time: a new commit
 git show HEAD -- results/all_counts.tsv
 \end{lstlisting}
-  \small On macOS, \cmd{sed -i} needs an empty argument: \cmd{sed -i '' ...}\\
+  \small \cmd{--report} is a \textbf{dry run}: it shows what the rerun would do and changes nothing.\\
+  On macOS, \cmd{sed -i} needs an empty argument: \cmd{sed -i '' ...}\\
   \smallskip
   Same command, new script, new result, and all of it is in the history.
 \end{frame}
