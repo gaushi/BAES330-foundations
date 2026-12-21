@@ -1,0 +1,84 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{textcomp}
+\AtBeginDocument{\lstset{upquote=true}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{microtype}
+\DisableLigatures{encoding=*,family=tt*}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{smk}{HTML}{FF8200}
+\setbeamercolor{frametitle}{bg=smk,fg=white}
+\setbeamercolor{progress bar}{fg=smk}
+\newcommand{\labroot}{../../slides/}
+\input{../../slides/lab-footer.tex}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{black!5},
+  frame=single, rulecolor=\color{black!20},
+  breaklines=true, showstringspaces=false, columns=fullflexible
+}
+
+\newcommand{\cmd}[1]{\texttt{#1}}
+\input{../../slides/tikz-styles.tex}
+
+\title{Which Software Made This?}
+\subtitle{BAES330 Foundations, Session 9}
+\author{Hands-on course}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Today}
+  \small
+  \begin{tabular}{@{}rl@{}}
+    \textbf{5 min} & Recap, and a conda check \\
+    \textbf{8 min} & Why pin a tool version; the linter \\
+    \textbf{15 min} & \textbf{Snakemake Lesson 4:} a rule with its own conda environment \\
+    \textbf{7 min} & Containers, and the evidence a run leaves behind \\
+    \textbf{15 min} & Reports and the paper trail \\
+    \textbf{20 min} & Questions, and your DataLad mini-task \\
+  \end{tabular}
+  \medskip
+
+  You need \cmd{\textasciitilde/snakemake-practice} from last session (now a DataLad dataset). Run \cmd{conda activate datalad} first.
+\end{frame}
+
+\begin{frame}{Recap: predict}
+  Last session you made the workflow config-driven.
+  \medskip
+  \begin{itemize}
+    \item You changed \cmd{min\_length} and a job re-ran, though no input file changed. Why?
+    \item A script called inside \cmd{shell:} changed and nothing re-ran. What fixes that?
+    \item Which version of \cmd{awk} or \cmd{seqtk} produced your results? Where is that written down?
+  \end{itemize}
+\end{frame}
+
+\input{sm-frames-lesson4.tex}
+
+\begin{frame}[fragile]{Homework 5b (optional, 2 bonus points) and at home}
+  \begin{itemize}
+    \item \textbf{HW5b, ``Pin the tool''} (about 45 minutes): lint, find out which version ran, pin it, and prove a result. It is a bonus: it adds up to 2 points on top of the course total.
+    \item Finish the On your own tasks of Snakemake Lesson 4, and Part E (``someone else runs it'').
+    \item Save your work: \cmd{datalad save -m "Add seqtk environment and report"}
+    \item \textbf{Graded DataLad mini-task:} due today.
+    \item Thursday: Snakemake Lesson 5 (project layout, \cmd{datalad run} with Snakemake, failures). Homework 6, ``Fail on purpose'', is posted after it.
+  \end{itemize}
+  \medskip
+  \textbf{Exit ticket:} one thing I would still get wrong.
+\end{frame}
+
+\end{document}

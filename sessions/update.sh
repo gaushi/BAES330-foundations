@@ -11,4 +11,5 @@ cp ../02_git-annex/slides/annex-session5.pdf session5-git-annex-first-repository
 cp ../03_datalad/slides/datalad-session6.pdf session6-keeping-data-safe.pdf
 cp ../03_datalad/slides/datalad-session7.pdf session7-recording-how-results-are-made.pdf
 cp ../04_snakemake/slides/snakemake-session8.pdf session8-one-workflow-many-samples.pdf
+cp ../04_snakemake/slides/snakemake-session9.pdf session9-which-software-made-this.pdf
 echo "copied $(ls session*.pdf | wc -l) decks"

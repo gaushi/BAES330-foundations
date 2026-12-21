@@ -1,0 +1,185 @@
+% Snakemake Lesson 4 frames (session 9): pinning, per-rule conda environments, containers, provenance, reports; Activities 11a-11e.
+
+\begin{frame}[fragile]{First: is your conda new enough?}
+  Snakemake 9 builds a rule's environment with conda, and needs conda 24.7.1 or newer.
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+conda activate datalad
+conda --version                  # 24.7.1 or newer? Then carry on.
+\end{lstlisting}
+  Older? Start this now and keep following along (about 6 minutes; it only \emph{adds} packages):
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+conda install -n datalad -c conda-forge "conda>=24.7.1"
+\end{lstlisting}
+  \small Without it, \cmd{--use-conda} stops with ``Conda must be version 24.7.1 or later''. Reports also need \cmd{pip install pygments} once.
+\end{frame}
+
+\begin{frame}{The same code can give different answers}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[gy,minimum width=3.6cm,minimum height=1.5cm,text width=3.4cm] (c) at (-5.0,0) {\footnotesize\textbf{Snakefile + config + data}\\[-1pt]\scriptsize identical};
+    \node[bx,minimum width=3.0cm,minimum height=1.1cm,text width=2.8cm] (t1) at (0.2,1.1) {\footnotesize\cmd{seqtk} \textbf{1.3}\\[-1pt]\scriptsize your laptop, 2026};
+    \node[bx,minimum width=3.0cm,minimum height=1.1cm,text width=2.8cm] (t2) at (0.2,-1.1) {\footnotesize\cmd{seqtk} \textbf{1.5}\\[-1pt]\scriptsize a cluster, 2027};
+    \node[gy,minimum width=2.4cm,minimum height=1.1cm,text width=2.2cm] (r1) at (4.9,1.1) {\footnotesize result A};
+    \node[gy,minimum width=2.4cm,minimum height=1.1cm,text width=2.2cm] (r2) at (4.9,-1.1) {\footnotesize result B?};
+    \draw[ar] (c.east)--(t1.west); \draw[ar] (c.east)--(t2.west); \draw[ar] (t1)--(r1); \draw[ar] (t2)--(r2);
+  \end{tikzpicture}
+  \par\medskip
+  \small Snakemake remembers code, parameters and inputs. The \emph{tool version} is a fourth ingredient, and only you can pin it.
+  \par\smallskip
+  \small Next: a rule that declares its own software, in a file that lives in Git.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 11a: what does the linter say?}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cd ~/snakemake-practice
+mkdir -p envs
+snakemake --lint 2>&1 | head -40
+\end{lstlisting}
+  Read the messages.
+  \begin{itemize}
+    \item Which rules have no \cmd{log:}?
+    \item Which rules have no \cmd{conda:} or \cmd{container:}?
+  \end{itemize}
+  \small The linter is a suggestion list, not a failure. We will fix the second one now.
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 11b: a rule with its own environment}
+  Create \cmd{envs/seqtk.yaml}:
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\fontsize{7pt}{8.2pt}\selectfont]
+cat > envs/seqtk.yaml <<'EOT'
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - seqtk=1.4
+EOT
+\end{lstlisting}
+  Append to the \cmd{Snakefile}:
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\fontsize{7pt}{8.2pt}\selectfont]
+rule seqtk_stats:
+    input:  "data/{sample}.fastq"
+    output: "results/{sample}.fqchk.txt"
+    log:    "logs/seqtk_stats/{sample}.log"
+    conda:  "envs/seqtk.yaml"
+    shell:  "seqtk fqchk {input} > {output} 2> {log}"
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Activity 11b: run it}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+snakemake -n --use-conda results/sample1.fqchk.txt         # the plan
+snakemake --use-conda --cores 1 results/sample1.fqchk.txt  # builds the environment
+head results/sample1.fqchk.txt
+snakemake --list-conda-envs --use-conda results/sample1.fqchk.txt
+\end{lstlisting}
+  \small In the recipe, \cmd{seqtk=1.4} is the \textbf{pin}: a number, not ``whatever is newest''.
+  \begin{itemize}
+    \item The first run builds the environment (about 15 seconds to a few minutes) and caches it under \cmd{.snakemake/conda/}.
+    \item A warning about \emph{strict channel priorities} is harmless.
+    \item \cmd{--list-conda-envs} needs the target, because \cmd{rule all} alone uses no environment.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Where does the environment live?}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[bx,minimum width=3.4cm,minimum height=1.3cm,text width=3.2cm] (r) at (-5.2,0) {\footnotesize\textbf{rule seqtk\_stats}\\[-1pt]\scriptsize \cmd{conda: "envs/seqtk.yaml"}};
+    \node[bx,minimum width=3.0cm,minimum height=1.3cm,text width=2.8cm] (y) at (-0.9,0) {\footnotesize\textbf{envs/seqtk.yaml}\\[-1pt]\scriptsize \textbf{in Git}: the recipe};
+    \node[gy,minimum width=3.6cm,minimum height=1.3cm,text width=3.4cm] (e) at (4.2,0) {\footnotesize\textbf{.snakemake/conda/}\\[-1pt]\scriptsize built once, per machine, \emph{not} in Git};
+    \draw[ar] (r)--(y); \draw[ar] (y)--node[above,font=\scriptsize]{build} (e);
+  \end{tikzpicture}
+  \par\medskip
+  \small Share the \emph{recipe}, not the built environment: every machine rebuilds the same one.
+  \par\smallskip
+  \small Edit the recipe and Snakemake notices (the \cmd{software-env} trigger from last session) and re-runs the rules that use it.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 11c: change the pin}
+  In \cmd{envs/seqtk.yaml} change \cmd{seqtk=1.4} to \cmd{seqtk=1.3}, then:
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+snakemake -n --use-conda results/sample1.fqchk.txt
+\end{lstlisting}
+  \begin{itemize}
+    \item What reason does it give?
+    \item Did the \emph{result} change, or only the recipe? (That is why you compare outputs, not just trust the plan.)
+  \end{itemize}
+  Change it back, or let it rebuild: your choice.
+\end{frame}
+
+\begin{frame}[fragile]{Containers: pin the whole system layer}
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\scriptsize]
+container: "docker://continuumio/miniconda3:24.7.1-0"     # the whole workflow
+
+rule x:
+    container: "docker://quay.io/biocontainers/seqtk:1.4--h577a1d6_2"   # or one rule
+\end{lstlisting}
+  Run with \cmd{--use-apptainer} (Apptainer/Singularity, common on HPC clusters).
+  \medskip
+  \begin{itemize}
+    \item \textbf{conda} pins the tools. \textbf{Container} pins the operating system layer too.
+    \item Choose a container for hard-to-install tools, or when the cluster prefers them.
+    \item On a laptop without Apptainer, \cmd{--use-apptainer} stops with an error. That is expected; you do not need to run it today.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Evidence of what happened}
+  \small
+  \begin{tabular}{@{}ll@{}}
+    \cmd{snakemake --summary} & every output: rule, date, status \\
+    \cmd{snakemake --detailed-summary} & plus the exact shell command and inputs \\
+    \cmd{snakemake --list-changes params} & which outputs are stale, and why \\
+    \cmd{snakemake --report report.html} & a self-contained HTML report \\
+    \cmd{snakemake --lint} & a reproducibility checker \\
+  \end{tabular}
+  \medskip
+
+  The report holds the workflow graph, each rule's code, run times, and the results you mark with \cmd{report()}. It can go next to a paper.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 11d: a report}
+  Create a caption file and mark the summary as a report item:
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+mkdir -p report
+echo "Reads that passed the length filter, per sample." > report/summary.rst
+\end{lstlisting}
+  In \cmd{rule summarize}, change the output to:
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\scriptsize]
+    output:
+        report("results/summary.tsv", caption="report/summary.rst", category="Summary")
+\end{lstlisting}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+snakemake --cores 2
+snakemake --report report.html          # "pygments must be installed"? pip install pygments
+\end{lstlisting}
+  Open \cmd{report.html}: find the workflow graph, the rule code, the run statistics and your table.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 11e: the paper trail}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+snakemake --summary | column -t -s $'\t' | head
+snakemake --detailed-summary | cut -c1-200 | head -4
+sed -i 's/min_length: .*/min_length: 90/' config/config.yaml
+snakemake --list-changes params
+snakemake -n
+snakemake --cores 2
+\end{lstlisting}
+  \begin{itemize}
+    \item Which output does \cmd{--list-changes params} name, and which does the plan then re-run?
+    \item Where would you find the exact command that made a file?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A reproducibility checklist}
+  \small
+  \begin{itemize}
+    \item[$\square$] All software versions pinned (conda environment files or containers)
+    \item[$\square$] A config file for every setting; no magic numbers in rules
+    \item[$\square$] Random seeds set, in the config
+    \item[$\square$] Reference genome \emph{version} and source recorded
+    \item[$\square$] Every rule has a \cmd{log:}
+    \item[$\square$] Snakefile, config and environment files in Git; data in git-annex
+    \item[$\square$] A README that says how to run it: \cmd{snakemake --use-conda --cores N}
+  \end{itemize}
+  \smallskip
+  \small Next session (Snakemake Lesson 5) turns this into one project layout, recorded with DataLad.
+\end{frame}
