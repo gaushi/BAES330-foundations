@@ -2,6 +2,7 @@
 
 ## Create & save (Lesson 1)
 ```bash
+git config --global datalad.repo.backend SHA256E   # once: SHA-256 keys (DataLad default is MD5E)
 datalad create my-dataset                 # Git + annex + dataset ID
 datalad create -c yoda my-analysis        # + code/ (Git), README, CHANGELOG
 datalad create -c text2git refs           # text → Git, binary → annex  ⚠ FASTQ/SAM/VCF are text!

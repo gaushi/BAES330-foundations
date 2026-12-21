@@ -19,7 +19,7 @@ does, roughly:
 ```bash
 git init && git annex init           # Git + annex, as in Part 2 (git-annex)
 # + .datalad/config   with a unique dataset ID (a UUID that follows the dataset everywhere)
-# + .gitattributes    with annex settings (backend MD5E)
+# + .gitattributes    with annex settings (backend MD5E by default; we switch to SHA256E in Part A)
 # + one commit: "[DATALAD] new dataset"
 ```
 
@@ -68,6 +68,13 @@ For genomics use a **size rule** instead:
 
 ### Part A — Create a dataset and set the rule
 
+First, **once per computer**, tell DataLad to use SHA-256 checksums for every new dataset
+(see the note after Part C for why):
+
+```bash
+git config --global datalad.repo.backend SHA256E
+```
+
 ```bash
 mkdir ~/datalad-course && cd ~/datalad-course
 datalad create dnaseq
@@ -76,7 +83,7 @@ ls -a                               # .datalad .git .gitattributes
 cat .datalad/config                 # the dataset ID
 git log --oneline                   # one commit already
 
-cat .gitattributes                  # what does DataLad set by default?
+cat .gitattributes                  # what does DataLad set? first line: * annex.backend=SHA256E
 cat >> .gitattributes <<'EOF'
 * annex.largefiles=(largerthan=100kb)
 *.md annex.largefiles=nothing
@@ -118,17 +125,19 @@ head -4 raw/sample1_R1.fastq        # reads normally
 ```
 
 > **Which checksum?** Look at the symlink target in the `ls -l raw` output: the key starts
-> with `MD5E-` (the `E` means the file extension is kept). DataLad's default backend is
-> `MD5E`; plain git-annex uses `SHA256E`. Either works with either tool, because every key
-> records the backend that made it, and one repository can mix both.
+> with `SHA256E-` (the `E` means the file extension is kept). DataLad's own default is the older
+> `MD5E`, and plain git-annex uses `SHA256E`; we switched with the `git config` line in Part A.
+> Either works with either tool, because every key records the backend that made it, and one
+> repository can mix both.
 >
-> **MD5 pros and cons:** it is fast, its keys are short, and it reliably catches accidental
-> corruption; but it is cryptographically broken, so it cannot guard against someone crafting a
-> different file with the same checksum. SHA-256 is slower and its keys are longer, but it is not
-> broken.
+> **Why SHA-256 here?** MD5 is fast and its keys are short, and it catches accidental
+> corruption just as well. But MD5 is cryptographically broken: someone could craft a different
+> file with the *same* MD5, so it cannot guard against deliberate tampering. SHA-256 has no such
+> known attack, so a file that was swapped on purpose fails `git annex fsck` (as long as you trust
+> the Git history that holds the key). The price is slower checksumming and longer keys.
 >
-> To use SHA-256 for new files, add `* annex.backend=SHA256E` to `.gitattributes` and `datalad save` it. Old files
-> keep their keys unless you run `git annex migrate`.
+> Files saved before you changed the setting keep their old keys unless you run
+> `git annex migrate`.
 
 ### Part D — Locked by default, unlock deliberately
 

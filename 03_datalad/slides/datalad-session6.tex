@@ -115,11 +115,12 @@
 
 \begin{frame}[fragile]{Activity 5a: create a dataset and set the rule}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git config --global datalad.repo.backend SHA256E   # once per computer
 mkdir ~/datalad-course && cd ~/datalad-course
 datalad create dnaseq
 cd dnaseq
 git log --oneline                   # one commit already
-cat .gitattributes
+cat .gitattributes                  # first line: SHA256E
 cat >> .gitattributes <<'EOT'
 * annex.largefiles=(largerthan=100kb)
 *.md annex.largefiles=nothing
@@ -160,7 +161,7 @@ datalad status --annex all
   \small \textbf{Expected:} the FASTQ files are symlinks, \cmd{README.md} is a normal file.
   \smallskip
 
-  \small \textbf{Which checksum?} The symlink target starts with \cmd{MD5E-}: DataLad's default. git-annex uses \cmd{SHA256E}; either works with either tool, and one repository can mix both. \textbf{MD5:} fast and short, catches accidental damage, but cryptographically broken (no protection against deliberate tampering).
+  \small \textbf{Which checksum?} The symlink target starts with \cmd{SHA256E-}. DataLad's own default is \cmd{MD5E}: fast, short keys, catches accidental damage, but cryptographically broken. SHA-256 also protects against \emph{deliberate} tampering: a swapped file fails \cmd{git annex fsck}.
   \smallskip
 
   \small \textbf{If \cmd{whereis} says ``did not match any file(s) known to git'':} step 1 was skipped or run in the wrong folder.

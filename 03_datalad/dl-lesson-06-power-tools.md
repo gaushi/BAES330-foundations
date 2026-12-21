@@ -29,7 +29,7 @@ Every column can be used in the template — and extra columns become **git-anne
 | `--ifexists skip` | Re-run safely after adding rows |
 
 > For reproducibility prefer full downloads (real checksums). If you used `--fast`, run
-> `git annex migrate --backend MD5E <files>` after `get` to convert to checksum keys.
+> `git annex migrate --backend SHA256E <files>` after `get` to convert to checksum keys.
 
 ## 2. Containers — record *which software* made a result
 
