@@ -33,6 +33,13 @@ EPIGRAPHS = {
     "annex-lesson-04": ("The core guiding principle is simple: Someone unfamiliar with your project should be able "
                         "to look at your computer files and understand in detail what you did and why.",
                         "William Stafford Noble, PLoS Computational Biology, 2009"),
+    "dl-lesson-01": [
+        ("The first principle is that you must not fool yourself \u2014 and you are the easiest person to fool.",
+         "Richard P. Feynman, Cargo Cult Science, Caltech commencement address, 1974"),
+        ("For every result, keep track of how it was produced.",
+         "Sandve, Nekrutenko, Taylor and Hovig, Ten Simple Rules for Reproducible Computational Research, "
+         "PLoS Computational Biology, 2013 (Rule 1)"),
+    ],
     "annex-intro": [
         ("Git\u2019s man page calls it \u201ca stupid content tracker\u201d. With git-annex, git is instead "
          "\u201ca stupid filename and metadata tracker\u201d.",

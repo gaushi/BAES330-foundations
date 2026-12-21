@@ -2,7 +2,7 @@
 """Build the Tufte-style manual from the course Markdown lessons.
 
 Usage: python3 build.py          (needs pandoc, xelatex, the tufte-latex package)
-Reads  ../01_git/*.md and ../02_git-annex/*.md; writes build/*.tex and the PDF.
+Reads  ../01_git/*.md, ../02_git-annex/*.md and ../03_datalad/dl-lesson-01*.md; writes build/*.tex and the PDF.
 """
 import re, subprocess, sys, pathlib
 
@@ -42,6 +42,8 @@ FIGURES = {
     ("annex-lesson-02", "Why `sync`"): ["figGetSync"],
     ("annex-lesson-03", "Where does the data"): ["figSpecial"],
     ("annex-lesson-04", "Versioning data"): ["figVersions"],
+    ("dl-lesson-01", "A dataset is a Git repo"): ["figLayers"],
+    ("dl-lesson-01", "`datalad save`"): ["figDLFlow"],
 }   # blockquotes shorter than this become margin notes
 
 
@@ -220,6 +222,10 @@ def main():
         stem = f"annex-lesson-0{n}"
         chapters.append((stem, chapter(f.read_text(encoding="utf-8"), f"git-annex Lesson {n}: {titles[n]}", stem=stem)))
 
+    # DataLad (so far: Lesson 1)
+    dl = ROOT / "03_datalad" / "dl-lesson-01-first-dataset.md"
+    chapters.append(("dl-lesson-01", chapter(dl.read_text(encoding="utf-8"), "DataLad Lesson 1: Your First Dataset", stem="dl-lesson-01")))
+
     # Cheat sheets (appendices)
     cheat = (git / "git-cheatsheet.md").read_text(encoding="utf-8")
     chapters.append(("cheatsheet", chapter(cheat, "Git Cheat Sheet")))
@@ -234,7 +240,7 @@ def main():
                 eps = [eps]
             block = "".join("\\epigr{" + rich(q) + "}{" + tex_escape(who) + "}\n" for q, who in eps)
             tex = re.sub(r"(\\chapter\{[^\n]*\n)", lambda m: m.group(1) + "\n" + block, tex, count=1)
-        if name.startswith("annex-lesson"):
+        if name.startswith(("annex-lesson", "dl-lesson")):
             tex = "\\begingroup\\sloppy\n" + tex + "\n\\par\\endgroup\n"   # long inline commands
         (BUILD / f"{name}.tex").write_text(tex, encoding="utf-8")
     (BUILD / "chapters.tex").write_text(

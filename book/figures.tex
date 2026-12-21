@@ -2,6 +2,8 @@
 \newcommand{\mfig}[3][1]{\begin{marginfigure}\centering\resizebox{#1\linewidth}{!}{#2}\caption{#3}\end{marginfigure}}
 % like \mfig but shifted up by 5 cm (for figures that sit near the bottom of a page)
 \newcommand{\mfigup}[3][1]{\begin{marginfigure}[-5cm]\centering\resizebox{#1\linewidth}{!}{#2}\caption{#3}\end{marginfigure}}
+% like \mfig but shifted down by 2.2 cm (for a second figure that would collide with one just above it)
+\newcommand{\mfigdown}[3][1]{\begin{marginfigure}[2.2cm]\centering\resizebox{#1\linewidth}{!}{#2}\caption{#3}\end{marginfigure}}
 \newcommand{\tfig}[3][!t]{\begin{figure}[#1]\centering\resizebox{0.78\linewidth}{!}{#2}\caption{#3}\end{figure}}
 \newcommand{\wfig}[3][t]{\begin{figure*}[!#1]\centering\resizebox{0.8\linewidth}{!}{#2}\caption{#3}\end{figure*}}
 
@@ -229,3 +231,21 @@
   \node[bx,minimum width=2cm,fill=smk!30] (b) at (3.4,-1.5) {key \texttt{\ldots bbb}};
   \draw[ar] (c1)--(a); \draw[ar] (c2)--(b); \draw[ar] (c1)--(c2);
 \end{tikzpicture}}{Each commit points to the checksum of the data as it was then.}}
+
+% ---- DataLad Lesson 1
+\newcommand{\figLayers}{\mfig[0.95]{\begin{tikzpicture}[font=\small]
+  \node[bx,minimum width=3.4cm,fill=smk!30] (a) at (0,0) {\textbf{git-annex}\\{\scriptsize large files, copies}};
+  \node[bx,minimum width=3.4cm] (g) at (0,-1.9) {\textbf{Git}\\{\scriptsize history, text, pointers}};
+  \draw[ar] (g)--(a);
+  \draw[dashed,black!50,rounded corners] (-2.1,0.95) rectangle (2.1,-2.85);
+  \node[font=\scriptsize,anchor=south] at (0,0.95) {DataLad dataset};
+\end{tikzpicture}}{A dataset is a Git repository with an annex, plus a dataset ID.}}
+
+\newcommand{\figDLFlow}{\mfigdown[0.72]{\begin{tikzpicture}[font=\small]
+  \node[gy,minimum width=3.6cm] (w) at (0,0) {files in the dataset};
+  \node[bx,minimum width=1.7cm] (s) at (-1.0,-1.7) {\texttt{save}};
+  \node[bx,minimum width=1.7cm,fill=smk!30] (r) at (1.0,-1.7) {\texttt{run}};
+  \node[gy,minimum width=3.6cm] (h) at (0,-3.4) {history};
+  \draw[ar] (s |- w.south)--(s); \draw[ar] (r |- w.south)--(r);
+  \draw[ar] (s)--(s |- h.north); \draw[ar] (r)--(r |- h.north);
+\end{tikzpicture}}{\texttt{save} records what changed; \texttt{run} also records the command that made it.}}
