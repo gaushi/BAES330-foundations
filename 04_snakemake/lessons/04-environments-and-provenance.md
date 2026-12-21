@@ -189,13 +189,18 @@ snakemake --cores 2
 ```bash
 cd ~
 rm -rf snakemake-copy && mkdir snakemake-copy
-cp -r snakemake-practice/{Snakefile,config,envs,report,data} snakemake-copy/ 2>/dev/null
+cp -rL snakemake-practice/{Snakefile,config,envs,report,data} snakemake-copy/ 2>/dev/null   # -L: copy file contents, not symlinks
 cd snakemake-copy
 snakemake --cores 2                   # needs no conda here; a rule with `conda:` would also need --use-conda
 diff results/summary.tsv ../snakemake-practice/results/summary.tsv && echo IDENTICAL
 cd .. && rm -rf snakemake-copy
 ```
 Same code + config + data → identical results. *This* is reproducibility.
+
+> **Why `cp -rL`?** If `~/snakemake-practice` is a DataLad dataset (as after the Snakemake 2–3 session),
+> `data/*.fastq` are *symlinks* into `.git/annex/objects/`. A plain `cp -r` copies the symlinks, which
+> point nowhere in the new folder, and Snakemake stops with `MissingInputException ... data/sample1.fastq`.
+> `-L` copies the file contents instead. (The proper tool for sharing a dataset is `datalad clone`, Lesson 5.)
 
 ### On your own
 
