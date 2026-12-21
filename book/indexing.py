@@ -118,7 +118,12 @@ def add_index(tex):
                 key = ("concept", name)
                 if key in done:
                     continue
-                m = re.search(r"(?<![\w\\{-])" + rx, ln, re.I)
+                urls = [(u.start(), u.end()) for u in re.finditer(r"\\(?:url|href)\{[^}]*\}", ln)]
+                m = None
+                for cand in re.finditer(r"(?<![\w\\{-])" + rx, ln, re.I):
+                    if not any(a <= cand.start() < b for a, b in urls):   # never index inside a web address
+                        m = cand
+                        break
                 if m:
                     inserts.append((m.end(), "\\index{" + name.replace("@", "") + "}"))
                     done.add(key)

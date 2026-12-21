@@ -2,7 +2,7 @@
 """Build the Tufte-style manual from the course Markdown lessons.
 
 Usage: python3 build.py          (needs pandoc, xelatex, the tufte-latex package)
-Reads  ../01_git/*.md, ../02_git-annex/*.md and ../03_datalad/dl-lesson-0[1-3]*.md and ../04_snakemake/lessons/01-*.md; writes build/*.tex and the PDF.
+Reads  ../01_git/*.md, ../02_git-annex/*.md and ../03_datalad/dl-lesson-0[1-3]*.md and ../04_snakemake/lessons/0[1-5]-*.md; writes build/*.tex and the PDF.
 """
 import re, subprocess, sys, pathlib
 from indexing import add_index
@@ -15,7 +15,7 @@ BUILD.mkdir(exist_ok=True)
 EMOJI = {  # not in the book fonts: replace with words
     "⚠️ ": "CAUTIONSYMBOL ", "⚠️": "CAUTIONSYMBOL", "⚠ ": "CAUTIONSYMBOL ", "⚠": "CAUTIONSYMBOL",  # -> \cautionmark (a drawn triangle)
     "✅": "Yes:", "❌": "No:", "💡": "Tip:", "📝": "Note:", "🧹": "Clean up:",
-    "🛑": "Stop:", "🎉": "", "⭐": "", "⏱️": "Timing:", "⏱": "Timing:", "🔥": "", "\ufe0f": "",
+    "🛑": "Stop:", "🎉": "", "🏆": "", "⭐": "", "⏱️": "Timing:", "⏱": "Timing:", "🔥": "", "\ufe0f": "",
 }
 MARGIN_MAX = 330
 DEMOTE_FILE = HERE / "demote.txt"      # keys of margin notes that did not fit on their page (written by fit_margins.py)
@@ -52,6 +52,8 @@ FIGURES = {
     ("sm-lesson-02", "Wildcards: one rule"): ["figWildcard"],
     ("sm-lesson-02", "The DAG"): ["figDAG"],
     ("sm-lesson-03", "`threads` and `resources`"): ["figThreads"],
+    ("sm-lesson-04", "Which version of the tool"): ["figEnvRecipe"],
+    ("sm-lesson-05", "Scaling to a cluster"): ["figCluster"],
 }   # blockquotes shorter than this become margin notes
 
 
@@ -240,10 +242,12 @@ def main():
         stem = f"dl-lesson-0{n}"
         chapters.append((stem, chapter(f.read_text(encoding="utf-8"), f"DataLad Lesson {n}: {dl_titles[n]}", stem=stem)))
 
-    # Snakemake (so far: Lessons 1-3)
+    # Snakemake (Lessons 1-5)
     sm_titles = {1: ("01-first-rules.md", "Your First Rules"),
                  2: ("02-wildcards-and-dag.md", "Wildcards and the DAG"),
-                 3: ("03-config-logs-resources.md", "Config, Logs and Resources")}
+                 3: ("03-config-logs-resources.md", "Config, Logs and Resources"),
+                 4: ("04-environments-and-provenance.md", "Environments and Provenance"),
+                 5: ("05-real-projects.md", "Real Projects")}
     for n, (fname, title) in sm_titles.items():
         stem = f"sm-lesson-0{n}"
         sm = ROOT / "04_snakemake" / "lessons" / fname

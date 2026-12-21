@@ -313,3 +313,17 @@
   \node[anchor=west] at (-0.2,-0.4) {\texttt{threads: 2}};
   \node[w] at (0.45,-1.15) {A}; \node[w] at (1.45,-1.15) {B}; \node[w] at (2.45,-1.15) {C};
 \end{tikzpicture}}{With \texttt{--cores 2}: 2 rounds for one-thread jobs, 3 for two-thread jobs.}}
+
+% ---- Snakemake Lessons 4 and 5
+\newcommand{\figEnvRecipe}{\mfig[0.95]{\begin{tikzpicture}[font=\small]
+  \node[bx,minimum width=3.9cm] (r) at (0,0) {\scriptsize \texttt{envs/seqtk.yaml}\\\textbf{in Git}: the recipe};
+  \node[gy,minimum width=3.9cm] (e) at (0,-1.9) {\scriptsize \texttt{.snakemake/conda/}\\built per machine, \emph{not} in Git};
+  \draw[ar] (r)--node[right,font=\scriptsize]{build}(e);
+\end{tikzpicture}}{Share the recipe, not the built environment.}}
+
+\newcommand{\figCluster}{\mfig[0.95]{\begin{tikzpicture}[font=\small]
+  \node[gy,minimum width=3.9cm] (s) at (0,0) {\scriptsize \texttt{Snakefile}\\unchanged};
+  \node[bx,minimum width=3.9cm,fill=smk!30] (p) at (0,-1.9) {\scriptsize profile\\executor, limits, defaults};
+  \node[bx,minimum width=3.9cm] (c) at (0,-3.8) {\scriptsize SLURM jobs\\\texttt{threads}, \texttt{resources} become the request};
+  \draw[ar] (s)--(p); \draw[ar] (p)--(c);
+\end{tikzpicture}}{The workflow stays the same; the profile says where and how it runs.}}

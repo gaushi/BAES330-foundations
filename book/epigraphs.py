@@ -52,6 +52,10 @@ EPIGRAPHS = {
                      "Andrew Hunt and David Thomas, The Pragmatic Programmer, 1999 (the DRY principle)"),
     "sm-lesson-03": ("Config varies substantially across deploys, code does not.",
                      "The Twelve-Factor App, III. Config"),
+    "sm-lesson-04": ("You can\u2019t trust code that you did not totally create yourself.",
+                     "Ken Thompson, Reflections on Trusting Trust, 1984 (Turing Award lecture)"),
+    "sm-lesson-05": ("A distributed system is one in which the failure of a computer you didn\u2019t even know existed can render your own computer unusable.",
+                     "Leslie Lamport, email to a DEC SRC bulletin board, 28 May 1987"),
     "annex-intro": [
         ("Git\u2019s man page calls it \u201ca stupid content tracker\u201d. With git-annex, git is instead "
          "\u201ca stupid filename and metadata tracker\u201d.",
