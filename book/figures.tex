@@ -2,8 +2,8 @@
 \newcommand{\mfig}[3][1]{\begin{marginfigure}\centering\resizebox{#1\linewidth}{!}{#2}\caption{#3}\end{marginfigure}}
 % like \mfig but shifted up by 5 cm (for figures that sit near the bottom of a page)
 \newcommand{\mfigup}[3][1]{\begin{marginfigure}[-5cm]\centering\resizebox{#1\linewidth}{!}{#2}\caption{#3}\end{marginfigure}}
-% like \mfig but shifted down by 2.2 cm (for a second figure that would collide with one just above it)
-\newcommand{\mfigdown}[3][1]{\begin{marginfigure}[2.2cm]\centering\resizebox{#1\linewidth}{!}{#2}\caption{#3}\end{marginfigure}}
+% like \mfig but shifted down by 0.4 cm (for a second figure that would collide with one just above it)
+\newcommand{\mfigdown}[3][1]{\begin{marginfigure}[0.4cm]\centering\resizebox{#1\linewidth}{!}{#2}\caption{#3}\end{marginfigure}}
 \newcommand{\tfig}[3][!t]{\begin{figure}[#1]\centering\resizebox{0.78\linewidth}{!}{#2}\caption{#3}\end{figure}}
 \newcommand{\wfig}[3][t]{\begin{figure*}[!#1]\centering\resizebox{0.8\linewidth}{!}{#2}\caption{#3}\end{figure*}}
 
@@ -233,7 +233,7 @@
 \end{tikzpicture}}{Each commit points to the checksum of the data as it was then.}}
 
 % ---- DataLad Lesson 1
-\newcommand{\figLayers}{\mfig[0.95]{\begin{tikzpicture}[font=\small]
+\newcommand{\figLayers}{\mfigup[0.78]{\begin{tikzpicture}[font=\small]
   \node[bx,minimum width=3.4cm,fill=smk!30] (a) at (0,0) {\textbf{git-annex}\\{\scriptsize large files, copies}};
   \node[bx,minimum width=3.4cm] (g) at (0,-1.9) {\textbf{Git}\\{\scriptsize history, text, pointers}};
   \draw[ar] (g)--(a);
