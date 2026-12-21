@@ -160,6 +160,9 @@ datalad status --annex all
   \small \textbf{Expected:} the FASTQ files are symlinks, \cmd{README.md} is a normal file.
   \smallskip
 
+  \small \textbf{Which checksum?} The symlink target starts with \cmd{MD5E-}: DataLad's default. git-annex uses \cmd{SHA256E}; either works with either tool, and one repository can mix both. \textbf{MD5:} fast and short, catches accidental damage, but cryptographically broken (no protection against deliberate tampering).
+  \smallskip
+
   \small \textbf{If \cmd{whereis} says ``did not match any file(s) known to git'':} step 1 was skipped or run in the wrong folder.
 \end{frame}
 

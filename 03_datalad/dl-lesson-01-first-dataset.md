@@ -117,6 +117,19 @@ git show --stat HEAD
 head -4 raw/sample1_R1.fastq        # reads normally
 ```
 
+> **Which checksum?** Look at the symlink target in the `ls -l raw` output: the key starts
+> with `MD5E-` (the `E` means the file extension is kept). DataLad's default backend is
+> `MD5E`; plain git-annex uses `SHA256E`. Either works with either tool, because every key
+> records the backend that made it, and one repository can mix both.
+>
+> **MD5 pros and cons:** it is fast, its keys are short, and it reliably catches accidental
+> corruption; but it is cryptographically broken, so it cannot guard against someone crafting a
+> different file with the same checksum. SHA-256 is slower and its keys are longer, but it is not
+> broken.
+>
+> To use SHA-256 for new files, add `* annex.backend=SHA256E` to `.gitattributes` and `datalad save` it. Old files
+> keep their keys unless you run `git annex migrate`.
+
 ### Part D — Locked by default, unlock deliberately
 
 ```bash
