@@ -69,6 +69,25 @@
 
 \input{dl-frames-lesson3.tex}
 
+\begin{frame}[fragile]{Two tools, two jobs}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[gy,minimum width=2.3cm,minimum height=1.1cm,text width=2.1cm] (i) at (-5.2,0) {\scriptsize inputs\\(\texttt{get} first)};
+    \draw[rounded corners,draw=smk,thick,fill=smk!6] (-3.7,-1.05) rectangle (2.6,1.05);
+    \node[font=\scriptsize,anchor=north west] at (-3.6,1.0) {\textbf{datalad run}: records what was run};
+    \node[bx,fill=smk!25,minimum width=5.0cm,minimum height=0.9cm,text width=4.8cm] (sm) at (-0.55,-0.25) {\footnotesize\textbf{snakemake}\\[-1pt]\scriptsize decides what must run};
+    \node[bx,minimum width=2.6cm,minimum height=1.1cm,text width=2.4cm] (c) at (5.0,0) {\scriptsize one commit with the record};
+    \draw[ar] (i)--(-3.7,0); \draw[ar] (2.6,0)--(c);
+  \end{tikzpicture}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+echo ".snakemake/" > .gitignore       # keep Snakemake's bookkeeping out of Git
+datalad save -m "Add Snakefile" Snakefile .gitignore
+datalad run -m "Run the workflow" -i raw/sample1_R1.fastq \
+    -o results/sample1.count.txt "snakemake --cores 1"
+\end{lstlisting}
+  \small Yes, they work together. Today: Snakemake alone. Later: the pair, as above.
+\end{frame}
+
 \input{../../04_snakemake/slides/sm-frames-lesson1.tex}
 
 \begin{frame}{At home}
