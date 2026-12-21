@@ -72,7 +72,8 @@ datalad run -m "Run the workflow" -i raw/sample1_R1.fastq \
     -o results/sample1.count.txt "snakemake --cores 1"
 git log -1                            # the record: command, inputs, outputs
 \end{lstlisting}
-  \small Save the \cmd{Snakefile} and \cmd{.gitignore} \emph{first}: the dataset must be clean, and without the \cmd{.gitignore} Snakemake's \cmd{.snakemake/} files would be committed too.
+  \small Save the \cmd{Snakefile} and \cmd{.gitignore} \emph{first}: the dataset must be clean.\\
+  \textbf{Existing folder}, e.g. \cmd{\textasciitilde/snakemake-practice}? Run \cmd{datalad create --force .} there first, add the Lesson 1 size rule to \cmd{.gitattributes}, then \cmd{datalad save}.
 \end{frame}
 
 \begin{frame}[fragile]{Activity 8c: what makes it run again?}
