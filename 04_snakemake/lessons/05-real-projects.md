@@ -78,8 +78,10 @@ git tag -a v1.0 -m "Results for the paper"
 - Snakemake follows annex symlinks transparently, and still re-runs only what changed.
 - `datalad rerun <commit>` replays the exact invocation later. If every result comes out
   byte-identical, DataLad reports `save (notneeded)` — a free reproducibility test.
-- To reproduce elsewhere: `datalad clone` → `datalad get data` → `snakemake --use-conda --cores N`
-  (or `datalad rerun`).
+- To reproduce elsewhere: `datalad clone` → `datalad get data` → delete `results/` →
+  `snakemake --use-conda --cores N` (Part D). Do not rely on `datalad rerun` in a fresh clone:
+  it removes the recorded outputs first, but Snakemake sees that the final tables still
+  exist and does not rebuild the intermediate files, so the new commit would *delete* them.
 
 > **Without DataLad?** The same thing works with plain git-annex: `git annex get data`,
 > `snakemake`, `git annex add .`, `git commit`. You just lose the automatic run record.
@@ -234,6 +236,8 @@ cat results/summary.tsv
 git log -1                            # the JSON record: command, inputs, outputs
 snakemake --report report.html        # still available; ignored by Git
 ```
+*(If `--report` stops with "Python package pygments must be installed", run `pip install pygments`
+once; a pip-installed Snakemake does not bring it along. See Lesson 4, Part C.)*
 
 ### Part C — Change a parameter, rerun, replay
 
@@ -272,12 +276,18 @@ rm -rf results
 snakemake -n                          # now the full job list appears
 snakemake --cores 2
 diff results/summary.tsv ~/snakemake-project/results/summary.tsv && echo REPRODUCED
-datalad status                        # type changes: recomputed files are plain files, not annex symlinks
+datalad status                        # results/filtered/*: modified (symlink): recomputed files are plain files, not annex symlinks
 git restore results                   # go back to the committed versions
 cd ~ && chmod -R u+w snakemake-clone && rm -rf snakemake-clone
 ```
 The clone carries the full history, so `git log` tells any reader *exactly how* the
 results were made: the `[DATALAD RUNCMD]` commits.
+
+> **Trap: `datalad rerun` in a fresh clone.** Try `datalad rerun HEAD` in a new clone (after
+> `datalad get data`). DataLad deletes the annexed outputs it recorded (`results/filtered/*`),
+> Snakemake finds the final tables already present and rebuilds nothing, and the new commit
+> *deletes* three files. `datalad rerun` is a good check in the dataset where the run was made
+> (Part C); to reproduce in a clone, delete `results/` and run Snakemake, as above.
 
 ### Part E — Failures and resuming
 
@@ -316,20 +326,21 @@ Extend the project so that it:
 2. has a `log:` on every rule and a per-rule conda env where you use an external tool;
 3. passes `snakemake --lint` with as few warnings as you can manage;
 4. produces a `report.html`;
-5. is recorded with `datalad run`, so that `datalad clone` + `datalad get data` +
-   `datalad rerun` (or `snakemake --cores 2`) reproduces `results/summary.tsv` exactly;
+5. is recorded with `datalad run`, so that `datalad clone` + `datalad get data` + deleting
+   `results/` + `snakemake --cores 2` reproduces `results/summary.tsv` exactly;
 6. has a `README.md` explaining how to run it, using the checklist from Lesson 4.
 
 ### On your own
 
 1. Write a SLURM profile `profiles/slurm/config.yaml` for *your* cluster (partition,
-   account, default memory/time) — don't run it yet; ask your admins to review it.
+   account, default memory/time) — don't run it yet; ask your admins to review it. (Without the
+   plugin, Snakemake answers `invalid choice: 'slurm'`; that is expected on a laptop.)
 2. Browse the [Snakemake workflow catalog](https://snakemake.github.io/snakemake-workflow-catalog/)
    and open one pipeline in your field. Find its `workflow/Snakefile`, `config/` and `envs/`.
 3. Add a tiny reference genome under `resources/` with `datalad download-url` (or as a
    subdataset — DataLad Lesson 4) and use it in a rule.
 4. Combine DataLad Lesson 6 with this one: record a run with `datalad containers-run`
-   so the container image is part of the provenance.
+   so the container image is part of the provenance (needs the extension: `pip install datalad-container`).
 
 ### Questions
 
