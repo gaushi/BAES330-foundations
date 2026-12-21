@@ -3,25 +3,13 @@
 
 \title{Foundations of Reproducibility in Bioinformatics}
 \author{Gautam Shirsekar, Ph.D.}
+\usetikzlibrary{calc}
+\newcommand{\covertitle}[1]{\fontsize{57.5}{62}\selectfont #1}
 
 \begin{document}
 \frontmatter
 % Tufte's own \maketitle breaks on current LaTeX kernels (soul + \MakeUppercase), so the title page is set by hand
-\begin{fullwidth}
-\thispagestyle{empty}
-\vspace*{0.2\textheight}
-{\fontsize{40}{46}\selectfont Foundations of\\[0.1em]Reproducibility in\\[0.1em]Bioinformatics\par}
-\vspace{1.2em}
-{\color{smk}\rule{3cm}{2.5pt}\par}
-\vspace{1.2em}
-{\Large\itshape A hands-on manual for BAES330\par}
-\vspace*{\fill}
-{\Large Gautam Shirsekar, Ph.D.\par}
-\smallskip
-{\large University of Tennessee, Knoxville\par}
-\smallskip
-{\small Draft of \today\ \textbullet\ covers Sessions 1--6\par}
-\end{fullwidth}
+\input{cover.tex}
 \cleardoublepage
 
 \newpage
@@ -31,7 +19,7 @@
 \vspace*{\fill}
 \noindent\textsc{About this manual}\par
 \small
-This manual collects the hands-on lessons of the course BAES330 (Spring 2027). It is generated from the course's Markdown lessons, so the text here and the lessons in the course repository are the same.\par
+This manual collects the hands-on lessons of the course BAES330 (Spring 2027) at the University of Tennessee, Knoxville. Draft of \today. It is generated from the course's Markdown lessons, so the text here and the lessons in the course repository are the same.\par
 \textbf{This draft covers} Git and GitHub (Lessons 1--8), git-annex (introduction and Lessons 1--4) and DataLad Lesson 1, with the Git and git-annex cheat sheets. The remaining DataLad lessons, Snakemake and the FAIR principles will be added as the course reaches them.\par
 \textbf{License.} The written material is released under the Creative Commons Attribution 4.0 International license (CC BY 4.0). You may share and adapt it, including for teaching, if you give credit (``Gautam Shirsekar, Foundations of Reproducibility in Bioinformatics'' with a link to the course repository), link to the license, and say whether you made changes. Third-party tools named here (Git, git-annex and others) have their own licenses. The data in the lessons is synthetic.\par
 \textbf{Typeset} with the Tufte-\LaTeX{} book class. Short notes appear in the margin; commands to type appear in ruled blocks.\par
