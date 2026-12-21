@@ -1,0 +1,16 @@
+# Session slides
+
+One PDF per class session, in one place. The sources stay with their lessons (`../01_git/slides/`,
+`../02_git-annex/slides/`, `../03_datalad/slides/`); `update.sh` copies the built decks here.
+
+| Session | Date | Deck | Pages |
+|---------|------|------|-------|
+| 1 | Tue Jan 19 | [`session1-git-basics.pdf`](session1-git-basics.pdf) | 21 |
+| 2 | Thu Jan 21 | [`session2-undo-and-branches.pdf`](session2-undo-and-branches.pdf) | 31 |
+| 3 | Tue Jan 26 | [`session3-conflicts-and-remotes.pdf`](session3-conflicts-and-remotes.pdf) | 24 |
+| 4 | Thu Jan 28 | [`session4-pull-requests.pdf`](session4-pull-requests.pdf) | 27 |
+| 5 | Tue Feb 2 | [`session5-git-annex-first-repository.pdf`](session5-git-annex-first-repository.pdf) | 18 |
+| 6 | Thu Feb 4 | [`session6-keeping-data-safe.pdf`](session6-keeping-data-safe.pdf) | 21 |
+
+Later sessions are added here as they are built. The part introductions (`git-intro.pdf`,
+`annex-intro.pdf`, `datalad-intro.pdf`) stay in their `slides/` folders.
