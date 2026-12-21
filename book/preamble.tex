@@ -52,3 +52,9 @@
 \usepackage{newunicodechar}
 \newunicodechar{→}{\iffontchar\font"2192 \symbol{"2192}\else\ensuremath{\rightarrow}\fi}
 \newunicodechar{≠}{\iffontchar\font"2260 \symbol{"2260}\else\ensuremath{\neq}\fi}
+
+% Caution symbol: one drawn warning triangle, used wherever the lessons carry a warning sign.
+\newcommand{\cautionmark}{\raisebox{-0.12em}{\begin{tikzpicture}[baseline=0pt]
+  \draw[line width=0.5pt,draw=red!60!black,fill=orange!35,line join=round] (-0.62em,0) -- (0.62em,0) -- (0,1.0em) -- cycle;
+  \node[font=\bfseries\fontsize{5.5}{5.5}\selectfont,inner sep=0pt] at (0,0.34em) {!};
+\end{tikzpicture}}\,}

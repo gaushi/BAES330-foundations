@@ -12,7 +12,7 @@ BUILD = HERE / "build"
 BUILD.mkdir(exist_ok=True)
 
 EMOJI = {  # not in the book fonts: replace with words
-    "⚠️ ": "Caution: ", "⚠️": "Caution:", "⚠ ": "Caution: ", "⚠": "Caution:",
+    "⚠️ ": "CAUTIONSYMBOL ", "⚠️": "CAUTIONSYMBOL", "⚠ ": "CAUTIONSYMBOL ", "⚠": "CAUTIONSYMBOL",  # -> \cautionmark (a drawn triangle)
     "✅": "Yes:", "❌": "No:", "💡": "Tip:", "📝": "Note:", "🧹": "Clean up:",
     "🛑": "Stop:", "🎉": "", "⭐": "", "⏱️": "Timing:", "⏱": "Timing:", "🔥": "", "\ufe0f": "",
 }
@@ -57,7 +57,7 @@ def pandoc(md, fmt="markdown", extra=()):
 
 
 def clean(md):
-    md = re.sub(r"[ ]*(?:⚠️|⚠)(?=\s*(?:\||$))", " (caution)", md, flags=re.M)
+    md = re.sub(r"[ ]*(?:⚠️|⚠)(?=\s*(?:\||$))", " CAUTIONSYMBOL", md, flags=re.M)
     for k, v in EMOJI.items():
         md = md.replace(k, v)
     # details/answers -> a normal heading
@@ -186,7 +186,10 @@ def chapter(md, title=None, stem=None):
     if stem:
         md = add_figures(md, stem)
     md = link_footnotes(margin_notes(md))
-    return fix_code(pandoc(md))
+    tex = fix_code(pandoc(md))
+    # one drawn warning triangle everywhere (heading text gets a plain-text fallback for the PDF bookmarks)
+    tex = re.sub(r"(\\(?:sub)*section\{[^\n]*?)CAUTIONSYMBOL", r"\1\\texorpdfstring{\\cautionmark{}}{}", tex)
+    return tex.replace("CAUTIONSYMBOL", "\\cautionmark{}")
 
 
 def section(md, start, end=None):
