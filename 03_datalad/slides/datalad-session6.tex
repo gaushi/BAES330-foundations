@@ -181,6 +181,23 @@ ls -l raw/sample1_R1.fastq                # a symlink again
   \small \cmd{save} adds the new content and locks the file again. The old version is still in the annex.
 \end{frame}
 
+\begin{frame}{Before 5d: what does \texttt{create -c text2git} do?}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[bx,minimum width=3.4cm,minimum height=1.3cm,text width=3.2cm] (c1) at (-4.0,3.2) {\footnotesize\cmd{datalad create}\\[1pt]\scriptsize a new, empty dataset};
+    \node[bx,fill=smk!25,minimum width=3.4cm,minimum height=1.3cm,text width=3.2cm] (c2) at (0,3.2) {\footnotesize\cmd{-c text2git}\\[1pt]\scriptsize then run the ready-made recipe (``procedure'') \texttt{cfg\_text2git}};
+    \node[bx,minimum width=3.4cm,minimum height=1.3cm,text width=3.2cm] (c3) at (4.0,3.2) {\footnotesize\cmd{.gitattributes}\\[1pt]\scriptsize gets one rule: text $\to$ Git, binary $\to$ annex};
+    \draw[ar] (c1)--(c2); \draw[ar] (c2)--(c3);
+    \node[gy,minimum width=2.4cm] (f) at (-4.4,0.6) {\footnotesize a file arrives};
+    \node[bx,minimum width=2.6cm] (d) at (-1.2,0.6) {\footnotesize\textbf{text or binary?}\\[1pt]\scriptsize (file type, not size)};
+    \node[bx,minimum width=4.6cm,fill=red!12,draw=red!60!black] (g) at (3.4,1.4) {\footnotesize\textbf{text} $\to$ plain \textbf{Git}\\[1pt]\scriptsize FASTQ, SAM, VCF, BED, FASTA, TSV};
+    \node[bx,minimum width=4.6cm] (a) at (3.4,-0.2) {\footnotesize\textbf{binary} $\to$ \textbf{annex}\\[1pt]\scriptsize \texttt{.bam}, \texttt{.fastq.gz}, images};
+    \draw[ar] (f)--(d); \draw[ar] (d.east)--(g.west); \draw[ar] (d.east)--(a.west);
+  \end{tikzpicture}
+
+  \small \textbf{The trap:} a FASTQ file is \emph{text}, so a 20 GB FASTQ goes straight into Git history. Next: see it happen.
+\end{frame}
+
 \begin{frame}[fragile]{Activity 5d: the text2git trap}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 cd ~/datalad-course
