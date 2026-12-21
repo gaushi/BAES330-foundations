@@ -1,0 +1,151 @@
+% Snakemake Lesson 2 frames (session 8): wildcards, expand, the DAG; Activities 9a-9d.
+
+\begin{frame}{One rule, many samples}
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[gy,minimum width=8.6cm,text width=8.4cm] (a) at (-2.6,1.9) {\footnotesize you ask for \cmd{results/sample2.read\_count.txt}};
+    \node[bx,fill=smk!25,minimum width=8.6cm,text width=8.4cm] (b) at (-2.6,0) {\footnotesize the rule's output pattern is \cmd{results/\{sample\}.read\_count.txt}\\[-1pt]\scriptsize so Snakemake sets \cmd{sample = sample2}};
+    \node[bx,minimum width=8.6cm,text width=8.4cm] (c) at (-2.6,-1.9) {\footnotesize the input pattern \cmd{data/\{sample\}.fastq} becomes \cmd{data/sample2.fastq}};
+    \draw[ar] (a)--node[right,lab]{match}(b);
+    \draw[ar] (b)--node[right,lab]{fill in}(c);
+    \node[align=left,font=\small,text width=4.4cm,anchor=west] at (2.4,0) {Ask for \cmd{sample3} instead and the same rule works.\\[4pt]\textbf{One rule now serves every sample.}};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}[fragile]{Asking for many files}
+  \cmd{rule all} must \emph{ask} for every result. Two helpers build the list:
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\scriptsize]
+SAMPLES = ["sample1", "sample2", "sample3"]
+expand("results/{sample}.gc.txt", sample=SAMPLES)
+#  -> ["results/sample1.gc.txt", "results/sample2.gc.txt", "results/sample3.gc.txt"]
+
+SAMPLES = sorted(glob_wildcards("data/{sample}.fastq").sample)   # look in the folder
+\end{lstlisting}
+  \begin{itemize}
+    \item The \textbf{output} pattern decides which wildcards exist; \cmd{input} may only use those.
+    \item Wildcards match \emph{anything}, so keep patterns specific.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 9a: one rule for every sample (1/2)}
+  In \cmd{\textasciitilde/snakemake-practice}, replace the \cmd{Snakefile} with parts 1 and 2:
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\fontsize{7.5pt}{9pt}\selectfont]
+SAMPLES = ["sample1", "sample2", "sample3"]
+rule all:
+    input: "results/summary.tsv"
+rule count_reads:
+    input:  "data/{sample}.fastq"
+    output: "results/{sample}.read_count.txt"
+    shell:  "echo $(( $(wc -l < {input}) / 4 )) > {output}"
+rule gc_content:
+    input:  "data/{sample}.fastq"
+    output: "results/{sample}.gc.txt"
+    shell:
+        """
+        awk 'NR % 4 == 2 {{ total += length($0); gc += gsub(/[GC]/, "") }}
+             END {{ printf "%.3f\\n", gc / total }}' {input} > {output}
+        """
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 9a: one rule for every sample (2/2)}
+  Add at the end of the \cmd{Snakefile} (the doubled braces in part 1 are awk's own):
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\scriptsize]
+rule summarize:
+    input:
+        counts = expand("results/{sample}.read_count.txt", sample=SAMPLES),
+        gcs    = expand("results/{sample}.gc.txt", sample=SAMPLES)
+    output: "results/summary.tsv"
+    run:
+        with open(output[0], "w") as out:
+            out.write("sample\treads\tgc_fraction\n")
+            for sample, c, g in zip(SAMPLES, input.counts, input.gcs):
+                out.write(f"{sample}\t{open(c).read().strip()}\t{open(g).read().strip()}\n")
+\end{lstlisting}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+rm -rf results                      # start clean
+snakemake -n                        # the job table: how many jobs of each rule?
+snakemake --cores 3                 # up to 3 jobs at the same time
+cat results/summary.tsv
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{The DAG: which jobs wait for which}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,
+      j/.style={draw=smk,rounded corners,fill=smk!10,font=\tiny,minimum width=2.1cm,minimum height=0.5cm,inner sep=2pt},
+      f/.style={draw=black!50,rounded corners,fill=black!5,font=\tiny,minimum width=2.3cm,minimum height=0.5cm,inner sep=2pt},
+      a/.style={-{Latex[length=1.4mm]},thick}]
+    \foreach \i/\y in {1/1.9,2/0,3/-1.9}{
+      \node[f] (d\i) at (-6,\y) {data/sample\i.fastq};
+      \node[j] (c\i) at (-2.6,\y+0.42) {count\_reads (sample\i)};
+      \node[j] (g\i) at (-2.6,\y-0.42) {gc\_content (sample\i)};
+      \draw[a] (d\i)--(c\i); \draw[a] (d\i)--(g\i);
+    }
+    \node[j,fill=smk!25,minimum width=1.8cm] (s) at (1.2,0) {summarize};
+    \node[j,minimum width=1.0cm] (al) at (3.6,0) {all};
+    \foreach \i in {1,2,3}{ \draw[a] (c\i)--(s); \draw[a] (g\i)--(s); }
+    \draw[a] (s)--(al);
+  \end{tikzpicture}
+  \par\smallskip
+  \small \textbf{8 jobs}, and the six at the left do not depend on each other, so they can run \emph{at the same time}.\\
+  \cmd{--dag} draws one box per \emph{job} (8); \cmd{--rulegraph} one per \emph{rule} (4).
+\end{frame}
+
+\begin{frame}[fragile]{Activity 9b: look at the graph}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+snakemake --dag | dot -Tpng > dag.png
+snakemake --rulegraph | dot -Tpng > rulegraph.png
+\end{lstlisting}
+  Open both PNG files in an image viewer.
+  \begin{itemize}
+    \item How many boxes in each? Why?
+    \item Which jobs could start at the same moment?
+  \end{itemize}
+  \small (\cmd{dot} comes from Graphviz. If it is missing, skip the pictures: the diagram on the previous slide is the same graph.)
+\end{frame}
+
+\begin{frame}[fragile]{Activity 9c: change one sample, predict first}
+  \textbf{Before running:} which jobs will \cmd{snakemake -n} plan after sample2 changes?
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+snakemake --cores 3                 # nothing to do
+printf "@extra\nGGGG\n+\nIIII\n" >> data/sample2.fastq     # change ONE sample
+snakemake -n                        # read the reasons: was your prediction right?
+snakemake --cores 3
+cat results/summary.tsv             # sample2 now has 2001 reads
+\end{lstlisting}
+  \small Only the jobs that depend on \cmd{sample2} re-run, plus \cmd{summarize} and \cmd{all}.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 9d: add a sample}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+python3 - <<'EOF'
+import random
+random.seed(11)
+with open("data/sample4.fastq", "w") as f:
+    for r in range(500):
+        n = random.randint(50, 150)
+        f.write(f"@read{r}\n{''.join(random.choice('ACGT') for _ in range(n))}\n+\n{'I'*n}\n")
+EOF
+snakemake -n                        # nothing planned. Why?
+\end{lstlisting}
+  Now edit line 1 of the \cmd{Snakefile} to add \cmd{"sample4"}:
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+snakemake -n                        # how many jobs now?
+snakemake --cores 3
+cat results/summary.tsv
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Activity 9e: let Snakemake find the samples}
+  Replace line 1 of the \cmd{Snakefile} with
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\scriptsize]
+SAMPLES = sorted(glob_wildcards("data/{sample}.fastq").sample)
+\end{lstlisting}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+snakemake -n                        # all up to date?
+cp data/sample4.fastq data/sample5.fastq
+snakemake -n                        # sample5 is picked up automatically
+rm data/sample5.fastq
+\end{lstlisting}
+  \small No list to maintain. Lesson 3 moves the list into a config file instead: it states which samples you \emph{intend} to analyze.
+\end{frame}

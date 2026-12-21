@@ -1,0 +1,101 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{textcomp}
+\AtBeginDocument{\lstset{upquote=true}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{microtype}
+\DisableLigatures{encoding=*,family=tt*}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{smk}{HTML}{FF8200}
+\setbeamercolor{frametitle}{bg=smk,fg=white}
+\setbeamercolor{progress bar}{fg=smk}
+\newcommand{\labroot}{../../slides/}
+\input{../../slides/lab-footer.tex}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{black!5},
+  frame=single, rulecolor=\color{black!20},
+  breaklines=true, showstringspaces=false, columns=fullflexible
+}
+
+\newcommand{\cmd}[1]{\texttt{#1}}
+\input{../../slides/tikz-styles.tex}
+
+\title{One Workflow, Many Samples}
+\subtitle{BAES330 Foundations, Session 8}
+\author{Hands-on course}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Today}
+  \small
+  \begin{tabular}{@{}rl@{}}
+    \textbf{5 min} & Recap, and your \cmd{\textasciitilde/snakemake-practice} folder \\
+    \textbf{20 min} & \textbf{Snakemake Lesson 2:} wildcards, \cmd{expand}, the DAG \\
+    \textbf{22 min} & \textbf{Snakemake Lesson 3:} config, \cmd{params}, logs, \cmd{threads}, why jobs re-run \\
+    \textbf{10 min} & \textbf{Demo:} the workflow recorded by DataLad \\
+    \textbf{13 min} & Questions \\
+  \end{tabular}
+  \medskip
+
+  You need \cmd{\textasciitilde/snakemake-practice} from last session, with \cmd{data/sample1..3.fastq}. Run \cmd{conda activate datalad} first if \cmd{snakemake} is not found.
+\end{frame}
+
+\begin{frame}{Recap: predict}
+  Last session you wrote your first rule.
+  \medskip
+  \begin{itemize}
+    \item You ran \cmd{snakemake --cores 1} twice. What does the second run say, and why?
+    \item A bare \cmd{touch data/sample1.fastq} did not re-run the job. What did?
+    \item Where does a \cmd{datalad run} record come from, if Snakemake already knows what ran?
+  \end{itemize}
+\end{frame}
+
+\input{sm-frames-lesson2.tex}
+
+\input{sm-frames-lesson3.tex}
+
+\begin{frame}{Now: the same workflow, recorded}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[gy,minimum width=2.3cm,minimum height=1.1cm,text width=2.1cm] (i) at (-5.2,0) {\scriptsize \cmd{data/}\\(\texttt{get} first)};
+    \draw[rounded corners,draw=smk,thick,fill=smk!6] (-3.7,-1.05) rectangle (2.6,1.05);
+    \node[font=\scriptsize,anchor=north west] at (-3.6,1.0) {\textbf{datalad run}: records what was run};
+    \node[bx,fill=smk!25,minimum width=5.0cm,minimum height=0.9cm,text width=4.8cm] (sm) at (-0.55,-0.25) {\footnotesize\textbf{snakemake}\\[-1pt]\scriptsize reads \cmd{config.yaml}, decides what runs};
+    \node[bx,minimum width=2.6cm,minimum height=1.1cm,text width=2.4cm] (c) at (5.0,0) {\scriptsize one commit\\ per run};
+    \draw[ar] (i)--(-3.7,0); \draw[ar] (2.6,0)--(c);
+  \end{tikzpicture}
+  \par\medskip
+  \small Last session you saw this pair on two rules. Today it carries the \emph{whole} project, and the config change becomes part of the history.
+\end{frame}
+
+\input{sm-frames-demo-dataset.tex}
+
+\begin{frame}{At home}
+  \begin{itemize}
+    \item Homework HW5, ``Why did it re-run?'' (posted by your instructor).
+    \item Finish the On your own tasks of Snakemake Lessons 2 and 3.
+    \item Read Snakemake Lesson 4 (environments and provenance). It needs a recent conda: check your machine.
+    \item The graded DataLad mini-task is due Tue Feb 16.
+    \item Keep \texttt{\textasciitilde/snakemake-practice}: it is now a DataLad dataset.
+  \end{itemize}
+  \medskip
+  \textbf{Exit ticket:} one thing I would still get wrong.
+\end{frame}
+
+\end{document}

@@ -1,7 +1,7 @@
 # Session slides
 
 One PDF per class session, in one place. The sources stay with their lessons (`../01_git/slides/`,
-`../02_git-annex/slides/`, `../03_datalad/slides/`); `update.sh` copies the built decks here.
+`../02_git-annex/slides/`, `../03_datalad/slides/`, `../04_snakemake/slides/`); `update.sh` copies the built decks here.
 
 | Session | Date | Deck | Pages |
 |---------|------|------|-------|
@@ -12,6 +12,7 @@ One PDF per class session, in one place. The sources stay with their lessons (`.
 | 5 | Tue Feb 2 | [`session5-git-annex-first-repository.pdf`](session5-git-annex-first-repository.pdf) | 18 |
 | 6 | Thu Feb 4 | [`session6-keeping-data-safe.pdf`](session6-keeping-data-safe.pdf) | 21 |
 | 7 | Tue Feb 9 | [`session7-recording-how-results-are-made.pdf`](session7-recording-how-results-are-made.pdf) | 27 |
+| 8 | Thu Feb 11 | [`session8-one-workflow-many-samples.pdf`](session8-one-workflow-many-samples.pdf) | 25 |
 
 Later sessions are added here as they are built. The part introductions (`git-intro.pdf`,
 `annex-intro.pdf`, `datalad-intro.pdf`) stay in their `slides/` folders.

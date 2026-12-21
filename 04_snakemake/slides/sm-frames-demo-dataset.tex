@@ -1,0 +1,32 @@
+% Demo frames (session 8): the config-driven workflow recorded with DataLad (Snakemake Lesson 5, Parts B-C).
+
+\begin{frame}[fragile]{Demo, step 1: the practice folder becomes a dataset}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cd ~/snakemake-practice
+rm -rf results logs benchmarks .snakemake         # the recorded run will make them
+sed -i 's/^min_length:.*/min_length: 100/' config/config.yaml
+datalad create --force .                          # an existing folder becomes a dataset
+cat >> .gitattributes <<'EOT'
+* annex.largefiles=(largerthan=100kb)
+*.md annex.largefiles=nothing
+EOT
+printf ".snakemake/\nlogs/\nbenchmarks/\n" > .gitignore
+datalad save -m "Add data, workflow and config"
+ls -l data                                        # the FASTQ files are annexed
+\end{lstlisting}
+  \small The size rule and the \cmd{.gitignore} come \emph{before} the first save (last session's \cmd{create --force} note).
+\end{frame}
+
+\begin{frame}[fragile]{Demo, step 2: run, change a setting, run again, replay}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+datalad run -m "Run workflow (min_length=100)" -i data/ -o results/ "snakemake --cores 2"
+cat results/summary.tsv
+sed -i 's/^min_length:.*/min_length: 120/' config/config.yaml
+datalad save -m "Use min_length=120" config
+datalad run -m "Re-run with min_length=120" -i data/ -o results/ "snakemake --cores 2"
+cat results/summary.tsv                           # fewer reads kept
+git log --oneline
+datalad rerun HEAD                                # replay: save (notneeded)
+\end{lstlisting}
+  \small \cmd{git log} now tells the whole story: the data, the workflow, each setting, and each run with its exact command.
+\end{frame}

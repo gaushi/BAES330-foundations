@@ -91,6 +91,35 @@ Both must use the **same wildcards** as the output.
 | `snakemake --list-changes code` | Files whose rule **code** changed |
 | `snakemake --detailed-summary` | Every output, when it was made, by which rule and command |
 
+### What makes a job run again?
+
+Snakemake compares five things with what it stored at the last run. `snakemake -n` names the one that fired
+in the `reason:` line, and `--rerun-triggers` chooses which of them count:
+
+| Trigger | A job re-runs when… |
+|---------|---------------------|
+| `mtime` | an input is newer than the output (file *times*) |
+| `input` | the set of input files changed |
+| `params` | a `params:` value changed (Part C) |
+| `code` | the rule's own definition (its `shell:` text or `run:` code) changed |
+| `software-env` | the conda environment of the rule changed (Lesson 4) |
+
+```bash
+snakemake -n --rerun-triggers mtime   # judge by file times only (what Make does)
+```
+
+**A trap.** `code` only sees the text *inside the rule*. If a rule runs `python scripts/count.py ...` in its
+`shell:`, then editing `scripts/count.py` changes nothing Snakemake looks at, and the next run says
+"Nothing to be done". To make a script edit count, list the script as an input:
+
+```python
+    input:
+        data   = "data/{sample}.txt",
+        script = "scripts/count.py"
+    shell:
+        "python {input.script} {input.data} {output}"
+```
+
 ---
 
 ## Exercise 3
@@ -202,15 +231,16 @@ Make each `filter_reads` job take 3 seconds so you can *see* scheduling: add the
 
 ```bash
 rm -rf results logs benchmarks
-time snakemake --cores 2              # 3 jobs, 1 thread each, 2 cores → about 2 rounds (~6 s)
+time snakemake --cores 2              # 3 jobs, 1 thread each, 2 cores → about 2 rounds (~6 s + ~2 s start-up)
 ```
 Now change `threads: 1` to `threads: 2`:
 ```bash
 rm -rf results logs benchmarks
-time snakemake --cores 2              # each job fills both cores → 3 rounds (~9 s)
+time snakemake --cores 2              # each job fills both cores → 3 rounds (~9 s + start-up)
 ```
 Same work, different timing: Snakemake packs jobs so that the sum of their `threads` never
-exceeds `--cores`.
+exceeds `--cores`. (Your times include about 2 seconds of Snakemake's own start-up; the *difference*
+between the runs is what matters.)
 
 Finally cap a resource. Add `resources: mem_mb = 600` to `filter_reads` (and set
 `threads: 1` again), then:
@@ -244,6 +274,8 @@ Remove the `sleep 3` line when you're done.
 3. What goes wrong if two jobs write to the **same** log file?
 4. What's the difference between `threads` and `--cores`?
 5. Why record benchmarks?
+6. A teammate edits `scripts/count.py`, which a rule calls from its `shell:`. Why does `snakemake -n` say
+   "Nothing to be done", and what do you change in the Snakefile?
 
 ---
 
@@ -262,6 +294,13 @@ Remove the `sleep 3` line when you're done.
    jobs so the sum of their threads stays within `--cores`.
 5. They give real numbers (time, memory) for the resources you request on a cluster, and
    show which step dominates your pipeline's run time.
+6. Snakemake tracks the text of the rule, not the files it mentions inside a shell string, so the script
+   is invisible to it. List it under `input:` (and call it as `{input.script}`) and its content is
+   tracked like any other input.
+7. *(On your own #3)* Only `sample2`'s `filter_reads` and `count_reads` jobs re-run, then `summarize`
+   and `all`: the stored parameter for `sample1` and `sample3` is unchanged.
+8. *(On your own #4)* Only `summarize` and `all` re-run, and `results/summary.tsv` now lists just `sample1`.
+   The per-sample files for the other two stay on disk, because nothing asked for them to go.
 
 </details>
 

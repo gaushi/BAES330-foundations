@@ -1,0 +1,176 @@
+% Snakemake Lesson 3 frames (session 8): config, params, logs, what makes a job run again, threads; Activities 10a-10e.
+
+\begin{frame}{Settings in a file, logic in the Snakefile}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[gy,minimum width=4.4cm,minimum height=1.5cm,text width=4.2cm] (cfg) at (-4.6,1.1) {\footnotesize\textbf{config/config.yaml}\\[-1pt]\scriptsize samples, \cmd{min\_length}};
+    \node[bx,minimum width=4.4cm,minimum height=1.5cm,text width=4.2cm] (sf) at (-4.6,-1.1) {\footnotesize\textbf{Snakefile}\\[-1pt]\scriptsize rules: the logic};
+    \node[bx,fill=smk!25,minimum width=2.8cm,minimum height=1.2cm,text width=2.6cm] (sm) at (0.3,0) {\footnotesize\textbf{snakemake}};
+    \node[gy,minimum width=3.4cm,minimum height=1.5cm,text width=3.2cm] (out) at (4.9,0) {\footnotesize results,\\logs, benchmarks};
+    \draw[ar] (cfg.east)--(sm.north west); \draw[ar] (sf.east)--(sm.south west); \draw[ar] (sm)--(out);
+  \end{tikzpicture}
+  \par\medskip
+  \small Another project? Swap the config file and keep the workflow. A small text file is also easy to review in Git.\\
+  \smallskip
+  \textbf{\cmd{params:}} Snakemake remembers each job's parameters. Change \cmd{min\_length} and the old results are stale, \emph{even though no input file changed}.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 10a: the config file}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cd ~/snakemake-practice
+mkdir -p config
+cat > config/config.yaml <<'EOT'
+samples:
+  - sample1
+  - sample2
+  - sample3
+min_length: 100
+EOT
+\end{lstlisting}
+  In a Snakefile this is read with
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\scriptsize]
+configfile: "config/config.yaml"
+config["samples"]        # ["sample1", "sample2", "sample3"]
+config["min_length"]     # 100
+\end{lstlisting}
+  Override for one run: \cmd{snakemake --cores 2 --config min\_length=130}
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 10b: a config-driven workflow (1/2)}
+  Replace the \cmd{Snakefile} with this, then add the next slide below it:
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\fontsize{7pt}{8.4pt}\selectfont]
+configfile: "config/config.yaml"
+rule all:
+    input: "results/summary.tsv"
+rule filter_reads:
+    input:  "data/{sample}.fastq"
+    output: "results/filtered/{sample}.fastq"
+    params: min_len = config["min_length"]
+    log:    "logs/filter_reads/{sample}.log"
+    threads: 1
+    shell: """
+        awk -v min={params.min_len} '
+        NR % 4 == 1 {{ h = $0 }}  NR % 4 == 2 {{ s = $0 }}  NR % 4 == 3 {{ p = $0 }}
+        NR % 4 == 0 {{ if (length(s) >= min) {{
+                         print h; print s; print p; print $0; kept++ }}
+                       total++ }}
+        END {{ print "kept", kept, "of", total > "/dev/stderr" }}
+        ' {input} > {output} 2> {log}
+        """
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 10b: a config-driven workflow (2/2)}
+  Add at the end of the \cmd{Snakefile}:
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\scriptsize]
+rule count_reads:
+    input:     "results/filtered/{sample}.fastq"
+    output:    "results/{sample}.read_count.txt"
+    benchmark: "benchmarks/{sample}.count.tsv"
+    shell:     "echo $(( $(wc -l < {input}) / 4 )) > {output}"
+rule summarize:
+    input:  expand("results/{sample}.read_count.txt", sample=config["samples"])
+    output: "results/summary.tsv"
+    shell:  "for f in {input}; do echo -e \"$(basename $f .read_count.txt)\\t$(cat $f)\"; done > {output}"
+\end{lstlisting}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+rm -rf results                      # fresh start (keep data/ and config/)
+snakemake -n
+snakemake --cores 2
+cat results/summary.tsv logs/filter_reads/sample1.log benchmarks/sample1.count.tsv
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Activity 10c: a parameter change triggers re-runs}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+snakemake --cores 2                       # nothing to do
+snakemake -n --config min_length=130      # READ THE REASONS
+snakemake --cores 2 --config min_length=130
+cat results/summary.tsv                   # fewer reads kept
+\end{lstlisting}
+  Now change it in the file instead:
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+sed -i 's/min_length: 100/min_length: 60/' config/config.yaml
+snakemake -n                              # why will jobs run?
+snakemake --cores 2
+cat results/summary.tsv
+\end{lstlisting}
+  \small The input files did not change, yet jobs ran. What did Snakemake compare?
+\end{frame}
+
+\begin{frame}[fragile]{What makes a job run again?}
+  \small Snakemake compares five things with what it stored last time. \cmd{-n} names the one that fired.
+  \smallskip
+
+  \footnotesize
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    \textbf{trigger} & \textbf{a job re-runs when\ldots} \\
+    \midrule
+    \cmd{mtime} & an input is newer than the output (file times) \\
+    \cmd{input} & the set of input files changed \\
+    \cmd{params} & a \cmd{params:} value changed \\
+    \cmd{code} & the rule's own text (its \cmd{shell:} or \cmd{run:}) changed \\
+    \cmd{software-env} & the rule's conda environment changed (Lesson 4) \\
+    \bottomrule
+  \end{tabular}
+  \medskip
+
+  \begin{alertblock}{A trap}
+    \small A rule runs \cmd{python scripts/count.py ...} in its \cmd{shell:}. Edit \cmd{count.py} and \cmd{code} sees \emph{nothing}: the script is not part of the rule. Make it an input:
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\scriptsize,aboveskip=2pt,belowskip=0pt]
+    input:  data="data/{sample}.txt", script="scripts/count.py"
+    shell:  "python {input.script} {input.data} {output}"
+\end{lstlisting}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile]{Activity 10d: inspect the provenance}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+snakemake --list-changes params       # which outputs are affected by param changes?
+snakemake --detailed-summary | cut -c1-160
+ls .snakemake/metadata | head -3      # one record per output file
+\end{lstlisting}
+  \begin{itemize}
+    \item \cmd{--detailed-summary}: every output, when it was made, by which rule and command.
+    \item The records in \cmd{.snakemake/metadata} are what Snakemake compares with next time.
+    \item \cmd{--rerun-triggers mtime} judges by file times only, like Make. Try \cmd{snakemake -n --rerun-triggers mtime}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{\texttt{threads} is per job, \texttt{--cores} is the total}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,
+      u/.style={draw=smk,fill=smk!20,minimum width=1.4cm,minimum height=0.55cm,font=\tiny,inner sep=0pt},
+      w/.style={draw=smk,fill=smk!20,minimum width=1.4cm,minimum height=1.15cm,font=\tiny,inner sep=0pt}]
+    \node[font=\scriptsize\bfseries,anchor=west] at (-6.9,2.2) {\texttt{threads: 1}, \texttt{--cores 2}};
+    \node[u] at (-5.5,1.35) {A}; \node[u] at (-5.5,0.75) {B};
+    \node[u] at (-4.0,1.35) {C};
+    \node[font=\tiny,anchor=west] at (-6.9,0.3) {core 1 / core 2: 2 rounds};
+    \node[font=\scriptsize\bfseries,anchor=west] at (0.1,2.2) {\texttt{threads: 2}, \texttt{--cores 2}};
+    \node[w] at (1.5,1.05) {A}; \node[w] at (3.0,1.05) {B}; \node[w] at (4.5,1.05) {C};
+    \node[font=\tiny,anchor=west] at (0.1,0.3) {each job fills both cores: 3 rounds};
+  \end{tikzpicture}
+  \par\medskip
+  \small Snakemake packs jobs so that the sum of their \cmd{threads} never exceeds \cmd{--cores}. A job's \cmd{resources}
+  (such as \cmd{mem\_mb}) are capped the same way with \cmd{--resources}; on a cluster they become the request.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 10e: watch the scheduler}
+  Add \cmd{sleep 3} as the first line inside the \cmd{"""} block of \cmd{filter\_reads}, keep \cmd{threads: 1}:
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+rm -rf results logs benchmarks
+time snakemake --cores 2              # 3 jobs, 1 thread, 2 cores: 2 rounds (~6 s + start-up)
+\end{lstlisting}
+  Change \cmd{threads: 1} to \cmd{threads: 2}, and run again:
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+rm -rf results logs benchmarks
+time snakemake --cores 2              # each job fills both cores: 3 rounds (~9 s + start-up)
+\end{lstlisting}
+  Put \cmd{threads: 1} back, add \cmd{resources: mem\_mb = 600} to \cmd{filter\_reads}, then:
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+rm -rf results logs benchmarks
+time snakemake --cores 4 --resources mem_mb=1200   # only 2 jobs fit in memory at a time
+\end{lstlisting}
+  \small Remove the \cmd{sleep 3} line when you are done.
+\end{frame}
