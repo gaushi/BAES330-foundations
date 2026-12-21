@@ -281,3 +281,35 @@
   \draw[ar] (a)--(b); \draw[ar] (b)--(c);
   \draw[ar] (c)--node[left,font=\scriptsize]{yes}(d); \draw[ar] (c)--node[right,font=\scriptsize]{no}(e);
 \end{tikzpicture}}{Snakemake builds only what is out of date.}}
+
+% ---- Snakemake Lessons 2 and 3
+\newcommand{\figWildcard}{\mfig[0.85]{\begin{tikzpicture}[font=\small]
+  \node[gy,minimum width=3.9cm] (a) at (0,0) {\scriptsize ask for\\\texttt{results/sample2.read\_count.txt}};
+  \node[bx,minimum width=3.9cm,fill=smk!30] (b) at (0,-1.9) {\scriptsize pattern \texttt{results/\{sample\}...}\\\texttt{sample = sample2}};
+  \node[bx,minimum width=3.9cm] (c) at (0,-3.8) {\scriptsize input\\\texttt{data/sample2.fastq}};
+  \draw[ar] (a)--node[right,font=\scriptsize]{match}(b);
+  \draw[ar] (b)--node[right,font=\scriptsize]{fill in}(c);
+\end{tikzpicture}}{One rule serves every sample: the output pattern sets the wildcard.}}
+
+\newcommand{\figDAG}{\mfig[0.95]{\begin{tikzpicture}[font=\tiny,
+    j/.style={draw=smk,rounded corners,fill=smk!10,minimum width=1.5cm,minimum height=0.4cm,inner sep=1pt},
+    f/.style={draw=black!50,rounded corners,fill=black!5,minimum width=1.4cm,minimum height=0.4cm,inner sep=1pt},
+    a/.style={-{Latex[length=1.2mm]},thick}]
+  \foreach \i/\y in {1/1.3,2/0,3/-1.3}{
+    \node[f] (d\i) at (0,\y) {sample\i};
+    \node[j] (c\i) at (2.0,\y+0.28) {count};
+    \node[j] (g\i) at (2.0,\y-0.28) {gc};
+    \draw[a] (d\i)--(c\i); \draw[a] (d\i)--(g\i);
+  }
+  \node[j,fill=smk!25,minimum width=1.3cm] (s) at (4.0,0) {summarize};
+  \foreach \i in {1,2,3}{ \draw[a] (c\i)--(s); \draw[a] (g\i)--(s); }
+\end{tikzpicture}}{Eight jobs; the six on the left can run at the same time.}}
+
+\newcommand{\figThreads}{\mfig[0.9]{\begin{tikzpicture}[font=\scriptsize,
+    u/.style={draw=smk,fill=smk!20,minimum width=0.9cm,minimum height=0.4cm,inner sep=0pt},
+    w/.style={draw=smk,fill=smk!20,minimum width=0.9cm,minimum height=0.85cm,inner sep=0pt}]
+  \node[anchor=west] at (-0.2,1.7) {\texttt{threads: 1}};
+  \node[u] at (0.45,1.0) {A}; \node[u] at (0.45,0.55) {B}; \node[u] at (1.45,1.0) {C};
+  \node[anchor=west] at (-0.2,-0.4) {\texttt{threads: 2}};
+  \node[w] at (0.45,-1.15) {A}; \node[w] at (1.45,-1.15) {B}; \node[w] at (2.45,-1.15) {C};
+\end{tikzpicture}}{With \texttt{--cores 2}: 2 rounds for one-thread jobs, 3 for two-thread jobs.}}

@@ -48,6 +48,10 @@ EPIGRAPHS = {
                      "Dieter Rams, design motto and title of his book Weniger, aber besser"),
     "sm-lesson-01": ("Simplify, simplify.",
                      "Henry David Thoreau, Walden, 1854"),
+    "sm-lesson-02": ("Every piece of knowledge must have a single, unambiguous, authoritative representation within a system.",
+                     "Andrew Hunt and David Thomas, The Pragmatic Programmer, 1999 (the DRY principle)"),
+    "sm-lesson-03": ("Config varies substantially across deploys, code does not.",
+                     "The Twelve-Factor App, III. Config"),
     "annex-intro": [
         ("Git\u2019s man page calls it \u201ca stupid content tracker\u201d. With git-annex, git is instead "
          "\u201ca stupid filename and metadata tracker\u201d.",

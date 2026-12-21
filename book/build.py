@@ -49,6 +49,9 @@ FIGURES = {
     ("dl-lesson-03", "Cloning is cheap"): ["figCloneGet"],
     ("dl-lesson-03", "Data *or* recipe"): ["figDataRecipe"],
     ("sm-lesson-01", "When does Snakemake re-run"): ["figAskFile"],
+    ("sm-lesson-02", "Wildcards: one rule"): ["figWildcard"],
+    ("sm-lesson-02", "The DAG"): ["figDAG"],
+    ("sm-lesson-03", "`threads` and `resources`"): ["figThreads"],
 }   # blockquotes shorter than this become margin notes
 
 
@@ -237,9 +240,14 @@ def main():
         stem = f"dl-lesson-0{n}"
         chapters.append((stem, chapter(f.read_text(encoding="utf-8"), f"DataLad Lesson {n}: {dl_titles[n]}", stem=stem)))
 
-    # Snakemake (so far: Lesson 1)
-    sm = ROOT / "04_snakemake" / "lessons" / "01-first-rules.md"
-    chapters.append(("sm-lesson-01", chapter(sm.read_text(encoding="utf-8"), "Snakemake Lesson 1: Your First Rules", stem="sm-lesson-01")))
+    # Snakemake (so far: Lessons 1-3)
+    sm_titles = {1: ("01-first-rules.md", "Your First Rules"),
+                 2: ("02-wildcards-and-dag.md", "Wildcards and the DAG"),
+                 3: ("03-config-logs-resources.md", "Config, Logs and Resources")}
+    for n, (fname, title) in sm_titles.items():
+        stem = f"sm-lesson-0{n}"
+        sm = ROOT / "04_snakemake" / "lessons" / fname
+        chapters.append((stem, chapter(sm.read_text(encoding="utf-8"), f"Snakemake Lesson {n}: {title}", stem=stem)))
 
     # Cheat sheets (appendices)
     cheat = (git / "git-cheatsheet.md").read_text(encoding="utf-8")
