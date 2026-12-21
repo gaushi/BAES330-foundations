@@ -129,18 +129,38 @@ datalad save -m "Annex files larger than 100 kB"
   \small \textbf{Discuss:} why is it useful that this rule is committed?
 \end{frame}
 
-\begin{frame}[fragile]{Activity 5b: add data and save}
+\begin{frame}[fragile]{Activity 5b, step 1: create the data first}
+  \begin{alertblock}{Do this before the next slide}
+    Run this \textbf{inside} \cmd{\textasciitilde/datalad-course/dnaseq}. It makes three fake FASTQ files in \cmd{raw/}.
+  \end{alertblock}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 mkdir -p raw code
-# the python3 block from Lesson 1, Part B (three fake FASTQ files)
+python3 - <<'EOF'
+import random
+random.seed(1)
+for i in (1, 2, 3):
+    with open(f"raw/sample{i}_R1.fastq", "w") as f:
+        for r in range(15000):
+            seq = "".join(random.choice("ACGT") for _ in range(100))
+            f.write(f"@read{r}\n{seq}\n+\n{'I' * 100}\n")
+EOF
 echo "# DNA-seq practice dataset" > README.md
-datalad status
+ls -lh raw                          # three files of about 3 MB each
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Activity 5b, step 2: save and inspect}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+datalad status                      # untracked: raw, README.md
 datalad save -m "Add raw FASTQ and README"
 ls -l raw ; ls -l README.md
 git annex whereis raw/sample1_R1.fastq
 datalad status --annex all
 \end{lstlisting}
   \small \textbf{Expected:} the FASTQ files are symlinks, \cmd{README.md} is a normal file.
+  \smallskip
+
+  \small \textbf{If \cmd{whereis} says ``did not match any file(s) known to git'':} step 1 was skipped or run in the wrong folder.
 \end{frame}
 
 \begin{frame}[fragile]{Activity 5c: locked by default}
