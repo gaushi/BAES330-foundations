@@ -140,11 +140,8 @@ echo "Run with: datalad run -i data/ -o results/ 'snakemake --cores 2'" >> READM
 **Set it when you create the project, before the first `datalad save`**: the rule only affects
 files saved afterwards; a big file already committed to Git stays in Git history. `yoda` adds a `README.md`, `CHANGELOG.md` and a
 `code/` folder (we use the Snakemake-standard `workflow/` instead — that's fine).
-FASTQ files *are* text and our samples are tiny, so also tell DataLad to annex them regardless of size (the "text2git trap" from
-DataLad Lesson 1):
-```bash
-echo '*.fastq annex.largefiles=anything' >> .gitattributes
-```
+This is the "text2git trap" from DataLad Lesson 1: FASTQ files *are* text. Our FASTQ files
+(200-640 kB) are over the 100 kB limit, so they are annexed.
 
 `config/config.yaml`:
 ```yaml

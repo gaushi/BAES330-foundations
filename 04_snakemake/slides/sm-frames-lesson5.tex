@@ -61,9 +61,8 @@ echo '* annex.largefiles=((mimeencoding=binary)or(largerthan=100kb))' >> .gitatt
 mkdir -p workflow/rules workflow/envs workflow/report config data
 cp ~/snakemake-practice/data/sample{1,2,3}.fastq data/
 echo "Run with: datalad run -i data/ -o results/ 'snakemake --cores 2'" >> README.md
-echo '*.fastq annex.largefiles=anything' >> .gitattributes     # the text2git trap
 \end{lstlisting}
-  \small \cmd{text2git} keeps \emph{all} text in Git, even a 2\,GB \cmd{.sam}. The size rule on line 3 sends any file over 100\,kB to the annex. \textbf{Set it when you create the project, before the first \cmd{save}:} it only affects files saved afterwards. The last line annexes FASTQ even when small. \cmd{yoda} adds a README; we use \cmd{workflow/} instead of its \cmd{code/}.
+  \small \cmd{text2git} keeps \emph{all} text in Git, even a 2\,GB \cmd{.sam}. The size rule on line 3 (the fix for the text2git trap) sends any file over 100\,kB to the annex. \textbf{Set it when you create the project, before the first \cmd{save}:} it only affects files saved afterwards.  Our FASTQ files (200--640\,kB) are over the limit, so they are annexed. \cmd{yoda} adds a README; we use \cmd{workflow/} instead of its \cmd{code/}.
 \end{frame}
 
 \begin{frame}[fragile,t]{Activity 12a: config and Snakefile}
