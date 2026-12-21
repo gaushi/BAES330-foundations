@@ -113,5 +113,7 @@ datalad run --explicit -o results/hi.txt "echo hi > results/hi.txt"
 datalad status                                # notes.txt is still untracked
 rm notes.txt
 \end{lstlisting}
-  \small DataLad finds a command's outputs by looking at \emph{what changed}. With unsaved changes it could not tell them apart. \cmd{--explicit} saves only the declared outputs.
+  \small DataLad finds a command's outputs by looking at \emph{what changed}. With unsaved changes it could not tell them apart. \cmd{--explicit} saves only the declared outputs.\\
+  \smallskip
+  \textbf{When it saves you:} you edit \cmd{code/count\_reads.sh}, forget to save, and run an analysis. Without the rule, the edit would be committed as an ``output'' of the run. Instead you must \cmd{datalad save} the script first, so each script version is its own commit. That is what makes 6e work.
 \end{frame}

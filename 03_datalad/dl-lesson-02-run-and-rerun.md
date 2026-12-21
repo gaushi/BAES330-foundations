@@ -177,6 +177,14 @@ datalad status                              # notes.txt is still untracked
 rm notes.txt
 ```
 
+**When the rule saves you.** Suppose you edit `code/count_reads.sh`, forget to save it, and run
+an analysis. Without the clean-dataset rule, DataLad would see two changes, the result *and*
+your edited script, and commit both as outputs of the command: the history would claim the
+command changed the script, the script version would have no commit of its own, and a later
+`datalad rerun` would treat the script as an output and overwrite it. With the rule, DataLad
+refuses; you `datalad save` the script first, and the history shows the script change, then
+the run that used it. That ordering is what lets Part F find the *old* script.
+
 ### On your own
 
 1. `datalad run` a command that **fails** (e.g. `"false"`). What does DataLad do with the
