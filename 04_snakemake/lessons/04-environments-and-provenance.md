@@ -9,8 +9,18 @@ evidence of what ran, when and why.
 **Prerequisite:** [Lesson 3](03-config-logs-resources.md) — your config-driven workflow in
 `~/snakemake-practice`.
 
-> **Needs a recent conda/mamba** for Part B (Snakemake 9 requires conda ≥ 24.7.1; check
-> `conda --version`). If you can't create environments, read Part B and do Parts C–E.
+> **Needs a recent conda** for Part B (Snakemake 9 requires conda ≥ 24.7.1; with `datalad`
+> active, check `conda --version`). An older one stops with "Conda must be version 24.7.1 or
+> later". Fix it for this course by adding a newer conda to the `datalad` environment only:
+>
+> ```bash
+> conda install -n datalad -c conda-forge "conda>=24.7.1"   # about 6 minutes with an old conda
+> conda activate datalad && conda --version                  # now 24.7.1 or newer
+> ```
+>
+> This only adds packages. Afterwards `pip check` may complain that conda wants a newer
+> `packaging`; it did not affect Snakemake, DataLad or this lesson. (Installing Miniforge also works.)
+> If you can't create environments, read Part B and do Parts C–E.
 
 ---
 
@@ -133,8 +143,11 @@ rule seqtk_stats:
 snakemake -n --use-conda results/sample1.fqchk.txt        # plan
 snakemake --use-conda --cores 1 results/sample1.fqchk.txt # first run builds the env (slow)
 head results/sample1.fqchk.txt
-snakemake --list-conda-envs                               # where did it go?
+snakemake --list-conda-envs --use-conda results/sample1.fqchk.txt   # where did it go?
 ```
+The first run takes a few seconds to a few minutes (it downloads the package). A warning about
+*strict channel priorities* is harmless. `--list-conda-envs` only lists the environments of the jobs
+in the plan, so name the target (without one, the plan is just `rule all`, which uses no environment).
 If conda's default solver errors, add `--conda-frontend conda`.
 
 Now change the pin to `seqtk=1.3` in `envs/seqtk.yaml` and:
@@ -156,13 +169,14 @@ Create `report/summary.rst` with one line of text, e.g.
 snakemake --cores 2                   # re-run if needed
 snakemake --report report.html
 ```
-Open `report.html` in a browser. Find: the workflow graph, the rule code, run statistics,
+If it stops with "Python package pygments must be installed" (a Snakemake installed with `pip` does
+not include it), run `pip install pygments` and repeat. Open `report.html` in a browser. Find: the workflow graph, the rule code, run statistics,
 and your summary table.
 
 ### Part D — The paper trail
 
 ```bash
-snakemake --summary | column -t | head
+snakemake --summary | column -t -s $'\t' | head
 snakemake --detailed-summary | cut -c1-200 | head -4
 sed -i 's/min_length: .*/min_length: 90/' config/config.yaml
 snakemake --list-changes params
@@ -177,7 +191,7 @@ cd ~
 rm -rf snakemake-copy && mkdir snakemake-copy
 cp -r snakemake-practice/{Snakefile,config,envs,report,data} snakemake-copy/ 2>/dev/null
 cd snakemake-copy
-snakemake --cores 2                   # a fresh machine would also need --use-conda
+snakemake --cores 2                   # needs no conda here; a rule with `conda:` would also need --use-conda
 diff results/summary.tsv ../snakemake-practice/results/summary.tsv && echo IDENTICAL
 cd .. && rm -rf snakemake-copy
 ```
@@ -188,7 +202,8 @@ Same code + config + data → identical results. *This* is reproducibility.
 1. Add a second rule with its own env, e.g. `samtools` (`envs/samtools.yaml`), that runs
    `samtools --version > results/samtools_version.txt`. Use `--use-conda`.
 2. Add a `container:` directive to a rule (you don't need to run it) and look at what
-   `snakemake -n --use-apptainer` says.
+   `snakemake -n --use-apptainer` says. Without Apptainer/Singularity installed it stops with
+   "The apptainer or singularity command has to be available": expected on a laptop, and fine on an HPC cluster.
 3. Make `snakemake --lint` print fewer warnings by adding logs and conda envs to your rules.
 4. Write a short README for `~/snakemake-practice` using the checklist in section 4.
 
