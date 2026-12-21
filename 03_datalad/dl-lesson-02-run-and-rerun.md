@@ -67,7 +67,7 @@ What DataLad does:
 ```bash
 datalad rerun                  # re-execute the run command in HEAD
 datalad rerun <commit>         # re-execute a specific run commit
-datalad rerun --report <commit>   # show what would be done, don't do it
+datalad rerun --report <commit>   # a dry run: show what would be done, don't do it
 ```
 If the re-run produces **identical outputs**, they have the same checksum → nothing
 changes → **no new commit** (`save (notneeded)`). That's a reproducibility test for free.
@@ -141,7 +141,7 @@ Now change the script and re-run an older command:
 ```bash
 sed -i 's/\\t/\\t reads=/' code/count_reads.sh    # change the output format
 datalad save -m "Change count output format" code/
-datalad rerun --report HEAD~2        # what would happen? (HEAD~2 = the "all samples" run)
+datalad rerun --report HEAD~2        # dry run: what would happen? (HEAD~2 = the "all samples" run)
 datalad rerun HEAD~2
 git log --oneline -3                 # this time: a new commit
 git show HEAD -- results/all_counts.tsv   # the diff of the result
