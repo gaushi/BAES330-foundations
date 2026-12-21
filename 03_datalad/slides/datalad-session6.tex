@@ -127,6 +127,9 @@ cat >> .gitattributes <<'EOT'
 EOT
 datalad save -m "Annex files larger than 100 kB"
 \end{lstlisting}
+  \small \textbf{Why the first line?} DataLad's own default checksum is \cmd{MD5E}: fast, short keys, catches accidental damage, but cryptographically broken. SHA-256 also protects against \emph{deliberate} tampering: a swapped file fails \cmd{git annex fsck}.
+  \vspace{-2pt}
+
   \small \textbf{Discuss:} why is it useful that this rule is committed?
 \end{frame}
 
@@ -161,7 +164,7 @@ datalad status --annex all
   \small \textbf{Expected:} the FASTQ files are symlinks, \cmd{README.md} is a normal file.
   \smallskip
 
-  \small \textbf{Which checksum?} The symlink target starts with \cmd{SHA256E-}. DataLad's own default is \cmd{MD5E}: fast, short keys, catches accidental damage, but cryptographically broken. SHA-256 also protects against \emph{deliberate} tampering: a swapped file fails \cmd{git annex fsck}.
+  \small \textbf{Which checksum?} The symlink target starts with \cmd{SHA256E-}, the setting from Activity 5a.
   \smallskip
 
   \small \textbf{If \cmd{whereis} says ``did not match any file(s) known to git'':} step 1 was skipped or run in the wrong folder.
