@@ -1,5 +1,27 @@
 % Snakemake Lesson 4 frames (session 9): pinning, per-rule conda environments, containers, provenance, reports; Activities 11a-11e.
 
+\begin{frame}[fragile]{Check your starting point}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+conda activate datalad                 # shows (datalad) in the prompt
+cd ~/snakemake-practice
+ls config data                         # config.yaml, and sample1..3.fastq
+git log --oneline | head -3            # a dataset with commits?
+datalad status                         # clean?
+snakemake -n                           # a plan or "Nothing to be done", no error
+\end{lstlisting}
+  \small
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    \textbf{You see} & \textbf{Do} \\
+    \midrule
+    \cmd{snakemake: command not found} & \cmd{conda activate datalad} \\
+    \cmd{No such file ... config} & Snakemake Lesson 3, Activities 10a and 10b \\
+    \cmd{not a git repository} & last session's demo, step 1 \\
+    \cmd{SyntaxError ... line N} & check that line: a keyword spelled \cmd{input:}? \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
 \begin{frame}[fragile]{First: is your conda new enough?}
   Snakemake 9 builds a rule's environment with conda, and needs conda 24.7.1 or newer.
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
