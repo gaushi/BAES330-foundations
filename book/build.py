@@ -2,7 +2,7 @@
 """Build the Tufte-style manual from the course Markdown lessons.
 
 Usage: python3 build.py          (needs pandoc, xelatex, the tufte-latex package)
-Reads  ../01_git/*.md, ../02_git-annex/*.md and ../03_datalad/dl-lesson-01*.md; writes build/*.tex and the PDF.
+Reads  ../01_git/*.md, ../02_git-annex/*.md and ../03_datalad/dl-lesson-0[1-3]*.md and ../04_snakemake/lessons/01-*.md; writes build/*.tex and the PDF.
 """
 import re, subprocess, sys, pathlib
 
@@ -44,6 +44,10 @@ FIGURES = {
     ("annex-lesson-04", "Versioning data"): ["figVersions"],
     ("dl-lesson-01", "A dataset is a Git repo"): ["figLayers"],
     ("dl-lesson-01", "`datalad save`"): ["figDLFlow"],
+    ("dl-lesson-02", "^`datalad run`"): ["figRunSteps"],
+    ("dl-lesson-03", "Cloning is cheap"): ["figCloneGet"],
+    ("dl-lesson-03", "Data *or* recipe"): ["figDataRecipe"],
+    ("sm-lesson-01", "When does Snakemake re-run"): ["figAskFile"],
 }   # blockquotes shorter than this become margin notes
 
 
@@ -154,7 +158,7 @@ def add_figures(md, stem):
         m = re.match(r"#{2,4} (.*)", ln)
         if m:
             for (st, text), figs in FIGURES.items():
-                if st == stem and text in m.group(1):
+                if st == stem and (m.group(1).startswith(text[1:]) if text.startswith("^") else text in m.group(1)):
                     pending = list(figs)
         elif pending and ln.strip() == "":
             # blank line: if the next non-blank line starts a block, copy that block, then emit the figures
@@ -225,9 +229,16 @@ def main():
         stem = f"annex-lesson-0{n}"
         chapters.append((stem, chapter(f.read_text(encoding="utf-8"), f"git-annex Lesson {n}: {titles[n]}", stem=stem)))
 
-    # DataLad (so far: Lesson 1)
-    dl = ROOT / "03_datalad" / "dl-lesson-01-first-dataset.md"
-    chapters.append(("dl-lesson-01", chapter(dl.read_text(encoding="utf-8"), "DataLad Lesson 1: Your First Dataset", stem="dl-lesson-01")))
+    # DataLad (so far: Lessons 1-3)
+    dl_titles = {1: "Your First Dataset", 2: "Provenance with datalad run", 3: "Consuming Data: clone, get, drop"}
+    for f in sorted((ROOT / "03_datalad").glob("dl-lesson-0[1-3]*.md")):
+        n = int(f.name[10:12])
+        stem = f"dl-lesson-0{n}"
+        chapters.append((stem, chapter(f.read_text(encoding="utf-8"), f"DataLad Lesson {n}: {dl_titles[n]}", stem=stem)))
+
+    # Snakemake (so far: Lesson 1)
+    sm = ROOT / "04_snakemake" / "lessons" / "01-first-rules.md"
+    chapters.append(("sm-lesson-01", chapter(sm.read_text(encoding="utf-8"), "Snakemake Lesson 1: Your First Rules", stem="sm-lesson-01")))
 
     # Cheat sheets (appendices)
     cheat = (git / "git-cheatsheet.md").read_text(encoding="utf-8")
@@ -243,7 +254,7 @@ def main():
                 eps = [eps]
             block = "".join("\\epigr{" + rich(q) + "}{" + tex_escape(who) + "}\n" for q, who in eps)
             tex = re.sub(r"(\\chapter\{[^\n]*\n)", lambda m: m.group(1) + "\n" + block, tex, count=1)
-        if name.startswith(("annex-lesson", "dl-lesson")):
+        if name.startswith(("annex-lesson", "dl-lesson", "sm-lesson")):
             tex = "\\begingroup\\sloppy\n" + tex + "\n\\par\\endgroup\n"   # long inline commands
         (BUILD / f"{name}.tex").write_text(tex, encoding="utf-8")
     (BUILD / "chapters.tex").write_text(

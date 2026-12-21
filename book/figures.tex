@@ -249,3 +249,35 @@
   \draw[ar] (s |- w.south)--(s); \draw[ar] (r |- w.south)--(r);
   \draw[ar] (s)--(s |- h.north); \draw[ar] (r)--(r |- h.north);
 \end{tikzpicture}}{\texttt{save} records what changed; \texttt{run} also records the command that made it.}}
+
+% ---- DataLad Lessons 2 and 3, Snakemake Lesson 1
+\newcommand{\figRunSteps}{\mfig[0.8]{\begin{tikzpicture}[font=\small]
+  \foreach \i/\t in {0/{1 clean dataset?},1/{2 \texttt{get} inputs},2/{3 unlock outputs},3/{4 run command},4/{5 \texttt{save} + record}} {
+    \node[bx,minimum width=3.4cm,minimum height=0.8cm] (s\i) at (0,-1.35*\i) {\t};}
+  \foreach \i/\j in {0/1,1/2,2/3,3/4} \draw[ar] (s\i)--(s\j);
+\end{tikzpicture}}{What \texttt{datalad run} does, in order.}}
+
+\newcommand{\figCloneGet}{\mfig[0.85]{\begin{tikzpicture}[font=\small]
+  \node[bx,minimum width=3.4cm] (o) at (0,0) {\textbf{origin}\\{\scriptsize all content}};
+  \node[gy,minimum width=3.4cm] (l) at (0,-3) {\textbf{clone}\\{\scriptsize names and history}};
+  \draw[ar] (-0.8,-0.65)--node[left,font=\ttfamily\scriptsize]{clone}(-0.8,-2.35);
+  \draw[ar,dashed] (0.8,-0.65)--node[right,font=\ttfamily\scriptsize]{get}(0.8,-2.35);
+\end{tikzpicture}}{A clone has the names and the history; \texttt{get} brings the content on demand.}}
+
+\newcommand{\figDataRecipe}{\mfig[0.85]{\begin{tikzpicture}[font=\small]
+  \node[gy,minimum width=3.4cm] (m) at (0,0) {result missing};
+  \node[bx,minimum width=1.6cm] (g) at (-1.0,-1.6) {\texttt{get}};
+  \node[bx,minimum width=1.6cm,fill=smk!30] (r) at (1.0,-1.6) {\texttt{rerun}};
+  \node[gy,minimum width=3.4cm] (p) at (0,-3.2) {result present};
+  \draw[ar] (m)--(g); \draw[ar] (m)--(r); \draw[ar] (g)--(p); \draw[ar] (r)--(p);
+\end{tikzpicture}}{Download a stored copy, or recompute from the recorded command.}}
+
+\newcommand{\figAskFile}{\mfig[0.8]{\begin{tikzpicture}[font=\small]
+  \node[gy,minimum width=3.4cm] (a) at (0,0) {you ask for a file};
+  \node[bx,minimum width=3.4cm] (b) at (0,-1.4) {find the rule};
+  \node[bx,minimum width=3.4cm] (c) at (0,-2.8) {up to date?};
+  \node[gy,minimum width=1.7cm] (d) at (-1.0,-4.4) {\scriptsize nothing to do};
+  \node[bx,minimum width=1.7cm,fill=smk!30] (e) at (1.0,-4.4) {\scriptsize run it};
+  \draw[ar] (a)--(b); \draw[ar] (b)--(c);
+  \draw[ar] (c)--node[left,font=\scriptsize]{yes}(d); \draw[ar] (c)--node[right,font=\scriptsize]{no}(e);
+\end{tikzpicture}}{Snakemake builds only what is out of date.}}

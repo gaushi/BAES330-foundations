@@ -40,6 +40,14 @@ EPIGRAPHS = {
          "Sandve, Nekrutenko, Taylor and Hovig, Ten Simple Rules for Reproducible Computational Research, "
          "PLoS Computational Biology, 2013 (Rule 1)"),
     ],
+    "dl-lesson-02": ("An article about computational science in a scientific publication is not the scholarship itself, "
+                     "it is merely advertising of the scholarship. The actual scholarship is the complete software "
+                     "development environment and the complete set of instructions which generated the figures.",
+                     "Buckheit and Donoho, WaveLab and Reproducible Research, 1995 (distilling Jon Claerbout)"),
+    "dl-lesson-03": ("\u2026a man is rich in proportion to the number of things which he can afford to let alone.",
+                     "Henry David Thoreau, Walden, 1854"),
+    "sm-lesson-01": ("When a man does not know what harbour he is making for, no wind is the right wind.",
+                     "Seneca, Letters to Lucilius, Letter 71 (translated by R. M. Gummere)"),
     "annex-intro": [
         ("Git\u2019s man page calls it \u201ca stupid content tracker\u201d. With git-annex, git is instead "
          "\u201ca stupid filename and metadata tracker\u201d.",
