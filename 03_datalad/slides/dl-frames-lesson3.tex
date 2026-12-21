@@ -1,0 +1,96 @@
+% DataLad Lesson 3 frames (session 7): the ideas, then Activities 7a-7e.
+
+\begin{frame}{Clone is cheap: data comes on demand}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[bx,minimum width=4.2cm,minimum height=1.7cm,text width=4.0cm] (o) at (-3.6,0) {\textbf{origin} (\texttt{dnaseq})\\[2pt]\footnotesize every file, with its content};
+    \node[gy,minimum width=4.2cm,minimum height=1.7cm,text width=4.0cm] (l) at (3.6,0) {\textbf{laptop} (the clone)\\[2pt]\footnotesize names, history, run records\\[-1pt]\footnotesize \emph{no} annexed content yet};
+    \draw[ar] (o.north east) -- node[above,lab]{\texttt{clone}: names and history} (l.north west);
+    \draw[ar,dashed] (o.south east) -- node[below,lab]{\texttt{get}: content, on demand} (l.south west);
+  \end{tikzpicture}
+
+  \medskip
+  \small \cmd{datalad drop} frees space again, but \textbf{only if another copy verifiably exists}.\\
+  A sibling is DataLad's word for a remote.
+\end{frame}
+
+\begin{frame}{Data \emph{or} recipe}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[gy,minimum width=3cm,minimum height=1cm] (m) at (-4.4,0) {result missing};
+    \node[bx,minimum width=4.6cm,minimum height=1cm,text width=4.4cm] (g) at (0.4,1.0) {\footnotesize\cmd{datalad get}: download a stored copy};
+    \node[bx,fill=smk!25,minimum width=4.6cm,minimum height=1cm,text width=4.4cm] (r) at (0.4,-1.0) {\footnotesize\cmd{datalad rerun}: recompute from the recorded command};
+    \node[gy,minimum width=3cm,minimum height=1cm] (p) at (4.9,0) {result present};
+    \draw[ar] (m.east)--(g.west); \draw[ar] (m.east)--(r.west);
+    \draw[ar] (g.east)--(p.west); \draw[ar] (r.east)--(p.west);
+  \end{tikzpicture}
+
+  \medskip
+  \small On a disk with a quota, intermediate files are \textbf{disposable}: the recipe is in Git.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 7a: clone the dataset as ``laptop''}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cd ~/datalad-course
+datalad clone dnaseq laptop
+cd laptop
+ls -l raw                           # symlinks are there...
+head -2 raw/sample1_R1.fastq        # ...but the content is not
+du -sh .git                         # tiny
+git log --oneline | head -3         # full history, including run records
+datalad siblings                    # here + origin
+datalad status --annex all          # how much is present vs. total?
+\end{lstlisting}
+  \small \textbf{Expected:} \cmd{head} fails: no such file. The symlink points to content this clone does not have yet.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 7b: get and drop}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+datalad get raw/sample1_R1.fastq
+head -2 raw/sample1_R1.fastq        # works now
+git annex whereis raw/sample1_R1.fastq    # 2 copies: origin + here
+datalad get raw/                    # a whole directory
+datalad status --annex all
+datalad drop raw/sample2_R1.fastq   # OK: origin still has it
+git annex whereis raw/sample2_R1.fastq
+\end{lstlisting}
+  \small \textbf{Discuss:} why did \cmd{drop} succeed here?
+\end{frame}
+
+\begin{frame}[fragile]{Activity 7c: data or recipe, regenerate a result}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+ls -lL results/sample1.sub10k.fastq       # not present in this clone
+git log --oneline --grep "Subsample"      # find the run commit
+datalad rerun <that-commit>               # recomputes it
+ls -lL results/sample1.sub10k.fastq       # present again
+git log --oneline -2                      # no new commit: same checksum
+\end{lstlisting}
+  \small \cmd{rerun} fetched the declared input and recomputed the output. The result is identical, so Git has nothing new to record.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 7d: when \texttt{drop} refuses}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+datalad run -m "Convert sample3 FASTQ to FASTA" \
+    -i raw/sample3_R1.fastq -o results/sample3.fa \
+    "sed -n '1~4s/^@/>/p;2~4p' {inputs} > {outputs}"
+datalad drop results/sample3.fa             # refused: the only copy
+datalad drop --reckless availability results/sample3.fa
+datalad rerun HEAD                          # and it is back
+\end{lstlisting}
+  \small \cmd{1\string~4} and \cmd{2\string~4} are GNU \cmd{sed} ``every 4th line'' (Linux; use \cmd{gsed} on macOS).\\
+  \smallskip
+  \cmd{--reckless availability} is acceptable only for files you can regenerate, never for raw data.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 7e: a reference genome from a URL}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cd ~/datalad-course
+datalad create -c text2git ecoli-ref    # fine here: big files are .gz (binary)
+cd ecoli-ref
+url=https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz
+datalad download-url -m "E. coli K-12 MG1655 genome" -O genome.fa.gz "$url"
+git annex whereis genome.fa.gz          # here AND web, with the URL
+zcat genome.fa.gz | head -1
+\end{lstlisting}
+  \small Needs internet. \cmd{download-url} records the source URL, so anyone can \cmd{get} the file straight from the web.
+\end{frame}

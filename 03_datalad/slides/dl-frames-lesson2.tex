@@ -1,37 +1,86 @@
-% DataLad Lesson 2 activity frames (session 7).
+% DataLad Lesson 2 frames (session 7): the idea, then Activities 6a-6f.
+
+\begin{frame}{The problem with an ordinary commit}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[gy,minimum width=5.4cm,minimum height=2.6cm,text width=5.0cm] (a) at (-3.3,0) {\textbf{git commit}\\[3pt]\footnotesize ``add counts''\\[5pt]\footnotesize Which command made them?\\[-1pt]\footnotesize With which inputs?\\[-1pt]\footnotesize With which version of the script?};
+    \node[bx,fill=smk!25,minimum width=5.4cm,minimum height=2.6cm,text width=5.0cm] (b) at (3.3,0) {\textbf{datalad run}\\[3pt]\footnotesize ``Count reads in sample1''\\[5pt]\scriptsize\texttt{cmd}: bash code/count\_reads.sh \ldots\\[-1pt]\scriptsize\texttt{inputs}: raw/sample1\_R1.fastq\\[-1pt]\scriptsize\texttt{outputs}: results/sample1.tsv};
+    \draw[ar] (a)--(b);
+  \end{tikzpicture}
+
+  \medskip
+  \small With \cmd{datalad run}, the commit itself is the lab-notebook entry.
+\end{frame}
+
+\begin{frame}{What \texttt{datalad run} does, in order}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[bx,minimum width=2.2cm,minimum height=1.6cm,text width=2.0cm] (s1) at (-5.2,0) {\scriptsize\textbf{1}\\clean dataset?};
+    \node[bx,minimum width=2.2cm,minimum height=1.6cm,text width=2.0cm] (s2) at (-2.6,0) {\scriptsize\textbf{2}\\\texttt{get} the inputs};
+    \node[bx,minimum width=2.2cm,minimum height=1.6cm,text width=2.0cm] (s3) at (0,0) {\scriptsize\textbf{3}\\unlock existing outputs};
+    \node[bx,minimum width=2.2cm,minimum height=1.6cm,text width=2.0cm] (s4) at (2.6,0) {\scriptsize\textbf{4}\\run the command};
+    \node[bx,fill=smk!25,minimum width=2.2cm,minimum height=1.6cm,text width=2.0cm] (s5) at (5.2,0) {\scriptsize\textbf{5}\\\texttt{save} + JSON record};
+    \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5} \draw[ar] (\a)--(\b);
+  \end{tikzpicture}
+
+  \medskip
+  \small The record in the commit message holds \cmd{cmd}, \cmd{inputs}, \cmd{outputs} and the exit code.\\
+  \smallskip
+  Quote the command (one string), and \cmd{mkdir -p results} first.
+\end{frame}
 
 \begin{frame}[fragile]{Activity 6a: your first \texttt{datalad run}}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 cd ~/datalad-course/dnaseq
-# write code/count_reads.sh (Lesson 2, Part A)
+datalad status                      # must be clean
+cat > code/count_reads.sh <<'EOT'
+#!/bin/bash
+for f in "$@"; do
+  echo -e "$(basename "$f")\t$(( $(wc -l < "$f") / 4 ))"
+done
+EOT
 datalad save -m "Add read-counting script" code/
 mkdir -p results
 datalad run -m "Count reads in sample1" \
-    -i raw/sample1_R1.fastq \
-    -o results/sample1.tsv \
+    -i raw/sample1_R1.fastq -o results/sample1.tsv \
     "bash code/count_reads.sh {inputs} > {outputs}"
-git log -1
+cat results/sample1.tsv ; git log -1
 \end{lstlisting}
   \small \textbf{Discuss:} what in this commit message could go straight into a methods section?
 \end{frame}
 
-\begin{frame}[fragile]{Activity 6b: all samples, then rerun}
+\begin{frame}[fragile]{Activity 6b: all samples, and a bigger output}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 datalad run -m "Count reads in all samples" \
-    -i 'raw/*.fastq' \
-    -o results/all_counts.tsv \
+    -i 'raw/*.fastq' -o results/all_counts.tsv \
     "bash code/count_reads.sh {inputs} > {outputs}"
-datalad rerun
-git log --oneline -3                 # a new commit?
+git log -1 | grep -A3 '"inputs"'    # the glob is recorded as written
+
+datalad run -m "Subsample 10k reads from sample1" \
+    -i raw/sample1_R1.fastq -o results/sample1.sub10k.fastq \
+    "head -n 40000 {inputs} > {outputs}"
+ls -l results                       # which outputs are symlinks?
 \end{lstlisting}
-  \small \textbf{Predict first:} will \cmd{rerun} make a new commit? Why?
+  \small \textbf{Expected:} the small tables are plain files (in Git); the 2 MB subsample is a symlink (in the annex).
 \end{frame}
 
-\begin{frame}[fragile]{Activity 6c: change the script, rerun}
+\begin{frame}[fragile]{Activity 6c: rerun is a reproducibility check}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+datalad rerun                       # re-executes the command in HEAD
+git log --oneline -3                # a new commit?
+\end{lstlisting}
+  \small \textbf{Predict first:} will \cmd{rerun} make a new commit? Why?\\
+  \smallskip
+  Same command, same inputs, same checksum: nothing changed, so there is nothing to commit. That is a reproducibility test for free.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 6d: change the script, rerun an older command}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 sed -i 's/\\t/\\t reads=/' code/count_reads.sh
 datalad save -m "Change count output format" code/
-datalad rerun HEAD~1
+datalad rerun --report HEAD~2       # what would happen?
+datalad rerun HEAD~2                # HEAD~2 = the "all samples" run
+git log --oneline -3                # this time: a new commit
 git show HEAD -- results/all_counts.tsv
 \end{lstlisting}
   \small On macOS, \cmd{sed -i} needs an empty argument: \cmd{sed -i '' ...}\\
@@ -39,3 +88,25 @@ git show HEAD -- results/all_counts.tsv
   Same command, new script, new result, and all of it is in the history.
 \end{frame}
 
+\begin{frame}[fragile]{Activity 6e: reproduce an \emph{old} result exactly}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+start=$(git branch --show-current)
+git log --oneline --grep "all samples"       # take the OLDER one
+datalad rerun --onto <that>^ --branch check <that>
+cat code/count_reads.sh                      # the old script is back
+git diff <that> check --stat                 # empty = reproduced exactly
+git switch "$start" && git branch -D check
+\end{lstlisting}
+  \small \cmd{rerun} alone uses the \emph{current} files. \cmd{--onto <that>\^{}} starts from the commit's parent, so the old code and inputs are used; \cmd{--branch check} leaves your own branch alone.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 6f: why the dataset must be clean}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+echo "scratch notes" > notes.txt
+datalad run "echo hi > results/hi.txt"        # refused: unsaved changes
+datalad run --explicit -o results/hi.txt "echo hi > results/hi.txt"
+datalad status                                # notes.txt is still untracked
+rm notes.txt
+\end{lstlisting}
+  \small DataLad finds a command's outputs by looking at \emph{what changed}. With unsaved changes it could not tell them apart. \cmd{--explicit} saves only the declared outputs.
+\end{frame}

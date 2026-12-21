@@ -1,0 +1,85 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{textcomp}
+\AtBeginDocument{\lstset{upquote=true}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{microtype}
+\DisableLigatures{encoding=*,family=tt*}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{smk}{HTML}{FF8200}
+\setbeamercolor{frametitle}{bg=smk,fg=white}
+\setbeamercolor{progress bar}{fg=smk}
+\newcommand{\labroot}{../../slides/}
+\input{../../slides/lab-footer.tex}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{black!5},
+  frame=single, rulecolor=\color{black!20},
+  breaklines=true, showstringspaces=false, columns=fullflexible
+}
+
+\newcommand{\cmd}[1]{\texttt{#1}}
+\input{../../slides/tikz-styles.tex}
+
+\title{Recording How Results Are Made}
+\subtitle{BAES330 Foundations, Session 7}
+\author{Hands-on course}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Today}
+  \small
+  \begin{tabular}{@{}rl@{}}
+    \textbf{5 min} & Recap, and check \cmd{datalad --version} and \cmd{snakemake --version} \\
+    \textbf{22 min} & \textbf{DataLad Lesson 2:} \cmd{run}, \cmd{rerun}, provenance \\
+    \textbf{20 min} & \textbf{DataLad Lesson 3:} \cmd{clone}, \cmd{get}, \cmd{drop}, \cmd{download-url} \\
+    \textbf{17 min} & \textbf{Snakemake Lesson 1:} your first rules \\
+    \textbf{6 min} & Questions \\
+  \end{tabular}
+  \medskip
+
+  You need \cmd{\textasciitilde/datalad-course/dnaseq} from last session. If \cmd{snakemake} is missing: \cmd{conda activate datalad}, then \cmd{pip install snakemake}.
+\end{frame}
+
+\begin{frame}{Recap: predict}
+  Last session you created a dataset with \cmd{datalad create -c text2git}.
+  \medskip
+  \begin{itemize}
+    \item Where did a FASTQ file go: Git or the annex? How can you tell?
+    \item Why does the size rule in \cmd{.gitattributes} suit genomics better?
+  \end{itemize}
+\end{frame}
+
+\input{dl-frames-lesson2.tex}
+
+\input{dl-frames-lesson3.tex}
+
+\input{../../04_snakemake/slides/sm-frames-lesson1.tex}
+
+\begin{frame}{At home}
+  \begin{itemize}
+    \item Homework HW4, ``Re-run or reproduce?'' in \texttt{homework/hw4-rerun-or-reproduce/}.
+    \item Finish the On your own tasks of DataLad Lessons 2 and 3 and of Snakemake Lesson 1.
+    \item Read DataLad Lessons 4 to 6 (the graded DataLad mini-task is due Tue Feb 16).
+    \item Keep \texttt{\textasciitilde/datalad-course} and \texttt{\textasciitilde/snakemake-practice}.
+  \end{itemize}
+  \medskip
+  \textbf{Exit ticket:} one thing I would still get wrong.
+\end{frame}
+
+\end{document}

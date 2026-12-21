@@ -116,6 +116,7 @@ DataLad adds three things on top of Git + git-annex:
 
 - [`slides/datalad-intro.pdf`](slides/datalad-intro.pdf): introduction to Part 3.
 - [`slides/datalad-session6.pdf`](slides/datalad-session6.pdf): Session 6, activity slides for annex Lessons 3 and 4 and DataLad Lesson 1.
+- [`slides/datalad-session7.pdf`](slides/datalad-session7.pdf): Session 7, activity slides for DataLad Lessons 2 and 3 and Snakemake Lesson 1.
 
 ## How to work through the lessons
 

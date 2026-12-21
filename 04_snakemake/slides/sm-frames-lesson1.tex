@@ -1,0 +1,88 @@
+% Snakemake Lesson 1 frames (session 7): the idea, then Activities 8a-8d.
+
+\begin{frame}{Snakemake: you ask for a \emph{file}}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[gy,minimum width=2.6cm,minimum height=1.1cm,text width=2.4cm] (a) at (-5.1,0) {\footnotesize you ask for a file};
+    \node[bx,minimum width=2.6cm,minimum height=1.1cm,text width=2.4cm] (b) at (-1.9,0) {\footnotesize find the rule that makes it};
+    \node[bx,minimum width=2.8cm,minimum height=1.1cm,text width=2.6cm] (c) at (1.5,0) {\footnotesize up to date? (output exists, inputs and rule unchanged)};
+    \node[gy,minimum width=2.6cm,minimum height=0.9cm,text width=2.4cm] (d) at (5.1,1.0) {\footnotesize \emph{Nothing to be done}};
+    \node[bx,fill=smk!25,minimum width=2.6cm,minimum height=0.9cm,text width=2.4cm] (e) at (5.1,-1.0) {\footnotesize run the rule (inputs first)};
+    \draw[ar] (a)--(b); \draw[ar] (b)--(c);
+    \draw[ar] (c.east)--node[above,lab,sloped]{yes}(d.west);
+    \draw[ar] (c.east)--node[below,lab,sloped]{no}(e.west);
+  \end{tikzpicture}
+
+  \medskip
+  \small A rule says: \emph{to make these outputs, I need these inputs, and I run this command.}\\
+  \smallskip
+  \textbf{Always dry-run (\cmd{-n}) first, and read the reason for every job.}
+\end{frame}
+
+\begin{frame}[fragile]{Activity 8a: install check and some fake data}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+snakemake --version                 # if missing: pip install snakemake
+mkdir ~/snakemake-practice && cd ~/snakemake-practice
+mkdir data
+python3 - <<'EOF'
+import random
+random.seed(7)
+for i in (1, 2, 3):
+    with open(f"data/sample{i}.fastq", "w") as f:
+        for r in range(1000 * i):
+            n = random.randint(50, 150)
+            seq = "".join(random.choice("ACGT") for _ in range(n))
+            f.write(f"@read{r}\n{seq}\n+\n{'I' * n}\n")
+EOF
+wc -l data/*.fastq                  # 4 lines per read
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Activity 8b: your first rule}
+  Create a file named \cmd{Snakefile} (no extension):
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\scriptsize]
+rule count_reads:
+    input:
+        "data/sample1.fastq"
+    output:
+        "results/sample1.read_count.txt"
+    shell:
+        "echo $(( $(wc -l < {input}) / 4 )) > {output}"
+\end{lstlisting}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+snakemake -n                        # dry run: read the "reason"
+snakemake --cores 1 -p              # run it, printing the command
+cat results/sample1.read_count.txt  # 1000
+snakemake --cores 1                 # what does it say now?
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Activity 8c: what makes it run again?}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+printf "@extra\nACGT\n+\nIIII\n" >> data/sample1.fastq   # one more read
+snakemake -n                        # reason?
+snakemake --cores 1
+cat results/sample1.read_count.txt  # 1001
+
+rm results/sample1.read_count.txt   # delete the output
+snakemake -n                        # reason?
+snakemake --cores 1
+\end{lstlisting}
+  \small A bare \cmd{touch} does \textbf{not} re-run recent Snakemake: it looks at content. Always change the file for real.
+\end{frame}
+
+\begin{frame}[fragile]{Activity 8d: two rules and a final target}
+  Keep \cmd{count\_reads}. Put \cmd{rule all} at the \textbf{top} of the \cmd{Snakefile} and add \cmd{gc\_content}:
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\scriptsize]
+rule all:                           # must be the FIRST rule
+    input: "results/sample1.read_count.txt", "results/sample1.gc.txt"
+rule gc_content:
+    input:  "data/sample1.fastq"
+    output: "results/sample1.gc.txt"
+    shell:
+        """
+        awk 'NR % 4 == 2 {{ total += length($0); gc += gsub(/[GC]/, "") }} END {{ printf "%.3f\\n", gc / total }}' {input} > {output}
+        """
+\end{lstlisting}
+  \small Run \cmd{snakemake -n}, then \cmd{snakemake --cores 1 -p}. \textbf{Discuss:} why are the \cmd{awk} braces doubled?
+\end{frame}
