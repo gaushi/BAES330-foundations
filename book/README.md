@@ -26,3 +26,10 @@ because it fails on current LaTeX kernels.
 
 - `figures.tex` holds the diagrams (adapted from the slides, sharing `../slides/tikz-styles.tex`). `build.py` inserts them after chosen headings (the `FIGURES` table).
 - Long callouts become margin notes. `python3 fit_margins.py` rebuilds, finds notes that run off the bottom of a page, and lists them in `demote.txt`; those are then set inline instead. Run it after changing the text.
+
+## Index
+
+`indexing.py` adds `\index` entries to the generated chapter LaTeX at build time: commands are filed under their tool
+(`git`, `git annex`, `datalad`, `snakemake`) with the subcommand or flag as a sub-entry, and a list of concepts is indexed in
+running text. Each term is indexed once per chapter, at its first use. To add a term, edit the `GIT`/`ANNEX`/`DATALAD` lists or
+`CONCEPTS` in `indexing.py`. `build.sh` runs `makeindex` between the two XeLaTeX passes.

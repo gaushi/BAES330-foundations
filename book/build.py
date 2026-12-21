@@ -5,6 +5,7 @@ Usage: python3 build.py          (needs pandoc, xelatex, the tufte-latex package
 Reads  ../01_git/*.md, ../02_git-annex/*.md and ../03_datalad/dl-lesson-0[1-3]*.md and ../04_snakemake/lessons/01-*.md; writes build/*.tex and the PDF.
 """
 import re, subprocess, sys, pathlib
+from indexing import add_index
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -256,6 +257,8 @@ def main():
             tex = re.sub(r"(\\chapter\{[^\n]*\n)", lambda m: m.group(1) + "\n" + block, tex, count=1)
         if name.startswith(("annex-lesson", "dl-lesson", "sm-lesson")):
             tex = "\\begingroup\\sloppy\n" + tex + "\n\\par\\endgroup\n"   # long inline commands
+        if name not in ("cheatsheet", "annex-cheatsheet"):
+            tex = add_index(tex)      # \index entries (see indexing.py)
         (BUILD / f"{name}.tex").write_text(tex, encoding="utf-8")
     (BUILD / "chapters.tex").write_text(
         "\n".join(f"\\input{{build/{n}.tex}}" if True else "" for n, _ in chapters), encoding="utf-8")
