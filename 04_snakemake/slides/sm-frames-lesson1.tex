@@ -58,8 +58,8 @@ snakemake --cores 1                 # what does it say now?
 \end{frame}
 
 \begin{frame}[fragile]{Demo: the same kind of rule, recorded by DataLad}
-  In a DataLad dataset such as \cmd{dnaseq}:
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cd ~/datalad-course/dnaseq             # a DataLad dataset, NOT ~/snakemake-practice
 cat > Snakefile <<'EOT'
 rule count:
     input:  "raw/sample1_R1.fastq"
