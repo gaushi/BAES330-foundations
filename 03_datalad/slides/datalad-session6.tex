@@ -69,6 +69,23 @@
 
 \input{../../02_git-annex/slides/annex-frames-lesson4.tex}
 
+\begin{frame}{git-annex: the whole picture}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[gy,minimum width=7cm,minimum height=0.7cm] (proj) at (-2.7,3.6) {\footnotesize \texttt{notes.md}: real file \quad\textbullet\quad \texttt{sample1.bam}: a symlink (pointer)};
+    \node[bx,fill=smk!25,minimum width=7cm,minimum height=2.2cm,text width=6.6cm] (ann) at (-2.7,1.75) {\textbf{git-annex}: a layer on top of Git\\[1pt]\footnotesize large files kept by checksum, outside history\\[-1pt]\footnotesize knows where every copy lives; \texttt{fsck}\\[1pt]\footnotesize\emph{Where is it? Is it intact?}};
+    \node[bx,minimum width=7cm,minimum height=1.8cm,text width=6.6cm] (git) at (-2.7,-0.95) {\textbf{Git}: the foundation\\[1pt]\footnotesize text files, history, and the pointers\\[-1pt]\footnotesize \texttt{git-annex} branch: which copies exist\\[1pt]\footnotesize\emph{What changed, and when?}};
+    \draw[ar] (git.north) -- (ann.south) node[midway,right,lab] {built on};
+    \node[lab] at (4.3,3.6) {copies of the content};
+    \node[gy,minimum width=3.2cm,minimum height=0.75cm] (r1) at (4.3,2.65) {laptop};
+    \node[gy,minimum width=3.2cm,minimum height=0.75cm] (r2) at (4.3,1.7) {\texttt{lab-backup}};
+    \node[gy,minimum width=3.2cm,minimum height=0.75cm] (r3) at (4.3,0.75) {cloud / S3};
+    \draw[ar] (ann.east |- r1.west) -- (r1.west);
+    \draw[ar] (ann.east |- r2.west) -- (r2.west);
+    \draw[ar] (ann.east |- r3.west) -- (r3.west);
+  \end{tikzpicture}
+\end{frame}
+
 \begin{frame}{DataLad: what it adds}
   git-annex answers \emph{``where is my data, and is it intact?''} It does not answer \emph{``how was this file made?''}
   \medskip
