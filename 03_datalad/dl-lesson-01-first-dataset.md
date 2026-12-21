@@ -171,6 +171,45 @@ cd ~/datalad-course
 chmod -R u+w trap-demo && rm -rf trap-demo  # throw it away (some files are read-only)
 ```
 
+### Part F — Optional: turn an existing folder into a dataset
+
+You do not have to start from an empty folder. `--force` lets `datalad create` work in a folder
+that already has files:
+
+```bash
+mkdir -p ~/old-project/data && cd ~/old-project
+head -c 300000 /dev/urandom | base64 > data/reads.txt     # something that is already there
+echo "# notes" > notes.md
+
+datalad create --force .             # make this existing folder a dataset
+datalad status                       # your files are listed as untracked
+cat >> .gitattributes <<'EOF'
+* annex.largefiles=(largerthan=100kb)
+*.md annex.largefiles=nothing
+EOF
+datalad save -m "Add existing project"
+ls -l data notes.md                  # reads.txt is annexed (a symlink), notes.md is in Git
+
+cd ~ && chmod -R u+w ~/old-project && rm -rf ~/old-project
+```
+
+What `--force` does: it adds only the dataset machinery (`.git`, `.datalad`, `.gitattributes`)
+and one "new dataset" commit. It does not touch or move your files. If the folder is already a
+Git repository, the history is kept, and DataLad appends its lines to an existing `.gitattributes`.
+
+Its downsides:
+
+- **No safety net against the wrong folder.** Without `--force`, DataLad refuses a non-empty
+  folder. With it, it will turn any directory into a dataset, including your home directory.
+  Check `pwd` first.
+- **No history for the old work.** Existing files start untracked, and the first `datalad save`
+  puts them all in one commit. The dataset's provenance starts the day you convert it.
+- **No size rule yet.** A fresh dataset has none, so the first `save` would annex every file,
+  including scripts. Add the rule to `.gitattributes` *before* saving.
+- **Stray files are swept in** (caches, scratch outputs). Add a `.gitignore` first.
+- **Running it twice is not refused.** On a folder that is already a dataset, `create --force`
+  reports `create(ok)` again. Check `git log` if you are unsure.
+
 ### On your own
 
 1. In `dnaseq`, create `code/README.md` and a small `samples.tsv` (sample, condition).

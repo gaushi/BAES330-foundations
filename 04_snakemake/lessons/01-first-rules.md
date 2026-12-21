@@ -186,6 +186,44 @@ snakemake -R gc_content --cores 1              # force one rule
 snakemake -F --cores 1                         # force everything
 ```
 
+### Part H — Optional: record the run with DataLad
+
+*Needs a DataLad dataset, for example `dnaseq` from DataLad Lessons 1 and 2.* Snakemake works out
+**what** must run; `datalad run` records **that it was run**. They fit together because you simply
+put Snakemake inside a `datalad run`:
+
+```bash
+cd ~/datalad-course/dnaseq             # a DataLad dataset, NOT ~/snakemake-practice
+cat > Snakefile <<'EOT'
+rule all:
+    input: "results/sample1.count.txt", "results/sample1.first_read.fastq"
+rule count:
+    input:  "raw/sample1_R1.fastq"
+    output: "results/sample1.count.txt"
+    shell:  "echo $(( $(wc -l < {input}) / 4 )) > {output}"
+rule first_read:
+    input:  "raw/sample1_R1.fastq"
+    output: "results/sample1.first_read.fastq"
+    shell:  "head -n 4 {input} > {output}"
+EOT
+echo ".snakemake/" > .gitignore         # keep Snakemake's bookkeeping out of Git
+datalad save -m "Add Snakefile" Snakefile .gitignore
+
+datalad run -m "Run the workflow" -i raw/ -o results/ "snakemake --cores 1"
+git log -1                             # the record: command, inputs, outputs
+datalad rerun                          # replay it: identical output, so nothing new to save
+```
+
+- Save the `Snakefile` and `.gitignore` **first**: `datalad run` needs a clean dataset, and without
+  the `.gitignore` the `.snakemake/` files would be committed with the results.
+- **Why `-i` and `-o` again?** DataLad does not read the `Snakefile`. `-i` makes it `get` the
+  inputs first (in a clone their content is not there yet); `-o` makes it unlock the outputs, and
+  both are recorded for `datalad rerun`.
+- Use **directories**, `-i raw/ -o results/`, so a bigger workflow does not need every file listed;
+  Snakemake still decides what actually runs.
+- In a fresh clone, `datalad rerun` fetches `raw/` and rebuilds the results.
+- Lesson 5 develops this into a full project.
+
 ### On your own
 
 1. Add a rule `first_read` that writes the first 4 lines of `data/sample1.fastq` to
