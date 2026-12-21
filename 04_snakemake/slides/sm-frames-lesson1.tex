@@ -57,6 +57,24 @@ snakemake --cores 1                 # what does it say now?
 \end{lstlisting}
 \end{frame}
 
+\begin{frame}[fragile]{Demo: the same kind of rule, recorded by DataLad}
+  In a DataLad dataset such as \cmd{dnaseq}:
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cat > Snakefile <<'EOT'
+rule count:
+    input:  "raw/sample1_R1.fastq"
+    output: "results/sample1.count.txt"
+    shell:  "echo $(( $(wc -l < {input}) / 4 )) > {output}"
+EOT
+echo ".snakemake/" > .gitignore       # keep Snakemake's bookkeeping out of Git
+datalad save -m "Add Snakefile" Snakefile .gitignore
+datalad run -m "Run the workflow" -i raw/sample1_R1.fastq \
+    -o results/sample1.count.txt "snakemake --cores 1"
+git log -1                            # the record: command, inputs, outputs
+\end{lstlisting}
+  \small Save the \cmd{Snakefile} and \cmd{.gitignore} \emph{first}: the dataset must be clean, and without the \cmd{.gitignore} Snakemake's \cmd{.snakemake/} files would be committed too.
+\end{frame}
+
 \begin{frame}[fragile]{Activity 8c: what makes it run again?}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 printf "@extra\nACGT\n+\nIIII\n" >> data/sample1.fastq   # one more read
