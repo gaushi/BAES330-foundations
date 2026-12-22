@@ -456,8 +456,31 @@ md5sum -c checksums.md5
   \scriptsize \textbf{md5 or sha256?} \tx{md5} catches accidents and is what ENA publishes, but two different files can be crafted with the same md5. For tamper-evidence use \cmd{sha256sum} (about 2$\times$ slower: 2 GB in 7 s vs 3 s), with the checksum taken from a source the sender of the file cannot edit.
 \end{frame}
 
-\begin{frame}[fragile,t]{Activity 13c: record the reference}
-  \tx{GRCh38} alone is not a record: patches change coordinates (\tx{GCF\_000001405.26} vs \tx{.40}).
+\begin{frame}[fragile,t]{Activity 13c (1/2): checksum your files}
+  \small Give every file a fingerprint, and check that nothing has changed since.
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cd ~/fair-practice
+md5sum data/* > checksums.md5         # one line per file
+head -3 checksums.md5                 # look at the first three
+md5sum -c checksums.md5 | tail -2     # verify: every line says OK
+md5sum ref/ecoli_fake.fa              # NOTE this value for the next slide
+\end{lstlisting}
+  \small \textbf{You should see:} lines like \tx{data/S01\_R1.fastq.gz: OK}, and one md5 for the reference FASTA.
+  \medskip
+
+  \small \textbf{Why:} the sample sheet says which files belong to which sample; the checksums prove that the files are still the ones the sheet describes (F3, R1.2).
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 13c (2/2): record the reference}
+  \small \tx{GRCh38} alone is not a record: patches change coordinates (\tx{GCF\_000001405.26} vs \tx{.40}). Name the exact genome.
+  \smallskip
+
+  \footnotesize
+  \begin{enumerate}
+    \item Create \tx{metadata/reference.json} in an editor and paste the text below.
+    \item Replace \tx{PUT\_MD5\_HERE} with the md5 from the last slide.
+    \item Check it: \cmd{python3 -m json.tool metadata/reference.json} prints it back if the JSON is valid.
+  \end{enumerate}
 \begin{lstlisting}[basicstyle=\ttfamily\fontsize{7.5pt}{9pt}\selectfont]
 {
   "assembly_name": "ASM584v2",
@@ -468,11 +491,6 @@ md5sum -c checksums.md5
   "fasta_md5": "PUT_MD5_HERE"
 }
 \end{lstlisting}
-\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
-md5sum ref/ecoli_fake.fa                      # paste this value
-python3 -m json.tool metadata/reference.json  # does it parse?
-\end{lstlisting}
-  \small Then (Lesson 1, Part F) add \tx{\#\#source}, \tx{\#\#reference}, \tx{\#\#contig} to the VCF header. At home.
 \end{frame}
 
 \begin{frame}{Activity 13d: sort the data}
@@ -497,7 +515,7 @@ python3 -m json.tool metadata/reference.json  # does it parse?
   \end{column}
   \end{columns}
   \medskip
-  \small \textbf{Neighbor, 2 minutes.} Answers are in Lesson 1, Part H.
+  \small \textbf{With a neighbor, 2 minutes, on paper:} write \textbf{A}, \textbf{B} or \textbf{C} next to each number and be ready to say why. Compare with Lesson 1, Part H.
 \end{frame}
 
 \begin{frame}{Provenance: what produced this file?}
