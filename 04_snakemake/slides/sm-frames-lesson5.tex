@@ -222,22 +222,26 @@ ls results
 \end{lstlisting}
 \end{frame}
 
-\begin{frame}[fragile]{Activity 12e: repair and resume}
-  Restore the one-line command, then finish only what is missing:
+\begin{frame}[fragile,t]{Activity 12e: repair and resume}
+  Put the original one-line command back in \cmd{count\_reads} (\cmd{workflow/rules/qc.smk}):
+\begin{lstlisting}[language=python,basicstyle=\ttfamily\scriptsize]
+    shell:  "echo $(( $(wc -l < {input}) / 4 )) > {output}"
+\end{lstlisting}
+  Then finish only what is missing:
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 snakemake --cores 2 --rerun-incomplete
 cat results/summary.tsv
 datalad status                      # modified (symlink)? why?
 git restore results                 # back to the committed versions
 \end{lstlisting}
-  \begin{tabular}{@{}ll@{}}
+  {\footnotesize\begin{tabular}{@{}ll@{}}
     \cmd{--keep-going} & finish everything that can finish: one bad sample among 200 \\
     \cmd{--rerun-incomplete} & redo jobs interrupted mid-write \\
     \cmd{--printshellcmds} & show the commands, good for logs \\
-  \end{tabular}
-  \medskip
+  \end{tabular}}
+  \smallskip
 
-  \small While debugging, call \cmd{snakemake} directly. Record the final, working run with \cmd{datalad run}. Homework 6 is this, on a broken project.
+  \footnotesize Debug with \cmd{snakemake}; record the final run with \cmd{datalad run}. HW6 is this, on a broken project.
 \end{frame}
 
 \begin{frame}{The same Snakefile on a cluster}

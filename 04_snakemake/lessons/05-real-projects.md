@@ -311,7 +311,11 @@ rm -rf results
 snakemake --cores 1 --keep-going      # sample1 and sample3 still complete
 ls results
 ```
-Now repair the rule (restore the original one-line command) and finish the job:
+Now repair the rule: in `workflow/rules/qc.smk`, replace the multi-line `shell:` of `count_reads`
+with the original one-line command, then finish the job:
+```python
+    shell:  "echo $(( $(wc -l < {input}) / 4 )) > {output}"
+```
 ```bash
 snakemake --cores 2 --rerun-incomplete    # only the missing pieces run
 cat results/summary.tsv
