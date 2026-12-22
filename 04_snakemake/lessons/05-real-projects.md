@@ -139,7 +139,9 @@ echo "Run with: datalad run -i data/ -o results/ 'snakemake --cores 2'" >> READM
 `.gitattributes` line adds a size rule: anything binary or over 100 kB goes to the annex.
 **Set it when you create the project, before the first `datalad save`**: the rule only affects
 files saved afterwards; a big file already committed to Git stays in Git history. `yoda` adds a `README.md`, `CHANGELOG.md` and a
-`code/` folder (we use the Snakemake-standard `workflow/` instead — that's fine).
+`code/` folder (we use the Snakemake-standard `workflow/` instead — that's fine). We also keep the
+input FASTQ files in `data/` of this one dataset, for simplicity; YODA's full pattern links shared inputs as
+**subdatasets** (DataLad Lesson 4, Part B), which is what you would do in a real project.
 This is the "text2git trap" from DataLad Lesson 1: FASTQ files *are* text. Our FASTQ files
 (200-640 kB) are over the 100 kB limit, so they are annexed.
 
