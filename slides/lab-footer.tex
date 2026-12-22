@@ -15,6 +15,9 @@
 
 % Time-in-class marker, middle of the footer. A deck's <jobname>-timing.tex (made by sessions/timing.py)
 % defines \labblock{page}{text} for each page; decks without one show nothing.
+% small clock: the dark wedge is #1 minutes of the hour, from 12 o'clock
+\providecommand{\labclock}[1]{\tikz[baseline=-0.6ex]{\draw[black!60,line width=0.3pt] (0,0) circle (0.15cm);
+  \fill[black!70] (0,0) -- (0,0.15cm) arc[start angle=90,end angle=90-6*#1,radius=0.15cm] -- cycle;}}
 \providecommand{\labblock}[2]{\expandafter\gdef\csname labblk@#1\endcsname{#2}}
 \IfFileExists{\jobname-timing.tex}{\input{\jobname-timing.tex}}{}
 \addtobeamertemplate{footline}{}{%
