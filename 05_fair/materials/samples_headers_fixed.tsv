@@ -1,0 +1,7 @@
+sample_id	organism	organism_taxid	strain	collection_date	growth_medium	condition	library_strategy	platform	fastq_r1	fastq_r2	access
+S01	E. coli	NCBITaxon:511145	MG1655	2024-03-05	LB	control	WGS	Illumina	S01_R1.fastq.gz	S01_R2.fastq.gz	open
+S02	Escherichia coli	NCBITaxon:511145	MG1655	05/03/2024	LB	Control	wgs	illumina HiSeq	S02_R1.fastq.gz	S02_R2.fastq.gz	open
+S 03	e coli	NCBITaxon:511145	mg1655	March 5 2024	M9	heat shock	whole genome	ILLUMINA	S03_R1.fastq.gz	S03_R2.fastq.gz	open
+S04	Escherichia coli	NCBITaxon:511145	MG1655	2024-03-06	LB	control	WGS	ILLUMINA	S04_R1.fastq.gz		open
+S05	Escherichia coli	NCBITaxon:511145	MG1655	2024-3-6	M9	heat_shock	WGS	ILLUMINA	S05_R1.fastq.gz	S05_R2.fastq.gz	open
+S06	Escherichia coli	NCBITaxon:511145	MG1655	NA	M9	heat_shock	WGS	NovaSeq	S06_R1.fastq.gz	S06_R2.fastq.gz	open

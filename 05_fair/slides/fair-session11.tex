@@ -280,7 +280,7 @@ name  description  type  required  unit  allowed_values  pattern  standard
   \small The dictionary is the \textbf{contract}; the validator names \textbf{the row, the column and the rule} for every cell that breaks it. Fix, run again, repeat until you see \tx{OK}.
 \end{frame}
 
-\begin{frame}[fragile,t]{Activity 13b (1/3): start from a partial dictionary}
+\begin{frame}[fragile,t]{Activity 13b (1/5): start from a partial dictionary}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 cp ~/BAES330-foundations/05_fair/materials/data_dictionary_partial.tsv \
    metadata/data_dictionary.tsv
@@ -308,7 +308,7 @@ cat metadata/data_dictionary.tsv
   \small \textbf{Your job:} add the two rows that are missing. Next slide.
 \end{frame}
 
-\begin{frame}{Activity 13b (2/3): write two rows}
+\begin{frame}{Activity 13b (2/5): write two rows}
   \small Add these to \tx{metadata/data\_dictionary.tsv}, one per line, with \textbf{real tab characters} between the eight fields:
   \medskip
 
@@ -329,38 +329,64 @@ cat metadata/data_dictionary.tsv
   \textbf{Why it matters:} a \textbf{type} and a \textbf{list of allowed values} are what let a program reject \tx{heat shock} and \tx{05/03/2024}.
 \end{frame}
 
-\begin{frame}[fragile,t]{Activity 13b (3/3): validate, fix, repeat}
+\begin{frame}[fragile,t]{Activity 13b (3/5): predict, then run the validator}
+  \small \textbf{Predict (1 minute, in pairs):} the sheet still has its messy headers. What will the validator complain about \emph{first}?
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 python3 ~/BAES330-foundations/05_fair/materials/validate_samples.py \
    metadata/samples.tsv metadata/data_dictionary.tsv
 \end{lstlisting}
   \centering
   \begin{tikzpicture}
-    \node[bdb,minimum width=4.4cm,minimum height=1.6cm,text width=4.2cm] (r1) at (0,0) {\textbf{Round 1: column names}\\ \tx{column 'Sample ID' is not in the data dictionary}};
-    \node[tile,minimum width=3.6cm,minimum height=1.6cm,text width=3.4cm] (f1) at (5.2,0) {rename the header, add the missing columns, delete \tx{Notes}};
-    \node[wnb,minimum width=4.4cm,minimum height=1.6cm,text width=4.2cm] (r2) at (0,-2.2) {\textbf{Round 2: values}\\ dates, organism names, \tx{S 03}, platform, missing R2};
-    \node[tile,minimum width=3.6cm,minimum height=1.6cm,text width=3.4cm] (f2) at (5.2,-2.2) {fix one problem at a time, run again};
-    \node[okb,minimum width=3.2cm,minimum height=1.6cm,text width=3.0cm] (ok) at (9.9,-2.2) {\textbf{\tx{OK: sample sheet is valid\ldots}}};
-    \draw[arw] (r1)--(f1); \draw[arw] (f1.south) -- ++(0,-0.35) -| (r2.north);
-    \draw[arw] (r2)--(f2); \draw[arw] (f2)--(ok);
+    \node[bdb,minimum width=11cm,minimum height=1.9cm,text width=10.8cm,align=left,font=\footnotesize] {\tx{INVALID: 23 problem(s)}\\[2pt] 11 $\times$ \tx{column 'Sample ID' is not in the data dictionary}\\ 12 $\times$ \tx{required column 'sample\_id' is missing}};
   \end{tikzpicture}
-  \par\smallskip
-  \footnotesize Do not guess a missing date: ask. Stuck? See \cmd{05\_fair/materials/solutions/}.
+  \par\medskip
+  \raggedright \small All 23 are about the \textbf{header row}. The validator only checks values in columns it recognises, so header problems hide everything else.
 \end{frame}
 
-\begin{frame}[fragile,t]{Activity 13b: the fixes that trip people}
+\begin{frame}[fragile,t]{Activity 13b (4/5): the same sheet, headers repaired}
+  \small A ready-made copy of your sheet with only its headers fixed (\tx{metadata/samples.tsv} stays untouched):
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+python3 ~/BAES330-foundations/05_fair/materials/validate_samples.py \
+  ~/BAES330-foundations/05_fair/materials/samples_headers_fixed.tsv \
+  metadata/data_dictionary.tsv
+\end{lstlisting}
+  \centering
+  \begin{tikzpicture}
+    \node[bdb,minimum width=11.4cm,minimum height=2.6cm,text width=11.2cm,align=left,font=\ttfamily\scriptsize] {INVALID: 24 problem(s)\\ - S02: collection\_date = '05/03/2024' -> not an ISO 8601 date\\ - S02: condition = 'Control' -> not one of: control, heat\_shock\\ - S 03: sample\_id = 'S 03' -> does not match pattern\\ - S06: platform = 'NovaSeq' -> not one of: ILLUMINA, ...\\ \ldots};
+  \end{tikzpicture}
+  \par\medskip
+  \raggedright \small \textbf{Which of the 24 did you find by eye in 13a, and which did you miss?}
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 13b (5/5): pretend you fixed it}
+  \small Fixing 24 problems by hand takes about half an hour. So we \textbf{pretend}: take the repaired sheet.
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+cp ~/BAES330-foundations/05_fair/materials/solutions/samples.tsv \
+   metadata/samples.tsv
+python3 ~/BAES330-foundations/05_fair/materials/validate_samples.py \
+   metadata/samples.tsv metadata/data_dictionary.tsv
+\end{lstlisting}
+  \centering
+  \begin{tikzpicture}
+    \node[okb,minimum width=9cm,minimum height=0.9cm,text width=8.8cm,font=\footnotesize] {\tx{OK: sample sheet is valid against the data dictionary}};
+  \end{tikzpicture}
+  \par\smallskip
+  \raggedright \small Same dictionary, new sheet, no problems. \textbf{Your two dictionary rows are what made this check possible.} Commit (not OK? compare with \tx{solutions/data\_dictionary.tsv}):
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git add metadata && git commit -m "Machine-readable sample sheet and data dictionary"
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 13b, at home: how you would fix it by hand}
   \small
   \begin{itemize}
     \item Missing date for \tx{S06}? Do not guess: pretend you asked, ``6 March 2024''.
     \item \tx{S 03} $\rightarrow$ \tx{S03}; \tx{fastq\_r1} is the \textbf{full relative path}: \tx{data/S03\_R1.fastq.gz}
     \item \tx{05/03/2024} with the note ``5 March'' $\rightarrow$ \tx{2024-03-05}. Convert; do not guess.
     \item \tx{S04}: check with \cmd{ls data} before deciding R2 is lost.
-    \item Use \textbf{real tab characters}. Check: \cmd{cat -A metadata/data\_dictionary.tsv | head -3}
+    \item Use \textbf{real tab characters}. Check: \cmd{cat -A metadata/samples.tsv | head -3}
   \end{itemize}
-\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
-git add metadata && git commit -m "Machine-readable sample sheet and data dictionary"
-\end{lstlisting}
-  \small A list of allowed values in the dictionary beats a sentence in a README: the \textbf{machine} enforces it.
+  \small Rename the headers, add \tx{organism\_taxid} (\tx{NCBITaxon:511145}) and \tx{access} (\tx{open}), delete \tx{Notes}; then fix values, one problem at a time, until the validator says \tx{OK}. A list of allowed values in the dictionary beats a sentence in a README: the \textbf{machine} enforces it.
 \end{frame}
 
 \begin{frame}[fragile]{Checksums: are these the right bytes?}

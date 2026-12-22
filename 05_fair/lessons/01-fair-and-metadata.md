@@ -233,14 +233,38 @@ are registered yet) but must match `SAM[NEA][0-9]+` when present; `access` is
 
 > Edit with a plain text editor and **real tab characters**. `cat -A file` shows tabs as `^I`.
 
-### Part D — Fix the sheet until the validator is happy
+### Part D — Run the validator and see what it finds
 
 ```bash
 python3 ~/BAES330-foundations/05_fair/materials/validate_samples.py metadata/samples.tsv metadata/data_dictionary.tsv
 ```
-The first run complains about the *column names* (the messy sheet says `Sample ID`, `Collected`…).
-Rename the header row and add the missing columns (`biosample_accession`, `organism_taxid`,
-`access`; empty cells are fine for `biosample_accession`). Delete the `Notes` column *after*
+**Predict first:** what will it complain about? The messy sheet says `Sample ID`, `Collected`…,
+so the first run reports 23 problems, all about the *header row* (11 column names not in the
+dictionary, 12 required columns missing). The validator only checks values in columns it
+recognises, so header problems hide everything else.
+
+Now see the value problems. This copy of the sheet has only its headers repaired:
+```bash
+python3 ~/BAES330-foundations/05_fair/materials/validate_samples.py \
+  ~/BAES330-foundations/05_fair/materials/samples_headers_fixed.tsv metadata/data_dictionary.tsv
+```
+It reports 24 problems (dates, `Control`, `S 03`, `NovaSeq`, the file paths, the empty `S04` R2).
+Which did you find by eye in Part B, and which did you miss?
+
+**In class we pretend we fixed them** (fixing 24 problems by hand takes about half an hour):
+```bash
+cp ~/BAES330-foundations/05_fair/materials/solutions/samples.tsv metadata/samples.tsv
+python3 ~/BAES330-foundations/05_fair/materials/validate_samples.py metadata/samples.tsv metadata/data_dictionary.tsv
+```
+You should see `OK: sample sheet is valid against the data dictionary`. Commit:
+```bash
+git add metadata && git commit -m "Machine-readable sample sheet and data dictionary"
+```
+
+**At home: fix it by hand.** Start again from the messy sheet
+(`cp ~/BAES330-foundations/05_fair/materials/messy_samples.tsv metadata/samples.tsv`).
+Rename the header row and add the missing columns (`organism_taxid` = `NCBITaxon:511145`,
+`access` = `open`; `biosample_accession` may stay empty). Delete the `Notes` column *after*
 copying anything important into your lab notes — metadata should not hide in free text.
 Re-run the validator and fix **values** one problem at a time: dates, organism names,
 condition spellings, platform names, the missing R2 file for `S04`.
@@ -254,10 +278,7 @@ Hints:
 - `S04` has no `R2` listed, but `data/S04_R2.fastq.gz` exists on disk. Check with `ls data`
   before deciding that data are missing.
 
-Repeat until you see `OK: sample sheet is valid against the data dictionary`. Then commit:
-```bash
-git add metadata && git commit -m "Machine-readable sample sheet and data dictionary"
-```
+Repeat until you see `OK: sample sheet is valid against the data dictionary`.
 *(Stuck? A reference solution is in `~/BAES330-foundations/05_fair/materials/solutions/`. Try first.)*
 
 ### Part E — Record the reference and checksums (F3, R1.2)
