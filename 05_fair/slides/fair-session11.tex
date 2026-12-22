@@ -107,13 +107,14 @@
 \begin{frame}{FAIR is not the same as open}
   \centering
   \begin{tikzpicture}
-    \draw[smk,thick,fill=smk!15,fill opacity=0.6] (-1.6,0) circle (1.75cm);
-    \draw[black!60,thick,fill=black!10,fill opacity=0.5] (1.6,0) circle (1.75cm);
-    \node[font=\small\bfseries,text=smk] at (-3.0,1.55) {FAIR};
-    \node[font=\small\bfseries,text=black!60] at (3.0,1.55) {Open};
-    \node[font=\scriptsize,text width=2.2cm,align=center] at (-2.4,0) {controlled-access human genomes, richly described};
-    \node[font=\scriptsize,text width=1.5cm,align=center] at (0,0) {a public dataset with metadata};
-    \node[font=\scriptsize,text width=2.2cm,align=center] at (2.4,0) {a zip on a website, no description};
+    \node[font=\footnotesize\bfseries,text=black!70] at (3.6,0.45) {Open: anyone may download};
+    \node[font=\footnotesize\bfseries,text=black!70] at (8.0,0.45) {Not open};
+    \node[font=\footnotesize\bfseries,text=smk,anchor=east] at (-0.1,-0.9) {FAIR};
+    \node[font=\footnotesize\bfseries,text=black!70,anchor=east] at (-0.1,-2.5) {Not FAIR};
+    \node[okb,minimum width=4.2cm,minimum height=1.4cm,text width=4.0cm,font=\scriptsize] at (3.6,-0.9) {a public dataset with rich metadata and a license};
+    \node[tile,minimum width=4.2cm,minimum height=1.4cm,text width=4.0cm,font=\scriptsize] at (8.0,-0.9) {controlled-access human genomes, richly described};
+    \node[wnb,minimum width=4.2cm,minimum height=1.4cm,text width=4.0cm,font=\scriptsize] at (3.6,-2.5) {a zip on a website, no description};
+    \node[bdb,minimum width=4.2cm,minimum height=1.4cm,text width=4.0cm,font=\scriptsize] at (8.0,-2.5) {\tx{final\_v3\_REAL} on one laptop};
   \end{tikzpicture}
   \par\smallskip
   \small \textbf{FAIR:} well-described, identified, standard formats, clear conditions of reuse. \textbf{Open:} anyone may download it. \textbf{``As open as possible, as closed as necessary.''}
