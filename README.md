@@ -17,7 +17,8 @@ Also here:
 - [`slides/`](slides/foundations-intro.pdf): the introduction to the course; each part also has its own `slides/` folder (LaTeX source and PDF).
 - [`sessions/`](sessions/README.md): every session's slides as one PDF per class session, in one folder.
 - [`book/`](book/baes330-foundations-manual.pdf): the lessons covered so far as one Tufte-style manual (generated from the Markdown).
-- [`homework/`](homework/README.md): broken-on-purpose assignments for Git, git-annex and DataLad, with hints (answers are posted by your instructor).
+- [`homework/`](homework/README.md): broken-on-purpose assignments for Git, git-annex, DataLad, Snakemake and FAIR, with hints (answers are posted by your instructor).
+- [`06_project/`](06_project/slides/project-session12.pdf): the project briefing (Session 12), the first slides of the project part of the course.
 - [`RECORDING.md`](RECORDING.md): optional guide to recording your terminal with asciinema, and `tools/check_cast.py` to check a recording.
 
 ## Getting the course
