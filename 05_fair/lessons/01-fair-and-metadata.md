@@ -390,7 +390,7 @@ or definitions anywhere.
 **Part C** — a reference is in `materials/solutions/data_dictionary.tsv`. Your wording will
 differ; what matters is that every row passes the validator and every `enum` lists its values.
 
-**Part D** — final `S06` row: `collection_date` `2024-03-06`. The `S04` read-2 path is
+**Part D** — expected output: 23 problems on the messy sheet (all about the header row), 24 on `samples_headers_fixed.tsv` (all values), then `OK` with `solutions/samples.tsv`. If you fix it by hand: final `S06` row: `collection_date` `2024-03-06`. The `S04` read-2 path is
 `data/S04_R2.fastq.gz` (it exists; the cell was just empty). Platform `NovaSeq` is a
 *model*, the INSDC platform is `ILLUMINA`; the model would go in a separate `instrument_model` column.
 
