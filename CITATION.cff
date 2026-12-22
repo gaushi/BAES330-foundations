@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+title: "BAES330 Foundations: reproducible workflows for genomics"
+abstract: "Hands-on lessons, slides, homework and a manual on Git, git-annex, DataLad, Snakemake and the FAIR principles for bioinformatics."
+authors:
+  - family-names: Shirsekar
+    given-names: Gautam
+    affiliation: "University of Tennessee, Knoxville"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # add your ORCID iD
+repository-code: "https://github.com/gaushi/BAES330-foundations"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - reproducibility
+  - bioinformatics
+  - Git
+  - git-annex
+  - DataLad
+  - Snakemake
+  - FAIR
+# After the first release is archived on Zenodo, add:
+# version: 1.0.0
+# date-released: YYYY-MM-DD
+# doi: 10.5281/zenodo.XXXXXXX

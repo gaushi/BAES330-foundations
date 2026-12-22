@@ -28,6 +28,10 @@ cd ~/BAES330-foundations
 ```
 Start with `01_git/README.md`. Each part lists what to install. Do the parts **in order**: each builds on the one before.
 
+## How to cite
+
+GitHub's **Cite this repository** button (right-hand side of the repository page) reads [`CITATION.cff`](CITATION.cff) and gives APA and BibTeX. Until the first archived release has a DOI, cite the repository URL and the date you accessed it. Once a release is archived on Zenodo, cite its DOI.
+
 ## License
 
 Lessons and slides: [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Code: [MIT](LICENSES/MIT.txt). Logos are not covered. Details in [`LICENSE.md`](LICENSE.md).
