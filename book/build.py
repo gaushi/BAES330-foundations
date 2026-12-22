@@ -199,6 +199,9 @@ def chapter(md, title=None, stem=None):
     tex = fix_code(pandoc(md))
     # one drawn warning triangle everywhere (heading text gets a plain-text fallback for the PDF bookmarks)
     tex = re.sub(r"(\\(?:sub)*section\{[^\n]*?)CAUTIONSYMBOL", r"\1\\texorpdfstring{\\cautionmark{}}{}", tex)
+    # inside code listings a drawn triangle cannot be typeset: use a plain marker there
+    tex = re.sub(r"\\begin\{Verbatim\}.*?\\end\{Verbatim\}",
+                 lambda m: m.group(0).replace("CAUTIONSYMBOL", "(!)"), tex, flags=re.S)
     return tex.replace("CAUTIONSYMBOL", "\\cautionmark{}")
 
 
@@ -267,6 +270,10 @@ def main():
     chapters.append(("cheatsheet", chapter(cheat, "Git Cheat Sheet")))
     acheat = (ROOT / "02_git-annex" / "annex-cheatsheet.md").read_text(encoding="utf-8")
     chapters.append(("annex-cheatsheet", chapter(acheat, "git-annex Cheat Sheet")))
+    dcheat = (ROOT / "03_datalad" / "datalad-cheatsheet.md").read_text(encoding="utf-8")
+    chapters.append(("datalad-cheatsheet", chapter(dcheat, "DataLad Cheat Sheet")))
+    scheat = (ROOT / "04_snakemake" / "cheatsheet.md").read_text(encoding="utf-8")
+    chapters.append(("snakemake-cheatsheet", chapter(scheat, "Snakemake Cheat Sheet")))
     fcheat = (ROOT / "05_fair" / "cheatsheet.md").read_text(encoding="utf-8")
     chapters.append(("fair-cheatsheet", chapter(fcheat, "FAIR Cheat Sheet")))
 
@@ -280,7 +287,7 @@ def main():
             tex = re.sub(r"(\\chapter\{[^\n]*\n)", lambda m: m.group(1) + "\n" + block, tex, count=1)
         if name.startswith(("annex-lesson", "dl-lesson", "sm-lesson", "fair-lesson")):
             tex = "\\begingroup\\sloppy\n" + tex + "\n\\par\\endgroup\n"   # long inline commands
-        if name not in ("cheatsheet", "annex-cheatsheet", "fair-cheatsheet"):
+        if name not in ("cheatsheet", "annex-cheatsheet", "datalad-cheatsheet", "snakemake-cheatsheet", "fair-cheatsheet"):
             tex = add_index(tex)      # \index entries (see indexing.py)
         (BUILD / f"{name}.tex").write_text(tex, encoding="utf-8")
     (BUILD / "chapters.tex").write_text(

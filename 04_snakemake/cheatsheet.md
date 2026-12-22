@@ -73,7 +73,8 @@ Run from the project root. Ignore `.snakemake/`, `logs/`, `report.html`.
 
 ## DataLad routine (Git + git-annex underneath)
 ```bash
-datalad create -c text2git -c yoda proj         # once; then add *.fastq annex.largefiles=anything
+datalad create -c text2git -c yoda proj         # once, then, before the first save:
+echo '* annex.largefiles=((mimeencoding=binary)or(largerthan=100kb))' >> .gitattributes
 datalad save -m "Add workflow"                  # snakefile + config committed first (run needs a clean dataset)
 datalad run -m "Run workflow" -i data/ -o results/ "snakemake --cores N"
 datalad rerun HEAD                              # replay; "save (notneeded)" = byte-identical
