@@ -31,6 +31,16 @@
 
 
 \newcommand{\cmd}[1]{\texttt{#1}}
+\newcommand{\bad}[1]{\colorbox{red!20}{#1}}
+\colorlet{okc}{green!50!black}
+\colorlet{wnc}{orange!90!black}
+\colorlet{bdc}{red!70!black}
+\tikzset{tile/.style={draw=smk,rounded corners,fill=smk!10,align=center,inner sep=3pt,font=\scriptsize},
+  okb/.style={draw=okc,rounded corners,fill=green!10,align=center,inner sep=3pt,font=\scriptsize},
+  bdb/.style={draw=bdc,rounded corners,fill=red!8,align=center,inner sep=3pt,font=\scriptsize},
+  wnb/.style={draw=wnc,rounded corners,fill=orange!12,align=center,inner sep=3pt,font=\scriptsize},
+  gyb/.style={draw=black!40,rounded corners,dashed,fill=black!4,align=center,inner sep=3pt,font=\scriptsize},
+  arw/.style={-{Latex[length=2.2mm]},thick}}
 \title{FAIR and Metadata}
 \subtitle{BAES330 Foundations, Session 11}
 \author{Hands-on course}
@@ -55,7 +65,16 @@
   \end{tabular}
   \medskip
 
-  No bioinformatics software today: \cmd{python3}, \cmd{md5sum}, \cmd{curl} and small fake files.
+  \medskip
+  \centering
+  \begin{tikzpicture}[x=0.19cm]
+    \foreach \x/\w/\t/\c in {0/5/{}/smk!25, 5/8/{}/smk!45, 13/14/L1/smk!70, 27/8/{}/smk!45, 35/3/{}/smk!25, 38/20/L2/smk!70, 58/12/Q/black!20}
+      \node[draw=white,fill=\c,minimum height=0.55cm,minimum width={\w*0.19cm},anchor=west,font=\tiny,inner sep=0pt] at (\x*0.19cm,0) {\t};
+    \foreach \x/\l in {0/2:30, 13/2:43, 27/2:57, 38/3:08, 58/3:28, 70/3:40}
+      \node[font=\tiny,anchor=north] at (\x*0.19cm,-0.3) {\l};
+  \end{tikzpicture}
+  \par\smallskip
+  {\footnotesize No bioinformatics software today: \cmd{python3}, \cmd{md5sum}, \cmd{curl} and small fake files.}
 \end{frame}
 
 \begin{frame}{Recap: predict}
@@ -71,38 +90,36 @@
 \begin{frame}{What FAIR is}
   A postdoc leaves; a reviewer asks \emph{which reference build?} The answer is in \tx{final\_v3\_REAL} and one person's memory. The data exist; the \textbf{knowledge needed to use them} is gone.
   \medskip
-  \centering\footnotesize
-  \begin{tabular}{@{}cll@{}}
-    \toprule
-    & Means & In one line\\
-    \midrule
-    \textbf{F} & Findable & persistent identifier, described richly enough to be discovered\\
-    \textbf{A} & Accessible & retrievable by that identifier via a standard protocol, \emph{with} authentication where needed\\
-    \textbf{I} & Interoperable & shared formats, vocabularies and references to other data\\
-    \textbf{R} & Reusable & clear license, provenance, community-standard documentation\\
-    \bottomrule
-  \end{tabular}
+  \centering
+  \begin{tikzpicture}
+    \foreach \x/\L/\n/\d in {0/F/Findable/{a persistent identifier; described richly enough to be discovered},
+                             3.55/A/Accessible/{retrieved by that identifier over a standard protocol, with authentication where needed},
+                             7.1/I/Interoperable/{shared formats and vocabularies; references to other data},
+                             10.65/R/Reusable/{a clear license, provenance and community-standard documentation}} {
+      \node[tile,minimum width=3.3cm,minimum height=3.7cm,anchor=north west,text width=3.0cm] at (\x,0) {};
+      \node[font=\Huge\bfseries,text=smk,anchor=north] at (\x+1.65,-0.1) {\L};
+      \node[font=\small\bfseries,anchor=north] at (\x+1.65,-1.25) {\n};
+      \node[font=\scriptsize,anchor=north,text width=3.0cm,align=center] at (\x+1.65,-1.85) {\d};
+    }
+  \end{tikzpicture}
 \end{frame}
 
 \begin{frame}{FAIR is not the same as open}
   \centering
-  \begin{tabular}{@{}ll@{}}
-    \toprule
-    \textbf{FAIR} & well-described, identified, standard formats, clear conditions of reuse\\
-    \textbf{Open} & anyone may download it without restriction\\
-    \bottomrule
-  \end{tabular}
-  \bigskip
-
-  \raggedright
-  Human genomes can (and should) be FAIR \emph{and} access-controlled.\\
-  \medskip
-  \textbf{``As open as possible, as closed as necessary.''}
-  \bigskip
-
-  \textbf{FAIR is for machines first:} software, including AI agents, finds, parses and combines data \emph{without a human}.\\
+  \begin{tikzpicture}
+    \draw[smk,thick,fill=smk!15,fill opacity=0.6] (-1.6,0) circle (1.75cm);
+    \draw[black!60,thick,fill=black!10,fill opacity=0.5] (1.6,0) circle (1.75cm);
+    \node[font=\small\bfseries,text=smk] at (-3.0,1.55) {FAIR};
+    \node[font=\small\bfseries,text=black!60] at (3.0,1.55) {Open};
+    \node[font=\scriptsize,text width=2.2cm,align=center] at (-2.4,0) {controlled-access human genomes, richly described};
+    \node[font=\scriptsize,text width=1.5cm,align=center] at (0,0) {a public dataset with metadata};
+    \node[font=\scriptsize,text width=2.2cm,align=center] at (2.4,0) {a zip on a website, no description};
+  \end{tikzpicture}
+  \par\smallskip
+  \small \textbf{FAIR:} well-described, identified, standard formats, clear conditions of reuse. \textbf{Open:} anyone may download it. \textbf{``As open as possible, as closed as necessary.''}
   \smallskip
-  \textbf{FAIR is a spectrum, not a certificate.} Scripts check presence and consistency, not meaning.
+
+  \small \textbf{FAIR is for machines first:} software, including AI agents, finds, parses and combines data \emph{without a human}. \textbf{It is a spectrum, not a certificate:} scripts check presence and consistency, not meaning.
 \end{frame}
 
 \begin{frame}{The 15 principles, one line each}
@@ -169,6 +186,27 @@
   NCBI SRA, ENA and DDBJ share this hierarchy. At home (Lesson 1, On your own 1): trace it with \tx{curl} and the ENA \tx{filereport} API.
 \end{frame}
 
+\begin{frame}{The path today: from a messy sheet to a FAIR-ready dataset}
+  \centering
+  \begin{tikzpicture}[node distance=3mm]
+    \node[bdb,minimum width=2.3cm,minimum height=1.7cm,text width=2.1cm] (m) {\textbf{messy sheet}\\ typed by hand};
+    \node[tile,minimum width=2.3cm,minimum height=1.7cm,text width=2.1cm,right=of m] (d) {\textbf{dictionary}\\ + validator};
+    \node[okb,minimum width=2.3cm,minimum height=1.7cm,text width=2.1cm,right=of d] (c) {\textbf{clean sheet}\\ validates};
+    \node[tile,minimum width=2.3cm,minimum height=1.7cm,text width=2.1cm,right=of c] (k) {\textbf{checksums}\\ + \tx{reference.json}};
+    \node[tile,minimum width=2.3cm,minimum height=1.7cm,text width=2.1cm,right=of k] (l) {\textbf{LICENSE}\\ + checker};
+    \draw[arw] (m)--(d); \draw[arw] (d)--(c); \draw[arw] (c)--(k); \draw[arw] (k)--(l);
+    \node[font=\tiny,above=1mm of m] {Activity 13a};
+    \node[font=\tiny,above=1mm of d] {13b};
+    \node[font=\tiny,above=1mm of c] {13b};
+    \node[font=\tiny,above=1mm of k] {13c};
+    \node[font=\tiny,above=1mm of l] {13e};
+    \node[gyb,minimum width=11.8cm,minimum height=1.1cm,below=1.0cm of d.south west,anchor=north west,xshift=-2.6cm] (h) {\textbf{at home:} VCF header, \tx{README.md}, \tx{CITATION.cff}, RO-Crate, \tx{provenance.json}, the requirements block};
+    \draw[arw,dashed] (l.south) -- (l.south |- h.north);
+  \end{tikzpicture}
+  \par\bigskip
+  \small Every step has a command that tells you whether it worked.
+\end{frame}
+
 \begin{frame}[fragile,t]{Activity 13a: set up and audit by eye}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 mkdir ~/fair-practice && cd ~/fair-practice
@@ -185,17 +223,26 @@ column -t -s$'\t' metadata/samples.tsv
 \end{frame}
 
 \begin{frame}{What was wrong with the sheet?}
-  \small
+  \centering\scriptsize
+  \begin{tabular}{@{}lllllll@{}}
+    \toprule
+    \tx{Sample ID} & \tx{Organism} & \tx{Strain} & \tx{Collected} & \tx{Condition} & \tx{Platform} & \tx{R2}\\
+    \midrule
+    S01 & E. coli & MG1655 & 2024-03-05 & control & Illumina & S01\_R2\ldots\\
+    S02 & Escherichia coli & MG1655 & \bad{05/03/2024} & \bad{Control} & \bad{illumina HiSeq} & S02\_R2\ldots\\
+    \bad{S 03} & \bad{e coli} & \bad{mg1655} & \bad{March 5 2024} & \bad{heat shock} & \bad{ILLUMINA} & S03\_R2\ldots\\
+    S04 & Escherichia coli & MG1655 & 2024-03-06 & control & ILLUMINA & \bad{(empty)}\\
+    S05 & Escherichia coli & MG1655 & \bad{2024-3-6} & \bad{heat\_shock} & ILLUMINA & S05\_R2\ldots\\
+    S06 & Escherichia coli & MG1655 & \bad{NA} & heat\_shock & \bad{NovaSeq} & S06\_R2\ldots\\
+    \bottomrule
+  \end{tabular}
+  \par\medskip
+  \footnotesize
   \begin{itemize}
-    \item Column names with spaces and mixed case (\tx{Sample ID}); a space inside an ID (\tx{S 03})
-    \item Three spellings of the organism; lower-case strain; four spellings of the platform and library
-    \item Four date formats in one column; \tx{NA} for a missing date, answer in a lab book
-    \item \tx{Control} vs \tx{control}; \tx{heat shock} vs \tx{heat\_shock}
-    \item R2 missing for \tx{S04} (but the file exists on disk); file names without the folder
-    \item A \tx{Notes} column: metadata hiding in free text
+    \item Also: a space inside an ID, file names without the folder, and a \tx{Notes} column (metadata hiding in free text). \tx{S04}'s R2 exists on disk.
+    \item Four date formats, three organism names, two spellings of the condition.
   \end{itemize}
-  \medskip
-  A human reads past all of this. A pipeline stops at the first one. \textbf{Fix the data once, in the sheet, not in every script.}
+  \small A human reads past all of this; a pipeline stops at the first problem. \textbf{Fix it once, in the sheet.}
 \end{frame}
 
 \begin{frame}[fragile]{Data dictionary: a table that describes the table}
@@ -216,6 +263,21 @@ name  description  type  required  unit  allowed_values  pattern  standard
   \medskip
 
   \small It makes the sheet \emph{interpretable} and lets a script \textbf{validate} it. Tab-separated: \cmd{cat -A} shows tabs as \cmd{\textasciicircum I}.
+\end{frame}
+
+\begin{frame}{How the validator works}
+  \centering
+  \begin{tikzpicture}
+    \node[tile,minimum width=3.0cm,minimum height=1.1cm] (s) at (0,1.0) {\tx{samples.tsv}\\ the data};
+    \node[tile,minimum width=3.0cm,minimum height=1.1cm] (d) at (0,-0.6) {\tx{data\_dictionary.tsv}\\ the rules};
+    \node[tile,minimum width=3.2cm,minimum height=1.9cm,fill=smk!25] (v) at (4.6,0.2) {\textbf{validate\_samples.py}\\[-1pt]\tx{required} \tx{type} \tx{allowed\_values} \tx{pattern}};
+    \node[okb,minimum width=3.4cm,minimum height=0.9cm] (ok) at (9.6,1.0) {\tx{OK: sample sheet is valid\ldots}};
+    \node[bdb,minimum width=3.4cm,minimum height=1.1cm] (er) at (9.6,-0.6) {row, column and rule\\ that each value broke};
+    \draw[arw] (s)--(v); \draw[arw] (d)--(v); \draw[arw] (v)--(ok); \draw[arw] (v)--(er);
+    \draw[arw,dashed] (er.south) -- ++(0,-0.6) -| node[pos=0.25,below,font=\tiny]{fix the sheet, run again} (s.south);
+  \end{tikzpicture}
+  \par\medskip
+  \small The dictionary is the \textbf{contract}; the validator enforces it on every row.
 \end{frame}
 
 \begin{frame}[fragile,t]{Activity 13b: dictionary, then validate}
@@ -252,10 +314,26 @@ git add metadata && git commit -m "Machine-readable sample sheet and data dictio
 
 \begin{frame}[fragile]{Checksums: are these the right bytes?}
   FASTQ carries almost no metadata, so a sidecar sheet plus checksums ties each file to its record (F3, R1.2).
-\begin{lstlisting}[language=bash]
+  \medskip
+  \begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 md5sum data/* > checksums.md5
-md5sum -c checksums.md5          # verifies every file
+md5sum -c checksums.md5
 \end{lstlisting}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+  \begin{tikzpicture}[node distance=2mm]
+    \node[tile] (f) {\tx{S01\_R1.fastq.gz}};
+    \node[tile,right=6mm of f] (h) {\tx{9e1f\ldots}};
+    \draw[arw] (f)--node[above,font=\tiny]{md5} (h);
+    \node[okb,below=4mm of f] (ok) {same bytes: \textbf{OK}};
+    \node[bdb,right=6mm of ok] (bd) {changed: \textbf{FAILED}};
+    \draw[arw] (f)--(ok); \draw[arw] (h)--(bd);
+  \end{tikzpicture}
+  \end{column}
+  \end{columns}
+  \medskip
   \small
   \begin{tabular}{@{}ll@{}}
     \toprule
@@ -288,58 +366,62 @@ python3 -m json.tool metadata/reference.json  # does it parse?
 \end{frame}
 
 \begin{frame}{Activity 13d: sort the data}
-  For each item choose \textbf{A} public in the repository, \textbf{B} public metadata but data behind an access procedure, \textbf{C} never leaves the institution.
-  \medskip
+  \begin{columns}[T]
+  \begin{column}{0.56\textwidth}
   \small
   \begin{enumerate}
-    \item FASTQ files of 200 consented human whole genomes
+    \item FASTQ of 200 consented human genomes
     \item The sample sheet for them: de-identified \tx{sample\_id}, tissue, platform
     \item The same sheet with birth dates and postcodes
-    \item The \emph{E. coli} FASTQ files from today
-    \item A VCF of population allele frequencies over 10\,000 people (no individual genotypes)
-    \item The data dictionary describing the columns of item 2
+    \item The \emph{E. coli} FASTQ from today
+    \item A VCF of allele frequencies over 10\,000 people (no individual genotypes)
+    \item The data dictionary for the columns of item 2
   \end{enumerate}
+  \end{column}
+  \begin{column}{0.42\textwidth}
+  \begin{tikzpicture}
+    \node[okb,minimum width=4.6cm,minimum height=1.2cm,text width=4.3cm] at (0,0) {\textbf{A} public in the repository};
+    \node[wnb,minimum width=4.6cm,minimum height=1.2cm,text width=4.3cm] at (0,-1.6) {\textbf{B} public metadata, data behind an access procedure};
+    \node[bdb,minimum width=4.6cm,minimum height=1.2cm,text width=4.3cm] at (0,-3.2) {\textbf{C} never leaves the institution};
+  \end{tikzpicture}
+  \end{column}
+  \end{columns}
   \medskip
-  \textbf{Discuss with a neighbor, 2 minutes.} Answers are in Lesson 1, Part H.
+  \small \textbf{Neighbor, 2 minutes.} Answers are in Lesson 1, Part H.
 \end{frame}
 
 \begin{frame}{Provenance: what produced this file?}
-  \scriptsize
-  \begin{tabular}{@{}lp{4.6cm}p{3.6cm}@{}}
-    \toprule
-    Part & Record it as & Tool that helps\\
-    \midrule
-    \textbf{Inputs}: exact bytes & checksums, accessions with versions & git-annex, DataLad\\
-    \textbf{Reference}: exact version & assembly accession + md5 & \tx{reference.json}\\
-    \textbf{Code}: exact version & git commit hash (and tag) & Git\\
-    \textbf{Software}: exact versions & \tx{conda list --export}, container digest & conda, Snakemake\\
-    \textbf{Execution}: what, who, when & command, parameters, date, person/agent & \tx{datalad run}, \tx{provenance.json}\\
-    \bottomrule
-  \end{tabular}
-  \normalsize
-  \bigskip
-
-  Parts 3 and 4 already record most of this. FAIR is about \textbf{packaging} it so others can find and trust it. \textbf{Lesson 2 core starts here.}
+  \centering
+  \begin{tikzpicture}
+    \foreach \x/\h/\r/\t in {0/Inputs/{checksums,\\ accessions}/{git-annex, DataLad},
+                             2.9/Reference/{accession +\\ md5}/{\tx{reference.json}},
+                             5.8/Code/{commit hash,\\ tag}/{Git},
+                             8.7/Software/{versions,\\ digest}/{conda, Snakemake},
+                             11.6/Execution/{command, who,\\ when, params}/{\tx{datalad run}}} {
+      \node[tile,minimum width=2.6cm,minimum height=2.0cm,text width=2.4cm,anchor=north west] (b\h) at (\x,0) {\textbf{\h}\\[2pt] \r\\[2pt] \textcolor{smk}{\t}};
+    }
+    \node[okb,minimum width=5cm,minimum height=0.9cm,anchor=north] (res) at (7.2,-3.3) {\textbf{the result file}};
+    \foreach \h in {Inputs,Reference,Code,Software,Execution} {\draw[arw] (b\h.south) -- (res.north);}
+  \end{tikzpicture}
+  \par\medskip
+  \small Parts 3 and 4 already record most of this. FAIR is about \textbf{packaging} it so others can find and trust it. \textbf{Lesson 2 core starts here.}
 \end{frame}
 
 \begin{frame}{Licenses: who may do what?}
   \textbf{No license is not the same as free to use.} Default copyright applies: nobody may legally copy, modify or redistribute your work.
-  \smallskip
-
-  \footnotesize
-  \begin{tabular}{@{}llp{5.5cm}@{}}
-    \toprule
-    What & SPDX id & Notes\\
-    \midrule
-    Data and metadata & \tx{CC0-1.0} & no conditions; maximal reuse\\
-    & \tx{CC-BY-4.0} & reuse freely, \textbf{cite the authors}\\
-    Code & \tx{MIT}, \tx{Apache-2.0} & permissive, keep the notice\\
-    & \tx{GPL-3.0-or-later} & copyleft: derivatives stay open\\
-    Text, figures & \tx{CC-BY-4.0} & attribution\\
-    \bottomrule
-  \end{tabular}
-  \normalsize
   \medskip
+  \centering
+  \begin{tikzpicture}
+    \foreach \x/\h/\a/\b in {0/{Data and metadata}/{\tx{CC0-1.0}\\ no conditions}/{\tx{CC-BY-4.0}\\ cite the authors},
+                             4.9/{Code}/{\tx{MIT}, \tx{Apache-2.0}\\ permissive}/{\tx{GPL-3.0}\\ copyleft: stays open},
+                             9.8/{Text, figures}/{\tx{CC-BY-4.0}\\ attribution}/{}} {
+      \node[tile,fill=smk!30,minimum width=4.5cm,font=\footnotesize\bfseries] (h) at (\x+2.25,0) {\h};
+      \node[tile,minimum width=2.15cm,minimum height=1.2cm,text width=2.0cm,anchor=north east] at (\x+2.2,-0.5) {\a};
+      \ifx\b\empty\else\node[tile,minimum width=2.15cm,minimum height=1.2cm,text width=2.0cm,anchor=north west] at (\x+2.3,-0.5) {\b};\fi
+    }
+  \end{tikzpicture}
+  \par\smallskip
+  \small
   \begin{itemize}
     \item \textbf{Avoid \tx{-NC} and \tx{-ND}} unless required.
     \item \textbf{A license is not consent:} it never overrides consent terms or data-use agreements for human data.
@@ -393,26 +475,30 @@ python3 ~/BAES330-foundations/05_fair/materials/check_fair.py . ; echo "exit sta
     \textbf{Human} & checklist; judges quality (``is \tx{tbd} acceptable?'') & slow, subjective: always \textbf{write the evidence}\\
     \bottomrule
   \end{tabular}
-  \bigskip
+  \medskip
 
-  A script can tell you a license exists; only a person can tell you it is the \emph{right} one.\\
-  \smallskip
-  Use both: \textbf{the script first, then a person.}
+  \centering
+  \begin{tikzpicture}
+    \node[okb,minimum width=3.6cm,minimum height=1.0cm,font=\small] at (0,0) {\textbf{PASS}\\ check satisfied};
+    \node[wnb,minimum width=3.6cm,minimum height=1.0cm,font=\small] at (4.2,0) {\textbf{WARN}\\ explain it, exit stays 0};
+    \node[bdb,minimum width=3.6cm,minimum height=1.0cm,font=\small] at (8.4,0) {\textbf{FAIL}\\ exit status 1};
+  \end{tikzpicture}
+  \par\medskip
+  \small A script can tell you a license exists; only a person can tell you it is the \emph{right} one. \textbf{The script first, then a person.}
 \end{frame}
 
 \begin{frame}{The deliverable: the FAIR requirements block}
-  A section, with checks, saying what a person \textbf{or an AI agent} must produce and record. Paste it into a README, lab SOP, or an agent's instruction file. The work is \textbf{not done} until every item is satisfied.
-  \smallskip
-
-  \footnotesize
-  \begin{description}
-    \item[MUST PRODUCE] metadata + dictionary, \tx{reference.json}, \tx{checksums.md5}, README, \tx{LICENSE}, \tx{CITATION.cff}, VCF/BAM headers, \tx{ro-crate-metadata.json}
-    \item[MUST RECORD] in \tx{metadata/provenance.json}: who or what ran it, date, exact command, workflow commit, software versions, input checksums, reference accession, parameters
-    \item[MUST NOT] \textbf{invent} identifiers; \textbf{guess} missing metadata; overwrite raw data; publish controlled-access data; put personal data in any file; choose a license alone
-    \item[DONE] \tx{check\_fair.py} exits 0, every WARN explained, MISSING items listed for a human
-  \end{description}
-  \smallskip
-  Template: \tx{05\_fair/templates/FAIR-REQUIREMENTS.md}. \textbf{A requirement no check can detect is not yet a requirement.}
+  \small A section, with checks, saying what a person \textbf{or an AI agent} must produce and record. Paste it into a README, lab SOP or an agent's instruction file.
+  \medskip
+  \centering
+  \begin{tikzpicture}
+    \node[tile,minimum width=6.9cm,minimum height=2.3cm,text width=6.6cm,anchor=north west,align=left] at (0,0) {\textbf{MUST PRODUCE}\\ metadata + dictionary, \tx{reference.json}, \tx{checksums.md5}, README, \tx{LICENSE}, \tx{CITATION.cff}, VCF/BAM headers, \tx{ro-crate-metadata.json}};
+    \node[tile,minimum width=6.9cm,minimum height=2.3cm,text width=6.6cm,anchor=north west,align=left] at (7.2,0) {\textbf{MUST RECORD}\\ in \tx{provenance.json}: who or what ran it, date, exact command, workflow commit, software versions, input checksums, reference, parameters};
+    \node[bdb,minimum width=6.9cm,minimum height=2.3cm,text width=6.6cm,anchor=north west,align=left] at (0,-2.5) {\textbf{MUST NOT}\\ \textbf{invent} identifiers; \textbf{guess} missing metadata; overwrite raw data; publish controlled-access data; put personal data in any file; choose a license alone};
+    \node[okb,minimum width=6.9cm,minimum height=2.3cm,text width=6.6cm,anchor=north west,align=left] at (7.2,-2.5) {\textbf{DONE}\\ \tx{check\_fair.py} exits 0; every WARN explained; MISSING items listed for a human};
+  \end{tikzpicture}
+  \par\smallskip
+  \scriptsize Template: \tx{05\_fair/templates/FAIR-REQUIREMENTS.md}. \textbf{A requirement no check can detect is not yet a requirement.}
 \end{frame}
 
 \begin{frame}[fragile]{At home}

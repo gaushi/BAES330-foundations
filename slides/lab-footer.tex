@@ -12,3 +12,13 @@
     \node[anchor=north east, inner sep=0pt, xshift=-0.1cm, yshift=-0.06cm]
       at (current page.north east) {\includegraphics[height=0.9cm]{\labroot img/coevolution-lab-logo.png}};
   \end{tikzpicture}}
+
+% Time-in-class marker, middle of the footer. A deck's <jobname>-timing.tex (made by sessions/timing.py)
+% defines \labblock{page}{text} for each page; decks without one show nothing.
+\providecommand{\labblock}[2]{\expandafter\gdef\csname labblk@#1\endcsname{#2}}
+\IfFileExists{\jobname-timing.tex}{\input{\jobname-timing.tex}}{}
+\addtobeamertemplate{footline}{}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south, yshift=0.12cm, font=\scriptsize, text=black!70]
+      at (current page.south) {\ifcsname labblk@\insertpagenumber\endcsname\csname labblk@\insertpagenumber\endcsname\fi};
+  \end{tikzpicture}}
