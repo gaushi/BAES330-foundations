@@ -8,9 +8,7 @@ authors:
     affiliation: "University of Tennessee, Knoxville"
     orcid: "https://orcid.org/0000-0002-5397-6002"
 repository-code: "https://github.com/gaushi/BAES330-foundations"
-license:
-  - CC-BY-4.0
-  - MIT
+license: CC-BY-4.0   # the lessons and slides; the code is MIT (see LICENSE.md). Zenodo accepts one license.
 keywords:
   - reproducibility
   - bioinformatics
