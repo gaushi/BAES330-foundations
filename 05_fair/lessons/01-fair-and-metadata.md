@@ -200,12 +200,22 @@ Then open the answers (below) and compare.
 
 ### Part C — Write the data dictionary
 
-Start from the template, which already has three columns described:
+You can start in one of two ways.
+
+**Quick path (used in class).** Start from a partial dictionary that already describes 10 of the 13
+columns, and write the three rows that teach something: a `date`, and two `enum`s.
 ```bash
-cp ~/BAES330-foundations/05_fair/materials/data_dictionary_template.tsv metadata/data_dictionary.tsv
+cp ~/BAES330-foundations/05_fair/materials/data_dictionary_partial.tsv metadata/data_dictionary.tsv
 cat metadata/data_dictionary.tsv
 ```
-Add one row for each remaining column of the **cleaned** sheet. The target columns, in order:
+Add one row each for `collection_date`, `condition` and `platform` (hints below).
+
+**Full path (more practice).** Start from the template, which describes only three columns, and
+write the other ten yourself:
+```bash
+cp ~/BAES330-foundations/05_fair/materials/data_dictionary_template.tsv metadata/data_dictionary.tsv
+```
+The target columns of the **cleaned** sheet, in order, are:
 
 `sample_id` · `biosample_accession` · `organism` · `organism_taxid` · `strain` ·
 `collection_date` · `growth_medium` · `condition` · `library_strategy` · `platform` ·
@@ -215,7 +225,7 @@ Dictionary columns: `name  description  type  required  unit  allowed_values  pa
 (tab-separated; `type` is `string`, `integer`, `float`, `date` or `enum`; `allowed_values`
 separated by `|`; `pattern` is a regular expression the *whole* value must match).
 
-Hints: `collection_date` → type `date`; `growth_medium` has two values (`LB`, `M9`);
+Hints: `collection_date` → type `date` (ISO 8601); `growth_medium` has two values (`LB`, `M9`);
 `condition` has `control` and `heat_shock`; take `library_strategy` and `platform` values
 from the INSDC lists (Section 4); `biosample_accession` is **not** required (no samples
 are registered yet) but must match `SAM[NEA][0-9]+` when present; `access` is

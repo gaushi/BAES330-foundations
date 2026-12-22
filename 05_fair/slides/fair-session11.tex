@@ -280,51 +280,53 @@ name  description  type  required  unit  allowed_values  pattern  standard
   \small The dictionary is the \textbf{contract}; the validator names \textbf{the row, the column and the rule} for every cell that breaks it. Fix, run again, repeat until you see \tx{OK}.
 \end{frame}
 
-\begin{frame}[fragile,t]{Activity 13b (1/3): start from the template}
+\begin{frame}[fragile,t]{Activity 13b (1/3): start from a partial dictionary}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
-cp ~/BAES330-foundations/05_fair/materials/data_dictionary_template.tsv \
+cp ~/BAES330-foundations/05_fair/materials/data_dictionary_partial.tsv \
    metadata/data_dictionary.tsv
 cat metadata/data_dictionary.tsv
 \end{lstlisting}
-  \small The template already describes \textbf{3} of the 13 columns:
+  \small It already describes \textbf{10 of the 13} columns, each with a description, a type and a rule:
   \medskip
 
   \footnotesize
   \begin{tabular}{@{}llll@{}}
     \toprule
-    name & type & required & pattern\\
+    name & type & required & rule\\
     \midrule
     \tx{sample\_id} & string & yes & \tx{[A-Za-z0-9\_]+}\\
     \tx{biosample\_accession} & string & no & \tx{SAM[NEA][0-9]+}\\
-    \tx{organism} & string & yes & \\
+    \tx{growth\_medium} & enum & yes & \tx{LB|M9}\\
+    \tx{fastq\_r1} & string & yes & \tx{data/\ldots\_R1.fastq.gz}\\
+    \tx{access} & enum & yes & \tx{open|controlled}\\
+    \multicolumn{4}{l}{\ldots and five more}\\
     \bottomrule
   \end{tabular}
-  \medskip
+  \smallskip
 
-  \small Next: add one row for each of the \textbf{10 remaining} columns. \textbf{Real tab characters}, one row per line.
+  \small \textbf{Your job:} add the three rows that are missing. Next slide.
 \end{frame}
 
-\begin{frame}{Activity 13b (2/3): the ten rows to add}
+\begin{frame}{Activity 13b (2/3): write three rows}
+  \small Add these to \tx{metadata/data\_dictionary.tsv}, one per line, with \textbf{real tab characters} between the eight fields:
+  \medskip
+
   \scriptsize
-  \begin{tabular}{@{}llll@{}}
+  \begin{tabular}{@{}lllll@{}}
     \toprule
-    name & type & required & allowed values / pattern\\
+    name & description & type & required & allowed values\\
     \midrule
-    \tx{organism\_taxid} & string & yes & \tx{NCBITaxon:[0-9]+}\\
-    \tx{strain} & string & yes & free text, keep the exact spelling\\
-    \tx{collection\_date} & \textbf{date} & yes & ISO 8601: \tx{YYYY-MM-DD}\\
-    \tx{growth\_medium} & \textbf{enum} & yes & \tx{LB|M9}\\
-    \tx{condition} & \textbf{enum} & yes & \tx{control|heat\_shock}\\
-    \tx{library\_strategy} & \textbf{enum} & yes & \tx{WGS|RNA-Seq|AMPLICON|WXS}\\
-    \tx{platform} & \textbf{enum} & yes & \tx{ILLUMINA|OXFORD\_NANOPORE|PACBIO\_SMRT}\\
-    \tx{fastq\_r1} & string & yes & \tx{data/[A-Za-z0-9\_]+\_R1\textbackslash.fastq\textbackslash.gz}\\
-    \tx{fastq\_r2} & string & yes & \tx{data/[A-Za-z0-9\_]+\_R2\textbackslash.fastq\textbackslash.gz}\\
-    \tx{access} & \textbf{enum} & yes & \tx{open|controlled}\\
+    \tx{collection\_date} & date harvested & \textbf{date} & yes & none (standard: ISO 8601)\\
+    \tx{condition} & the condition & \textbf{enum} & yes & \tx{control|heat\_shock}\\
+    \tx{platform} & the platform & \textbf{enum} & yes & \tx{ILLUMINA|OXFORD\_NANOPORE|PACBIO\_SMRT}\\
     \bottomrule
   \end{tabular}
   \medskip
 
-  \small Columns of the dictionary: \tx{name, description, type, required, unit, allowed\_values, pattern, standard}. Write a short \tx{description} for each. This table is also in Lesson 1, Part C; check tabs with \cmd{cat -A}.
+  \small The eight fields in order: \tx{name, description, type, required, unit, allowed\_values, pattern, standard}. \tx{unit} and \tx{pattern} stay empty for these rows, but keep their tabs. Check with \cmd{cat -A}: tabs show as \tx{\textasciicircum I}.
+  \medskip
+
+  \textbf{Why it matters:} a \textbf{type} and a \textbf{list of allowed values} are what let a program reject \tx{heat shock} and \tx{05/03/2024}.
 \end{frame}
 
 \begin{frame}[fragile,t]{Activity 13b (3/3): validate, fix, repeat}

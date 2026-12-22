@@ -146,7 +146,7 @@ license and publication** that make the record useful to others.
 ├── README.md
 ├── cheatsheet.md
 ├── lessons/        01-fair-and-metadata.md · 02-provenance-licensing-publication.md
-├── materials/      make_fake_data.py · messy_samples.tsv · data_dictionary_template.tsv
+├── materials/      make_fake_data.py · messy_samples.tsv · data_dictionary_template.tsv · data_dictionary_partial.tsv
 │                   validate_samples.py · check_fair.py · make_rocrate.py · solutions/
 └── templates/      fair-checklist.md · FAIR-REQUIREMENTS.md
 ```
