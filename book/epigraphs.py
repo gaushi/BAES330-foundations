@@ -62,6 +62,10 @@ EPIGRAPHS = {
                      "Ken Thompson, Reflections on Trusting Trust, 1984 (Turing Award lecture)"),
     "sm-lesson-05": ("A distributed system is one in which the failure of a computer you didn\u2019t even know existed can render your own computer unusable.",
                      "Leslie Lamport, email to a DEC SRC bulletin board, 28 May 1987"),
+    "fair-lesson-01": ("Good data management is not a goal in itself, but rather is the key conduit leading to knowledge discovery and innovation.",
+                       "Mark D. Wilkinson et al., The FAIR Guiding Principles for scientific data management and stewardship, Scientific Data, 2016"),
+    "fair-lesson-02": ("Given enough eyeballs, all bugs are shallow.",
+                       "Eric S. Raymond, The Cathedral and the Bazaar, 1999 (\u201cLinus\u2019s Law\u201d)"),
     "annex-intro": [
         ("Git\u2019s man page calls it \u201ca stupid content tracker\u201d. With git-annex, git is instead "
          "\u201ca stupid filename and metadata tracker\u201d.",

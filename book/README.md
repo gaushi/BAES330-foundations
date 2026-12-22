@@ -3,9 +3,9 @@
 `baes330-foundations-manual.pdf` collects the lessons covered so far as one book, set in the Tufte
 style (wide margin with short notes and side footnotes, serif text, ruled code blocks).
 
-**Contents:** Getting started · Git Lessons 1–8 · the git-annex introduction and Lessons 1–4 · DataLad Lessons 1–6 · Snakemake Lessons 1–5 · the Git and git-annex cheat sheets (appendices).
+**Contents:** Getting started · Git Lessons 1–8 · the git-annex introduction and Lessons 1–4 · DataLad Lessons 1–6 · Snakemake Lessons 1–5 · FAIR Lessons 1–2 · the Git, git-annex and FAIR cheat sheets (appendices).
 
-It is **generated from the course Markdown** (`../01_git/*.md`, `../02_git-annex/*.md` and `../03_datalad/dl-lesson-0[1-3]*.md` and `../04_snakemake/lessons/01-first-rules.md`), so the lessons stay the single source:
+It is **generated from the course Markdown** (`../01_git/*.md`, `../02_git-annex/*.md` and `../03_datalad/dl-lesson-0[1-6]*.md`, `../04_snakemake/lessons/0[1-5]-*.md` and `../05_fair/lessons/0[1-2]-*.md`), so the lessons stay the single source:
 
 ```bash
 ./build.sh        # needs pandoc, xelatex and the tufte-latex package

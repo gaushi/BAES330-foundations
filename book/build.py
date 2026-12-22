@@ -2,7 +2,7 @@
 """Build the Tufte-style manual from the course Markdown lessons.
 
 Usage: python3 build.py          (needs pandoc, xelatex, the tufte-latex package)
-Reads  ../01_git/*.md, ../02_git-annex/*.md and ../03_datalad/dl-lesson-0[1-6]*.md and ../04_snakemake/lessons/0[1-5]-*.md; writes build/*.tex and the PDF.
+Reads  ../01_git/*.md, ../02_git-annex/*.md and ../03_datalad/dl-lesson-0[1-6]*.md and ../04_snakemake/lessons/0[1-5]-*.md and ../05_fair/lessons/0[1-2]-*.md; writes build/*.tex and the PDF.
 """
 import re, subprocess, sys, pathlib
 from indexing import add_index
@@ -254,11 +254,21 @@ def main():
         sm = ROOT / "04_snakemake" / "lessons" / fname
         chapters.append((stem, chapter(sm.read_text(encoding="utf-8"), f"Snakemake Lesson {n}: {title}", stem=stem)))
 
+    # FAIR (Lessons 1-2)
+    fair_titles = {1: ("01-fair-and-metadata.md", "FAIR and Metadata"),
+                   2: ("02-provenance-licensing-publication.md", "Provenance, Licensing and Publication")}
+    for n, (fname, title) in fair_titles.items():
+        stem = f"fair-lesson-0{n}"
+        fl = ROOT / "05_fair" / "lessons" / fname
+        chapters.append((stem, chapter(fl.read_text(encoding="utf-8"), f"FAIR Lesson {n}: {title}", stem=stem)))
+
     # Cheat sheets (appendices)
     cheat = (git / "git-cheatsheet.md").read_text(encoding="utf-8")
     chapters.append(("cheatsheet", chapter(cheat, "Git Cheat Sheet")))
     acheat = (ROOT / "02_git-annex" / "annex-cheatsheet.md").read_text(encoding="utf-8")
     chapters.append(("annex-cheatsheet", chapter(acheat, "git-annex Cheat Sheet")))
+    fcheat = (ROOT / "05_fair" / "cheatsheet.md").read_text(encoding="utf-8")
+    chapters.append(("fair-cheatsheet", chapter(fcheat, "FAIR Cheat Sheet")))
 
     from epigraphs import EPIGRAPHS
     for name, tex in chapters:
@@ -268,9 +278,9 @@ def main():
                 eps = [eps]
             block = "".join("\\epigr{" + rich(q) + "}{" + tex_escape(who) + "}\n" for q, who in eps)
             tex = re.sub(r"(\\chapter\{[^\n]*\n)", lambda m: m.group(1) + "\n" + block, tex, count=1)
-        if name.startswith(("annex-lesson", "dl-lesson", "sm-lesson")):
+        if name.startswith(("annex-lesson", "dl-lesson", "sm-lesson", "fair-lesson")):
             tex = "\\begingroup\\sloppy\n" + tex + "\n\\par\\endgroup\n"   # long inline commands
-        if name not in ("cheatsheet", "annex-cheatsheet"):
+        if name not in ("cheatsheet", "annex-cheatsheet", "fair-cheatsheet"):
             tex = add_index(tex)      # \index entries (see indexing.py)
         (BUILD / f"{name}.tex").write_text(tex, encoding="utf-8")
     (BUILD / "chapters.tex").write_text(
