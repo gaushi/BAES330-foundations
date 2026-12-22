@@ -257,13 +257,13 @@ name  description  type  required  unit  allowed_values  pattern  standard
     \midrule
     \tx{sample\_id} & string & yes & & \tx{[A-Za-z0-9\_]+}\\
     \tx{biosample\_accession} & string & no & & \tx{SAM[NEA][0-9]+}\\
-    \tx{collection\_date} & date & yes & & ISO 8601\\
+    \tx{collection\_date} & date & yes & & \\
     \tx{condition} & enum & yes & \tx{control|heat\_shock} & \\
     \bottomrule
   \end{tabular}
   \medskip
 
-  \small It makes the sheet \emph{interpretable} and lets a script \textbf{validate} it. Tab-separated: \cmd{cat -A} shows tabs as \cmd{\textasciicircum I}.
+  \small This table shows 5 of the 8 fields; each row also has a \tx{description}, a \tx{unit} and a \tx{standard}. It makes the sheet \emph{interpretable} and lets a script \textbf{validate} it. Tab-separated: \cmd{cat -A} shows tabs as \cmd{\textasciicircum I}.
 \end{frame}
 
 \begin{frame}{How the validator works: one real example}
@@ -292,16 +292,17 @@ cat metadata/data_dictionary.tsv
   \footnotesize
   \begin{tabular}{@{}llll@{}}
     \toprule
-    name & type & required & rule\\
+    name & type & required & allowed values / pattern\\
     \midrule
     \tx{sample\_id} & string & yes & \tx{[A-Za-z0-9\_]+}\\
     \tx{biosample\_accession} & string & no & \tx{SAM[NEA][0-9]+}\\
     \tx{growth\_medium} & enum & yes & \tx{LB|M9}\\
-    \tx{fastq\_r1} & string & yes & \tx{data/\ldots\_R1.fastq.gz}\\
     \tx{access} & enum & yes & \tx{open|controlled}\\
-    \multicolumn{4}{l}{\ldots and five more}\\
     \bottomrule
   \end{tabular}
+  \smallskip
+
+  \scriptsize Shows 4 of the 10 rows and 4 of the 8 fields; each row also has \tx{description}, \tx{unit}, \tx{pattern}, \tx{standard}.
   \smallskip
 
   \small \textbf{Your job:} add the three rows that are missing. Next slide.
