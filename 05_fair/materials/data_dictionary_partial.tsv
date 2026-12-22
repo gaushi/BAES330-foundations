@@ -6,6 +6,7 @@ organism_taxid	NCBI Taxonomy identifier as a CURIE	string	yes			NCBITaxon:[0-9]+
 strain	Strain name	string	yes				none (free text; keep exact spelling)
 growth_medium	Growth medium	enum	yes		LB|M9		local controlled list
 library_strategy	Sequencing library strategy	enum	yes		WGS|RNA-Seq|AMPLICON|WXS		INSDC library_strategy
+platform	Sequencing platform	enum	yes		ILLUMINA|OXFORD_NANOPORE|PACBIO_SMRT|ULTIMA		INSDC platform
 fastq_r1	Path of read 1, relative to the dataset root	string	yes			data/[A-Za-z0-9_]+_R1\.fastq\.gz	local path
 fastq_r2	Path of read 2, relative to the dataset root	string	yes			data/[A-Za-z0-9_]+_R2\.fastq\.gz	local path
 access	Access level of the raw reads	enum	yes		open|controlled		local controlled list

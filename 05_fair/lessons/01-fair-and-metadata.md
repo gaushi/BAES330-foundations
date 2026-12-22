@@ -202,13 +202,13 @@ Then open the answers (below) and compare.
 
 You can start in one of two ways.
 
-**Quick path (used in class).** Start from a partial dictionary that already describes 10 of the 13
-columns, and write the three rows that teach something: a `date`, and two `enum`s.
+**Quick path (used in class).** Start from a partial dictionary that already describes 11 of the 13
+columns, and write the two rows that teach something: a `date` and an `enum`.
 ```bash
 cp ~/BAES330-foundations/05_fair/materials/data_dictionary_partial.tsv metadata/data_dictionary.tsv
 cat metadata/data_dictionary.tsv
 ```
-Add one row each for `collection_date`, `condition` and `platform` (hints below).
+Add one row each for `collection_date` and `condition` (hints below).
 
 **Full path (more practice).** Start from the template, which describes only three columns, and
 write the other ten yourself:
