@@ -266,36 +266,84 @@ name  description  type  required  unit  allowed_values  pattern  standard
   \small It makes the sheet \emph{interpretable} and lets a script \textbf{validate} it. Tab-separated: \cmd{cat -A} shows tabs as \cmd{\textasciicircum I}.
 \end{frame}
 
-\begin{frame}{How the validator works}
+\begin{frame}{How the validator works: one real example}
   \centering
   \begin{tikzpicture}
-    \node[tile,minimum width=3.0cm,minimum height=1.1cm] (s) at (0,1.0) {\tx{samples.tsv}\\ the data};
-    \node[tile,minimum width=3.0cm,minimum height=1.1cm] (d) at (0,-0.6) {\tx{data\_dictionary.tsv}\\ the rules};
-    \node[tile,minimum width=3.2cm,minimum height=1.9cm,fill=smk!25] (v) at (4.6,0.2) {\textbf{validate\_samples.py}\\[-1pt]\tx{required} \tx{type} \tx{allowed\_values} \tx{pattern}};
-    \node[okb,minimum width=3.4cm,minimum height=0.9cm] (ok) at (9.6,1.0) {\tx{OK: sample sheet is valid\ldots}};
-    \node[bdb,minimum width=3.4cm,minimum height=1.1cm] (er) at (9.6,-0.6) {row, column and rule\\ that each value broke};
-    \draw[arw] (s)--(v); \draw[arw] (d)--(v); \draw[arw] (v)--(ok); \draw[arw] (v)--(er);
-    \draw[arw,dashed] (er.south) -- ++(0,-0.6) -| node[pos=0.25,below,font=\tiny]{fix the sheet, run again} (s.south);
+    \node[tile,minimum width=4.6cm,minimum height=1.5cm,text width=4.4cm,font=\footnotesize] (d) at (0,1.15) {\textbf{the dictionary says}\\[2pt] \tx{condition} is an \tx{enum}:\\ \tx{control} or \tx{heat\_shock}};
+    \node[tile,minimum width=4.6cm,minimum height=1.5cm,text width=4.4cm,font=\footnotesize] (s) at (0,-1.0) {\textbf{the sheet has}\\[2pt] row \tx{S03}:\\ \tx{condition = heat shock}};
+    \node[tile,minimum width=2.6cm,minimum height=2.6cm,text width=2.4cm,fill=smk!25,font=\footnotesize] (v) at (5.5,0.1) {\textbf{validator}\\[2pt] compares every cell with its rule};
+    \node[bdb,minimum width=5.4cm,minimum height=1.5cm,text width=5.2cm,font=\scriptsize,align=left] (er) at (10.4,1.15) {\tx{INVALID: 1 problem(s)}\\ \tx{- S03: condition = 'heat shock' -> not one of: control, heat\_shock}};
+    \node[okb,minimum width=5.4cm,minimum height=1.5cm,text width=5.2cm,font=\scriptsize,align=left] (ok) at (10.4,-1.0) {when every cell obeys its rule:\\ \tx{OK: sample sheet is valid against the data dictionary}};
+    \draw[arw] (d)--(v); \draw[arw] (s)--(v); \draw[arw] (v)--(er); \draw[arw] (v)--(ok);
   \end{tikzpicture}
   \par\medskip
-  \small The dictionary is the \textbf{contract}; the validator enforces it on every row.
+  \small The dictionary is the \textbf{contract}; the validator names \textbf{the row, the column and the rule} for every cell that breaks it. Fix, run again, repeat until you see \tx{OK}.
 \end{frame}
 
-\begin{frame}[fragile,t]{Activity 13b: dictionary, then validate}
+\begin{frame}[fragile,t]{Activity 13b (1/3): start from the template}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 cp ~/BAES330-foundations/05_fair/materials/data_dictionary_template.tsv \
    metadata/data_dictionary.tsv
 cat metadata/data_dictionary.tsv
+\end{lstlisting}
+  \small The template already describes \textbf{3} of the 13 columns:
+  \medskip
 
+  \footnotesize
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    name & type & required & pattern\\
+    \midrule
+    \tx{sample\_id} & string & yes & \tx{[A-Za-z0-9\_]+}\\
+    \tx{biosample\_accession} & string & no & \tx{SAM[NEA][0-9]+}\\
+    \tx{organism} & string & yes & \\
+    \bottomrule
+  \end{tabular}
+  \medskip
+
+  \small Next: add one row for each of the \textbf{10 remaining} columns. \textbf{Real tab characters}, one row per line.
+\end{frame}
+
+\begin{frame}{Activity 13b (2/3): the ten rows to add}
+  \scriptsize
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    name & type & required & allowed values / pattern\\
+    \midrule
+    \tx{organism\_taxid} & string & yes & \tx{NCBITaxon:[0-9]+}\\
+    \tx{strain} & string & yes & free text, keep the exact spelling\\
+    \tx{collection\_date} & \textbf{date} & yes & ISO 8601: \tx{YYYY-MM-DD}\\
+    \tx{growth\_medium} & \textbf{enum} & yes & \tx{LB|M9}\\
+    \tx{condition} & \textbf{enum} & yes & \tx{control|heat\_shock}\\
+    \tx{library\_strategy} & \textbf{enum} & yes & \tx{WGS|RNA-Seq|AMPLICON|WXS}\\
+    \tx{platform} & \textbf{enum} & yes & \tx{ILLUMINA|OXFORD\_NANOPORE|PACBIO\_SMRT}\\
+    \tx{fastq\_r1} & string & yes & \tx{data/[A-Za-z0-9\_]+\_R1\textbackslash.fastq\textbackslash.gz}\\
+    \tx{fastq\_r2} & string & yes & \tx{data/[A-Za-z0-9\_]+\_R2\textbackslash.fastq\textbackslash.gz}\\
+    \tx{access} & \textbf{enum} & yes & \tx{open|controlled}\\
+    \bottomrule
+  \end{tabular}
+  \medskip
+
+  \small Columns of the dictionary: \tx{name, description, type, required, unit, allowed\_values, pattern, standard}. Write a short \tx{description} for each. This table is also in Lesson 1, Part C; check tabs with \cmd{cat -A}.
+\end{frame}
+
+\begin{frame}[fragile,t]{Activity 13b (3/3): validate, fix, repeat}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 python3 ~/BAES330-foundations/05_fair/materials/validate_samples.py \
    metadata/samples.tsv metadata/data_dictionary.tsv
 \end{lstlisting}
-  \small
-  \begin{enumerate}
-    \item The template describes 3 columns. Add one row for each remaining column (the target list is in Lesson 1, Part C).
-    \item First validator run: it complains about the \emph{column names}. Rename the header, add the missing columns, delete \tx{Notes}.
-    \item Then fix \emph{values}, one problem at a time. Aim for \tx{OK: sample sheet is valid}. Stuck? See \cmd{materials/solutions/}.
-  \end{enumerate}
+  \centering
+  \begin{tikzpicture}
+    \node[bdb,minimum width=4.4cm,minimum height=1.6cm,text width=4.2cm] (r1) at (0,0) {\textbf{Round 1: column names}\\ \tx{column 'Sample ID' is not in the data dictionary}};
+    \node[tile,minimum width=3.6cm,minimum height=1.6cm,text width=3.4cm] (f1) at (5.2,0) {rename the header, add the missing columns, delete \tx{Notes}};
+    \node[wnb,minimum width=4.4cm,minimum height=1.6cm,text width=4.2cm] (r2) at (0,-2.2) {\textbf{Round 2: values}\\ dates, organism names, \tx{S 03}, platform, missing R2};
+    \node[tile,minimum width=3.6cm,minimum height=1.6cm,text width=3.4cm] (f2) at (5.2,-2.2) {fix one problem at a time, run again};
+    \node[okb,minimum width=3.2cm,minimum height=1.6cm,text width=3.0cm] (ok) at (9.9,-2.2) {\textbf{\tx{OK: sample sheet is valid\ldots}}};
+    \draw[arw] (r1)--(f1); \draw[arw] (f1.south) -- ++(0,-0.35) -| (r2.north);
+    \draw[arw] (r2)--(f2); \draw[arw] (f2)--(ok);
+  \end{tikzpicture}
+  \par\smallskip
+  \footnotesize Do not guess a missing date: ask. Stuck? See \cmd{05\_fair/materials/solutions/}.
 \end{frame}
 
 \begin{frame}[fragile,t]{Activity 13b: the fixes that trip people}
