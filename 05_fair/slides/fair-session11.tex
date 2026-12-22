@@ -268,14 +268,15 @@ name  description  type  required  unit  allowed_values  pattern  standard
 
 \begin{frame}{How the validator works: one real example}
   \centering
+  \resizebox{\textwidth}{!}{%
   \begin{tikzpicture}
-    \node[tile,minimum width=4.6cm,minimum height=1.5cm,text width=4.4cm,font=\footnotesize] (d) at (0,1.15) {\textbf{the dictionary says}\\[2pt] \tx{condition} is an \tx{enum}:\\ \tx{control} or \tx{heat\_shock}};
-    \node[tile,minimum width=4.6cm,minimum height=1.5cm,text width=4.4cm,font=\footnotesize] (s) at (0,-1.0) {\textbf{the sheet has}\\[2pt] row \tx{S03}:\\ \tx{condition = heat shock}};
-    \node[tile,minimum width=2.6cm,minimum height=2.6cm,text width=2.4cm,fill=smk!25,font=\footnotesize] (v) at (5.5,0.1) {\textbf{validator}\\[2pt] compares every cell with its rule};
-    \node[bdb,minimum width=5.4cm,minimum height=1.5cm,text width=5.2cm,font=\scriptsize,align=left] (er) at (10.4,1.15) {\tx{INVALID: 1 problem(s)}\\ \tx{- S03: condition = 'heat shock' -> not one of: control, heat\_shock}};
-    \node[okb,minimum width=5.4cm,minimum height=1.5cm,text width=5.2cm,font=\scriptsize,align=left] (ok) at (10.4,-1.0) {when every cell obeys its rule:\\ \tx{OK: sample sheet is valid against the data dictionary}};
+    \node[tile,minimum width=4.0cm,minimum height=1.5cm,text width=3.8cm,font=\footnotesize] (d) at (0,1.15) {\textbf{the dictionary says}\\[2pt] \tx{condition} is an \tx{enum}:\\ \tx{control} or \tx{heat\_shock}};
+    \node[tile,minimum width=4.0cm,minimum height=1.5cm,text width=3.8cm,font=\footnotesize] (s) at (0,-1.0) {\textbf{the sheet has}\\[2pt] row \tx{S03}:\\ \tx{condition = heat shock}};
+    \node[tile,minimum width=2.4cm,minimum height=2.6cm,text width=2.2cm,fill=smk!25,font=\footnotesize] (v) at (4.3,0.1) {\textbf{validator}\\[2pt] compares every cell with its rule};
+    \node[bdb,minimum width=4.8cm,minimum height=1.6cm,text width=4.6cm,font=\scriptsize,align=left] (er) at (8.9,1.15) {\tx{INVALID: 1 problem(s)}\\ \tx{- S03: condition = 'heat shock' -> not one of: control, heat\_shock}};
+    \node[okb,minimum width=4.8cm,minimum height=1.6cm,text width=4.6cm,font=\scriptsize,align=left] (ok) at (8.9,-1.0) {when every cell obeys its rule:\\ \tx{OK: sample sheet is valid against the data dictionary}};
     \draw[arw] (d)--(v); \draw[arw] (s)--(v); \draw[arw] (v)--(er); \draw[arw] (v)--(ok);
-  \end{tikzpicture}
+  \end{tikzpicture}}
   \par\medskip
   \small The dictionary is the \textbf{contract}; the validator names \textbf{the row, the column and the rule} for every cell that breaks it. Fix, run again, repeat until you see \tx{OK}.
 \end{frame}
