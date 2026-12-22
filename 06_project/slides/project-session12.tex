@@ -1,0 +1,348 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{textcomp}
+\AtBeginDocument{\lstset{upquote=true}}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{microtype}
+\DisableLigatures{encoding=*,family=tt*}
+\usepackage{graphicx}\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning}
+
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{smk}{HTML}{FF8200}
+\setbeamercolor{frametitle}{bg=smk,fg=white}
+\setbeamercolor{progress bar}{fg=smk}
+\newcommand{\labroot}{../../slides/}
+\input{../../slides/lab-footer.tex}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{black!5},
+  frame=single, rulecolor=\color{black!20},
+  breaklines=true, showstringspaces=false, columns=fullflexible
+}
+
+\newcommand{\tx}[1]{\texttt{#1}}
+
+
+\newcommand{\cmd}[1]{\texttt{#1}}
+\newcommand{\bad}[1]{\colorbox{red!20}{#1}}
+\colorlet{okc}{green!50!black}
+\colorlet{wnc}{orange!90!black}
+\colorlet{bdc}{red!70!black}
+\tikzset{tile/.style={draw=smk,rounded corners,fill=smk!10,align=center,inner sep=3pt,font=\scriptsize},
+  okb/.style={draw=okc,rounded corners,fill=green!10,align=center,inner sep=3pt,font=\scriptsize},
+  bdb/.style={draw=bdc,rounded corners,fill=red!8,align=center,inner sep=3pt,font=\scriptsize},
+  wnb/.style={draw=wnc,rounded corners,fill=orange!12,align=center,inner sep=3pt,font=\scriptsize},
+  gyb/.style={draw=black!40,rounded corners,dashed,fill=black!4,align=center,inner sep=3pt,font=\scriptsize},
+  arw/.style={-{Latex[length=2.2mm]},thick}}
+\title{Project Briefing}
+\subtitle{BAES330 Foundations, Session 12}
+\author{Hands-on course}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Today}
+  \small
+  \begin{tabular}{@{}rl@{}}
+    \textbf{5 min} & Recap: the foundations are done; what is due \\
+    \textbf{10 min} & The project in one picture: what is yours, what is not \\
+    \textbf{10 min} & The timeline, weeks 7 to 15 \\
+    \textbf{10 min} & Teams, species and how a team works \\
+    \textbf{15 min} & \textbf{Authorship and credit:} go through the checklist \\
+    \textbf{8 min} & AI use and confidentiality \\
+    \textbf{5 min} & Grading and workload \\
+    \textbf{7 min} & Your questions
+  \end{tabular}
+  \medskip
+
+  \small No new commands today. Today is about \textbf{agreements}: who does what, who gets credit, and the rules we all follow.
+\end{frame}
+
+\begin{frame}{The foundations are done}
+  \centering
+  \resizebox{0.95\textwidth}{!}{%
+  \begin{tikzpicture}
+    \foreach \x/\t/\d in {0/Git/{every version, and undo},3.1/git-annex/{big files, safely},6.2/DataLad/{record how results are made},9.3/Snakemake/{many samples, restartable},12.4/FAIR/{describe and check your data}}
+      \node[tile,minimum width=2.8cm,minimum height=1.8cm,text width=2.6cm,font=\footnotesize] at (\x,0) {\textbf{\t}\\[3pt] \scriptsize \d};
+  \end{tikzpicture}}
+  \par\bigskip
+  \small Together they answer one question: \textbf{could someone else (or you, in a year) get the same result from the same inputs?} The project is where you use all five on real data.
+\end{frame}
+
+\begin{frame}{What is due}
+  \centering
+  \begin{tikzpicture}
+    \node[okb,minimum width=3.6cm,minimum height=1.5cm,text width=3.4cm,font=\footnotesize] (a) at (0,0) {\textbf{Before today}\\ authorship and credit checklist returned};
+    \node[tile,minimum width=3.6cm,minimum height=1.5cm,text width=3.4cm,font=\footnotesize] (b) at (4.4,0) {\textbf{After today}\\ HW8: audit a dataset};
+    \node[tile,minimum width=3.6cm,minimum height=1.5cm,text width=3.4cm,font=\footnotesize] (c) at (8.8,0) {\textbf{Start of S13 (Tue Mar 2)}\\ FAIR requirements block};
+    \draw[arw] (a)--(b); \draw[arw] (b)--(c);
+  \end{tikzpicture}
+  \par\bigskip
+  \small The requirements block is the sentence-level summary of what the FAIR audit found. It is also the first thing you will turn into a reusable \textbf{skill} in week 8.
+\end{frame}
+
+\begin{frame}{The project in one picture}
+  \centering
+  \begin{tikzpicture}
+    \node[gyb,minimum width=3.8cm,minimum height=2.4cm,text width=3.6cm,font=\footnotesize] (m) at (0,0) {\textbf{The method}\\[2pt] developed by the instructor's lab \emph{before} this course; one \textbf{frozen version}};
+    \node[tile,minimum width=4.4cm,minimum height=2.4cm,text width=4.2cm,font=\footnotesize,fill=smk!25] (t) at (5.2,0) {\textbf{Your team, one species}\\[2pt] data, workflow runs, checks, figures, the text about them};
+    \node[okb,minimum width=3.8cm,minimum height=2.4cm,text width=3.6cm,font=\footnotesize] (p) at (10.4,0) {\textbf{One paper}\\[2pt] a preprint on bioRxiv, with the method applied to several species};
+    \draw[arw] (m)--(t); \draw[arw] (t)--(p);
+  \end{tikzpicture}
+  \par\bigskip
+  \small Your contribution is the \textbf{application and validation} on your species. That is what your credit is judged on.
+\end{frame}
+
+\begin{frame}{What is yours, and what is not}
+  \small
+  \begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}\node[okb,text width=5.4cm,minimum height=4.1cm,align=left,font=\footnotesize,inner sep=6pt] {\textbf{Yours}\\[3pt]
+      $\bullet$ the data for your species: accessions, sample sheet, dictionary, checksums\\
+      $\bullet$ running the workflow, on the cluster, with provenance\\
+      $\bullet$ checking results against the success criteria\\
+      $\bullet$ figures, tables, and the text about your species};\end{tikzpicture}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}\node[gyb,text width=5.4cm,minimum height=4.1cm,align=left,font=\footnotesize,inner sep=6pt] {\textbf{Not yours}\\[3pt]
+      $\bullet$ the design of the method itself (it is the instructor's, and the paper says so)\\
+      $\bullet$ the frozen version your runs use\\
+      \medskip
+      \textbf{Everything is unpublished and confidential} until the instructor says otherwise};\end{tikzpicture}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Weeks 7 to 15}
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}
+    \node[tile,minimum width=2.6cm,minimum height=1.2cm,text width=2.4cm] (p1) at (0,0) {\textbf{Tools}\\ wk 7: HPC, sandbox};
+    \node[tile,minimum width=3.6cm,minimum height=1.2cm,text width=3.4cm] (p2) at (3.5,0) {\textbf{Agentic engineering}\\ wk 8--10: skills, verify, safety};
+    \node[tile,minimum width=3.4cm,minimum height=1.2cm,text width=3.2cm,fill=smk!25] (p3) at (7.7,0) {\textbf{Real project}\\ Apr 1--15: pilot, full runs};
+    \node[okb,minimum width=3.0cm,minimum height=1.2cm,text width=2.8cm] (p4) at (11.5,0) {\textbf{Manuscript}\\ Apr 20--May 4};
+    \draw[arw] (p1)--(p2); \draw[arw] (p2)--(p3); \draw[arw] (p3)--(p4);
+    \node[font=\scriptsize,text width=2.6cm,align=center] at (0,-1.9) {Mar 2 HPC\\ Mar 4 sandbox\\ (break Mar 8--12)};
+    \node[font=\scriptsize,text width=3.4cm,align=center] at (3.5,-1.9) {Mar 16, 18, 23\\ \textbf{showcase Mar 30}};
+    \node[font=\scriptsize,text width=3.4cm,align=center] at (7.7,-1.9) {\textbf{kickoff Apr 1}\\ review 1 Apr 6, review 2 Apr 15};
+    \node[font=\scriptsize,text width=3.0cm,align=center] at (11.5,-1.9) {DOI and approvals Apr 29\\ \textbf{submit May 4}};
+  \end{tikzpicture}}
+  \par\medskip
+  \small Dates are tentative. The \textbf{order} and the checkpoints stay fixed; the instructor posts changes on Canvas.
+\end{frame}
+
+\begin{frame}{Phase by phase}
+  \scriptsize
+  \begin{tabular}{@{}p{2.5cm}p{4.2cm}p{4.8cm}@{}}
+    \toprule
+    Phase & You do & You hand in\\
+    \midrule
+    Tools (wk 7) & Run jobs on the cluster; set up Claude Code and VS Code on a sandbox & Sandbox tasks\\
+    Agentic engineering (wk 8--10) & Write skills, verify what an agent produces, set safety rules & Skills and review notes; \textbf{showcase} (team)\\
+    Real project (Apr 1--15) & Data set-up, pilot, full run, QC, validation for your species & Team milestones, contribution log, pull-request reviews\\
+    Manuscript (Apr 20--May 4) & Draft and review the sections about your species; archive; reproduce another team's result & Written sections, reviews, final approval\\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Teams: one species each}
+  \small
+  \begin{itemize}
+    \item \textbf{One team = one species.} The list and the teams are announced in class.
+    \item Only \textbf{open-access data}, never controlled-access or identifiable human data.
+    \item Each team works in a fork of the frozen version of the project.
+  \end{itemize}
+  \smallskip
+
+  \small \textbf{Jobs every team needs} (share or rotate them):
+  \smallskip
+
+  \scriptsize
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Job & Example\\
+    \midrule
+    Data curation & sample sheet, accessions, dictionary, checksums\\
+    Investigation / software & running and fixing the workflow\\
+    Validation & success criteria, replication, tests\\
+    Visualization & figures and tables\\
+    Project administration & schedule, issues, who does what\\
+    Writing & drafting and reviewing the text\\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{How a team works}
+  \centering
+  \begin{tikzpicture}
+    \node[tile,minimum width=2.5cm,minimum height=1.5cm,text width=2.3cm,font=\footnotesize] (a) at (0,0) {\textbf{branch}\\ one task, one branch};
+    \node[tile,minimum width=2.5cm,minimum height=1.5cm,text width=2.3cm,font=\footnotesize] (b) at (3.4,0) {\textbf{pull request}\\ say what and why};
+    \node[tile,minimum width=2.5cm,minimum height=1.5cm,text width=2.3cm,font=\footnotesize] (c) at (6.8,0) {\textbf{review}\\ a teammate reads it};
+    \node[okb,minimum width=2.5cm,minimum height=1.5cm,text width=2.3cm,font=\footnotesize] (d) at (10.2,0) {\textbf{merge}\\ the log gets a row};
+    \draw[arw] (a)--(b); \draw[arw] (b)--(c); \draw[arw] (c)--(d);
+  \end{tikzpicture}
+  \par\bigskip
+  \small The same workflow as Session 4. The \textbf{pull-request reviews} you write are graded, and the \textbf{contribution log} is built from this trail: commits, issues, pull requests.
+\end{frame}
+
+\begin{frame}{Grades and authorship are separate}
+  \small
+  \begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}\node[tile,text width=5.4cm,minimum height=3.7cm,align=left,font=\footnotesize,inner sep=6pt] {\textbf{Your grade}\\[3pt]
+      from the course rubric: homework, project milestones, logs, reviews.\\[3pt]
+      We grade the \textbf{process and the evidence}, not whether a species ``works''. An honest reduced plan earns full credit.};\end{tikzpicture}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}\node[okb,text width=5.4cm,minimum height=3.7cm,align=left,font=\footnotesize,inner sep=6pt] {\textbf{Authorship}\\[3pt]
+      decided by contribution to the paper, from the log and the evidence.\\[3pt]
+      \textbf{Not guaranteed}, and choosing not to be named does \textbf{not} lower your grade.};\end{tikzpicture}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The four authorship criteria}
+  \small An author meets \textbf{all four} (ICMJE, widely used in biology):
+  \medskip
+
+  \centering
+  \resizebox{0.95\textwidth}{!}{%
+  \begin{tikzpicture}
+    \foreach \x/\n/\t in {0/1/{a \textbf{substantial contribution}: design, data, analysis or interpretation},3.7/2/{\textbf{drafting} the work, or revising it critically},7.4/3/{\textbf{final approval} of the version submitted},11.1/4/{\textbf{accountable}: you can explain what you did}}
+      \node[tile,minimum width=3.4cm,minimum height=2.2cm,text width=3.2cm,font=\footnotesize] at (\x,0) {\large\textbf{\n}\\[3pt] \t};
+  \end{tikzpicture}}
+  \par\bigskip
+  \small Contributors who do not meet all four are \textbf{thanked in the Acknowledgements}: a respectable outcome, not a penalty. \textbf{AI tools cannot be authors}; you are accountable for everything produced in your name.
+\end{frame}
+
+\begin{frame}{Credit: roles and a log with evidence}
+  \footnotesize
+  Roles come from \textbf{CRediT}, the standard list many journals ask for: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Project administration, Software, Validation, Visualization, Writing (original draft), Writing (review and editing). The instructor holds funding, resources and supervision.
+  \medskip
+
+  \textbf{Your contribution log} (update at least weekly; never delete rows):
+  \smallskip
+
+  \scriptsize
+  \begin{tabular}{@{}lllll@{}}
+    \toprule
+    Date & Role & What I did & Evidence & Hours\\
+    \midrule
+    2027-04-01 & Data curation & Built the sample sheet; validated it & PR \tx{\#3}, \tx{metadata/samples.tsv} & 3\\
+    \bottomrule
+  \end{tabular}
+  \medskip
+
+  \footnotesize \textbf{``I helped'' is not evidence.} Every row points to a commit, a pull request, an issue, a file or a paragraph.
+\end{frame}
+
+\begin{frame}{When authorship is decided}
+  \centering
+  \begin{tikzpicture}
+    \node[tile,minimum width=3.6cm,minimum height=1.7cm,text width=3.4cm,font=\footnotesize] (a) at (0,0) {\textbf{Review 1}\\ Tue Apr 6\\ after the pilot};
+    \node[tile,minimum width=3.6cm,minimum height=1.7cm,text width=3.4cm,font=\footnotesize] (b) at (4.4,0) {\textbf{Review 2}\\ Thu Apr 15\\ before drafting};
+    \node[okb,minimum width=3.6cm,minimum height=1.7cm,text width=3.4cm,font=\footnotesize] (c) at (8.8,0) {\textbf{Final approval}\\ before submission\\ in writing};
+    \draw[arw] (a)--(b); \draw[arw] (b)--(c);
+  \end{tikzpicture}
+  \par\bigskip
+  \small Each review uses the log and the repository, not impressions. You can change your mind about being named \textbf{before submission}, in writing. \textbf{If you disagree} with a decision: talk to the instructor first; raising a concern has no effect on your grade.
+\end{frame}
+
+\begin{frame}{Activity 14a: the checklist in your own words}
+  \small
+  \textbf{With a neighbor, 4 minutes.} You have already read the checklist. Now close it.
+  \medskip
+
+  \begin{enumerate}
+    \item Say each of these in \textbf{one sentence}: grades vs authorship; the four criteria; what the log needs; what you may not paste into an AI tool.
+    \item Open it again and check yourselves.
+    \item Write down \textbf{one question} or one thing you disagree with.
+  \end{enumerate}
+  \medskip
+
+  We take the questions together. You may \textbf{change a tick} before you submit; ask first if a statement is unclear.
+\end{frame}
+
+\begin{frame}{AI in the project}
+  \footnotesize
+  \begin{tabular}{@{}p{3.4cm}p{1.9cm}p{6.2cm}@{}}
+    \toprule
+    Part & Creating & Rule\\
+    \midrule
+    Weeks 1--6 (homework, quizzes) & \textbf{Not allowed} & Explaining a command or an error is fine; the answers must be yours\\
+    Weeks 7--10 (sandbox, skills) & Allowed & Approved tools only, in the sandbox, disclosed in your AI-use log\\
+    Project and manuscript (from Apr 1) & Allowed & Approved tools; you review every line and are responsible for it\\
+    \bottomrule
+  \end{tabular}
+  \medskip
+
+  \small
+  \begin{itemize}
+    \item Keep an \textbf{AI-use log}: what you asked, what you accepted, what you changed or rejected.
+    \item \textbf{Never} run an agent unattended on the cluster. \textbf{Never} put credentials in a prompt.
+    \item The approved-tools list comes in Session 14.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Confidentiality and data}
+  \small
+  \begin{columns}[T]
+  \begin{column}{0.5\textwidth}
+    \begin{tikzpicture}\node[bdb,text width=5.5cm,minimum height=3.6cm,align=left,font=\footnotesize,inner sep=6pt] {\textbf{Stays inside the class team}\\[3pt]
+      $\bullet$ the project code, data and manuscript text\\
+      $\bullet$ no public posts, no personal repositories, no other courses\\
+      $\bullet$ nothing unpublished in an AI service that is not approved};\end{tikzpicture}
+  \end{column}
+  \begin{column}{0.46\textwidth}
+    \begin{tikzpicture}\node[okb,text width=5.0cm,minimum height=3.6cm,align=left,font=\footnotesize,inner sep=6pt] {\textbf{Rules for data}\\[3pt]
+      $\bullet$ open-access data only\\
+      $\bullet$ only the data assigned to you\\
+      $\bullet$ credentials never in a repository, a log or a prompt};\end{tikzpicture}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Grading}
+  \centering
+  \begin{tikzpicture}
+    \node[tile,minimum width=3.6cm,minimum height=1.4cm,text width=3.4cm,font=\footnotesize,anchor=west] (f) at (0,0) {\textbf{Foundations}\\30};
+    \node[tile,minimum width=3.0cm,minimum height=1.4cm,text width=2.8cm,font=\footnotesize,anchor=west,right=0pt of f] (t) {\textbf{Tools, agentic}\\25};
+    \node[tile,minimum width=4.2cm,minimum height=1.4cm,text width=4.0cm,font=\footnotesize,anchor=west,fill=smk!25,right=0pt of t] (p) {\textbf{Real project}\\35};
+    \node[tile,minimum width=1.2cm,minimum height=1.4cm,text width=1.0cm,font=\tiny,anchor=west,right=0pt of p] (m) {\textbf{Paper}\\10};
+  \end{tikzpicture}
+  \par\bigskip
+  \small 100 points, plus up to 10 bonus. \textbf{There is no mid-term and no final exam.} Foundations are assessed by the homework, the FAIR requirements block and five short Canvas quizzes.
+  \medskip
+
+  \small \textbf{Workload.} A three-credit course asks for at least about 6 hours a week outside class. The homework in weeks 1--6 took about 45--60 minutes each; the project weeks take more. Tell the instructor if a task takes much longer.
+\end{frame}
+
+\begin{frame}{Your questions}
+  \centering
+  \Large Questions about the project, the checklist, the teams or the grading?
+  \par\bigskip
+  \normalsize Ask now, or write it on the checklist before you return it.
+\end{frame}
+
+\begin{frame}{At home, and next session}
+  \small
+  \begin{itemize}
+    \item \textbf{HW8:} audit a dataset. Work alone; try each part before opening a hint.
+    \item \textbf{FAIR requirements block:} due at the start of Session 13 (Tue Mar 2).
+    \item \textbf{Session 13:} HPC. We log in to the cluster and run a workflow there. Bring your laptop.
+    \item Re-read the checklist sections you wanted to ask about; \textbf{change a tick} only after you have asked.
+  \end{itemize}
+\end{frame}
+
+\end{document}

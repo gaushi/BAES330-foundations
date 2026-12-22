@@ -56,6 +56,11 @@ CONFIG = {
    (14, "Lesson 1: sheet, dictionary", "Activity 13a"), (8, "Checksums, reference", "Checksums"),
    (3, "Controlled access", "Activity 13d"), (20, "Lesson 2 core", "Provenance: what"),
    (12, "Questions", "At home")],
+ "06_project/slides/project-session12": [
+   (5, "Recap, due dates", None), (10, "The project", "The project in one picture"),
+   (10, "Timeline", "Weeks 7 to 15"), (10, "Teams", "Teams: one species each"),
+   (15, "Authorship, credit", "Grades and authorship are separate"), (8, "AI, confidentiality", "AI in the project"),
+   (5, "Grading", "Grading"), (7, "Questions", "Your questions")],
 }
 
 def clock(m):

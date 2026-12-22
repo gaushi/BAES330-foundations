@@ -1,7 +1,7 @@
 # Session slides
 
 One PDF per class session, in one place. The sources stay with their lessons (`../01_git/slides/`,
-`../02_git-annex/slides/`, `../03_datalad/slides/`, `../04_snakemake/slides/`); `update.sh` copies the built decks here.
+`../02_git-annex/slides/`, `../03_datalad/slides/`, `../04_snakemake/slides/`, `../05_fair/slides/`, `../06_project/slides/`); `update.sh` copies the built decks here.
 
 | Session | Date | Deck | Pages |
 |---------|------|------|-------|
@@ -15,7 +15,8 @@ One PDF per class session, in one place. The sources stay with their lessons (`.
 | 8 | Thu Feb 11 | [`session8-one-workflow-many-samples.pdf`](session8-one-workflow-many-samples.pdf) | 25 |
 | 9 | Tue Feb 16 | [`session9-which-software-made-this.pdf`](session9-which-software-made-this.pdf) | 17 |
 | 10 | Thu Feb 18 | [`session10-from-practice-to-project.pdf`](session10-from-practice-to-project.pdf) | 19 |
-| 11 | Tue Feb 23 | [`session11-fair-and-metadata.pdf`](session11-fair-and-metadata.pdf) | 27 |
+| 11 | Tue Feb 23 | [`session11-fair-and-metadata.pdf`](session11-fair-and-metadata.pdf) | 31 |
+| 12 | Thu Feb 25 | [`session12-project-briefing.pdf`](session12-project-briefing.pdf) | 20 |
 
 Later sessions are added here as they are built. The part introductions (`git-intro.pdf`,
 `annex-intro.pdf`, `datalad-intro.pdf`) stay in their `slides/` folders.
