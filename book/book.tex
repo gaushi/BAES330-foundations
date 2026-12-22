@@ -20,7 +20,7 @@
 \noindent\textsc{About this manual}\par
 \small
 This manual collects the hands-on lessons of the course BAES330 (Spring 2027) at the University of Tennessee, Knoxville. Draft of \today. It is generated from the course's Markdown lessons, so the text here and the lessons in the course repository are the same.\par
-\textbf{This draft covers} Git and GitHub (Lessons 1--8), git-annex (introduction and Lessons 1--4) DataLad Lessons 1--3 and Snakemake Lessons 1--5, with the Git and git-annex cheat sheets. The remaining DataLad lessons and the FAIR principles will be added as the course reaches them.\par
+\textbf{This draft covers} Git and GitHub (Lessons 1--8), git-annex (introduction and Lessons 1--4) DataLad Lessons 1--6 and Snakemake Lessons 1--5, with the Git and git-annex cheat sheets. The FAIR principles will be added as the course reaches them.\par
 \textbf{License.} The written material is released under the Creative Commons Attribution 4.0 International license (CC BY 4.0). You may share and adapt it, including for teaching, if you give credit (``Gautam Shirsekar, Foundations of Reproducibility in Bioinformatics'' with a link to the course repository), link to the license, and say whether you made changes. Third-party tools named here (Git, git-annex and others) have their own licenses. The data in the lessons is synthetic.\par
 \textbf{Typeset} with the Tufte-\LaTeX{} book class. Short notes appear in the margin; commands to type appear in ruled blocks.\par
 \end{fullwidth}
@@ -33,7 +33,7 @@ I started as a plant biologist, working in plant pathology, genetics, molecular 
 
 Reproducibility is about trusting your own results, and it is also about saving your precious time. A script you cannot rerun, a figure whose data you cannot find, a file named \texttt{final\_v2\_REAL.bam}, a notebook named \texttt{Untitled2.ipynb}: each one costs you hours later. I have done all of these, so much of this comes from my own experience, and this manual passes on the habits and tools that prevent those losses, in the order you need them.
 
-We begin with \textbf{Git}, which records every version of your code, and \textbf{GitHub}, where others can see, discuss and merge your changes. We then turn to \textbf{git-annex}, for the large files of bioinformatics that plain Git handles badly, and to \textbf{DataLad}, which packages Git and git-annex into datasets. Later parts will add more of DataLad, more of \textbf{Snakemake}, which turns a pile of commands into a restartable workflow, and the \textbf{FAIR} principles.
+We begin with \textbf{Git}, which records every version of your code, and \textbf{GitHub}, where others can see, discuss and merge your changes. We then turn to \textbf{git-annex}, for the large files of bioinformatics that plain Git handles badly, and to \textbf{DataLad}, which packages Git and git-annex into datasets. We finish with \textbf{Snakemake}, which turns a pile of commands into a restartable workflow. Later parts will add the \textbf{FAIR} principles.
 
 You do not need formal computer science training, but you do need to be familiar with the command line, bash and basic Python. Type the commands yourself, read what comes back, and run \texttt{git status} often. Try the tasks and questions before you read the answers.
 
@@ -70,6 +70,9 @@ Knoxville, December 2026
 \input{build/dl-lesson-01.tex}
 \input{build/dl-lesson-02.tex}
 \input{build/dl-lesson-03.tex}
+\input{build/dl-lesson-04.tex}
+\input{build/dl-lesson-05.tex}
+\input{build/dl-lesson-06.tex}
 
 \part{Workflows}
 \input{build/sm-lesson-01.tex}

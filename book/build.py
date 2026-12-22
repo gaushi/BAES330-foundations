@@ -2,7 +2,7 @@
 """Build the Tufte-style manual from the course Markdown lessons.
 
 Usage: python3 build.py          (needs pandoc, xelatex, the tufte-latex package)
-Reads  ../01_git/*.md, ../02_git-annex/*.md and ../03_datalad/dl-lesson-0[1-3]*.md and ../04_snakemake/lessons/0[1-5]-*.md; writes build/*.tex and the PDF.
+Reads  ../01_git/*.md, ../02_git-annex/*.md and ../03_datalad/dl-lesson-0[1-6]*.md and ../04_snakemake/lessons/0[1-5]-*.md; writes build/*.tex and the PDF.
 """
 import re, subprocess, sys, pathlib
 from indexing import add_index
@@ -235,9 +235,10 @@ def main():
         stem = f"annex-lesson-0{n}"
         chapters.append((stem, chapter(f.read_text(encoding="utf-8"), f"git-annex Lesson {n}: {titles[n]}", stem=stem)))
 
-    # DataLad (so far: Lessons 1-3)
-    dl_titles = {1: "Your First Dataset", 2: "Provenance with datalad run", 3: "Consuming Data: clone, get, drop"}
-    for f in sorted((ROOT / "03_datalad").glob("dl-lesson-0[1-3]*.md")):
+    # DataLad (Lessons 1-6)
+    dl_titles = {1: "Your First Dataset", 2: "Provenance with datalad run", 3: "Consuming Data: clone, get, drop",
+                 4: "Nested Datasets and the YODA Layout", 5: "Sharing and Collaboration", 6: "Power Tools"}
+    for f in sorted((ROOT / "03_datalad").glob("dl-lesson-0[1-6]*.md")):
         n = int(f.name[10:12])
         stem = f"dl-lesson-0{n}"
         chapters.append((stem, chapter(f.read_text(encoding="utf-8"), f"DataLad Lesson {n}: {dl_titles[n]}", stem=stem)))
