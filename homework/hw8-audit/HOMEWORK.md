@@ -5,7 +5,7 @@
 > If you get stuck for more than 15 minutes on one part, write down where, and move on.
 
 
-You get one dataset (`dataset_A` or `dataset_B`) plus `check_fair.py`, `validate_samples.py` and `fair-checklist.md`.
+Your instructor tells you which dataset is yours, `dataset_A` or `dataset_B`. Work in this folder: it also holds `check_fair.py`, `validate_samples.py` and `fair-checklist.md`. Audit **only** your dataset.
 You audit it as if it were a classmate's. Do **not** look for a `KEY` file: you are not given one.
 
 **Part 1 — human audit first (20 min).** Without running any script, go through `fair-checklist.md` item by item on your dataset.

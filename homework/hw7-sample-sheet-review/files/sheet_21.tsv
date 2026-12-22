@@ -1,0 +1,7 @@
+sample_id	biosample_accession	organism	organism_taxid	strain	collection_date	growth_medium	condition	library_strategy	platform	fastq_r1	fastq_r2	access
+S01		Escherichia coli	NCBITaxon:511145	MG1655	2024-03-05	LB	control	WGS	ILLUMINA	data/S01_R1.fastq.gz	data/S01_R2.fastq.gz	open
+S02		Escherichia coli	NCBITaxon:511145	MG1655	2024-03-05	LB	control	WGS	ILLUMINA	data/S02_R1.fastq.gz	data/S02_R2.fastq.gz	open
+S03		Escherichia coli	NCBITaxon:511145	MG1655	2034-03-05	M9	heat_shock	WGS	ILLUMINA	data/S03_R1.fastq.gz	data/S03_R2.fastq.gz	open
+S04		Escherichia coli	NCBITaxon:511145	MG1655	2024-03-06	LB	control	WGS	ILLUMINA	data/S04_R1.fastq.gz	data/S04_R2.fastq.gz	open
+S05		Escherichia coli	511145	MG1655	2024-03-06	M9	heat_shock	WGS	ILLUMINA	data/S05_R1.fastq.gz	data/S05_R2.fastq.gz	open
+S01		Escherichia coli	NCBITaxon:511145	MG1655	2024-03-06	M9	heat_shock	WGS	ILLUMINA	data/S06_R1.fastq.gz	data/S06_R2.fastq.gz	open

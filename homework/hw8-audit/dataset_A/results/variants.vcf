@@ -1,0 +1,10 @@
+##fileformat=VCFv4.2
+##source=bcftools-1.19
+##reference=file://ref/ecoli_fake.fa
+##contig=<ID=chrFake,length=5000,assembly=fake>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chrFake	1187	.	A	T	50	PASS	DP=50
+chrFake	1234	.	T	C	50	PASS	DP=58
+chrFake	2867	.	A	G	50	PASS	DP=52
+chrFake	3190	.	T	C	50	PASS	DP=19
+chrFake	3993	.	T	G	50	PASS	DP=30

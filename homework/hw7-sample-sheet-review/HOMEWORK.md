@@ -5,7 +5,7 @@
 > If you get stuck for more than 15 minutes on one part, write down where, and move on.
 
 
-You are given a folder with `sheet_NN.tsv`, `data_dictionary.tsv` and `validate_samples.py`.
+Your instructor gives you a number `NN`. Open the folder `files/` here: it holds `sheet_NN.tsv` (use only **your** number), `data_dictionary.tsv` and `validate_samples.py`. Work inside `files/`.
 You get one sheet. Each sheet has **exactly three problems**.
 
 **Part 1 — machine review (10 min).**

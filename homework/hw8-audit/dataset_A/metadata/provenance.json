@@ -1,0 +1,11 @@
+{
+  "executed_by": "Example Student",
+  "date": "2026-09-14",
+  "command": "bcftools mpileup -f ref/ecoli_fake.fa data/*.bam | bcftools call -mv -o results/variants.vcf",
+  "workflow_commit": "0000000",
+  "software": {
+    "bcftools": "1.19", "samtools": "latest"
+  },
+  "inputs_md5": "checksums.md5",
+  "reference_accession": "GCF_000005845.2"
+}

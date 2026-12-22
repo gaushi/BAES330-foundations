@@ -14,11 +14,11 @@ Your instructor posts the answers after the deadline.
 | [HW5 — Why did it re-run?](hw5-why-rerun/HOMEWORK.md) | Snakemake Lessons 1–3 | snakemake | 45 min |
 | [HW5b — Pin the tool](hw5b-pin-the-tool/HOMEWORK.md) (optional bonus) | Snakemake Lesson 4 | snakemake, conda 24.7.1 or newer | 45 min |
 | [HW6 — Make it fail on purpose](hw6-fail-on-purpose/HOMEWORK.md) | Snakemake Lessons 4–5 | snakemake | 45 min |
-| [HW7 — Review a sample sheet](hw7-sample-sheet-review/HOMEWORK.md) | FAIR Lesson 1 | python3; **your instructor gives you one sheet** | 45 min |
-| [HW8 — Audit a dataset](hw8-audit/HOMEWORK.md) | FAIR Lesson 2 | python3; **your instructor gives you one dataset** | 60 min |
+| [HW7 — Review a sample sheet](hw7-sample-sheet-review/HOMEWORK.md) | FAIR Lesson 1 | python3; **your instructor gives you a sheet number** | 45 min |
+| [HW8 — Audit a dataset](hw8-audit/HOMEWORK.md) | FAIR Lesson 2 | python3; **your instructor tells you A or B** | 60 min |
 
 ```bash
 bash homework/hw1-rescue/setup.sh ~/rescue     # always give a NEW folder name
 ```
-HW1–HW6 have a `setup.sh` that builds the broken project. HW7 and HW8 have no script: the instructor hands each student a different sheet or dataset, so copying does not help.
+HW1–HW6 have a `setup.sh` that builds the broken project. HW7 and HW8 come with their files: for HW7 the instructor gives you a number and you use `hw7-sample-sheet-review/files/sheet_NN.tsv`; for HW8 you audit `dataset_A` or `dataset_B`, whichever the instructor names.
 Times are estimates. git-annex files are read-only: to delete a practice folder use `chmod -R u+w <folder> && rm -rf <folder>`.
