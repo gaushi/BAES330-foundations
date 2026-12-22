@@ -177,15 +177,29 @@ cd ~ && chmod -R u+w snakemake-clone && rm -rf snakemake-clone
 \end{frame}
 
 \begin{frame}{A trap: \texttt{datalad rerun} in a fresh clone}
-  Replaying the last run in a new clone looks like the natural test. It is not.
-  \medskip
-  \begin{enumerate}
-    \item DataLad \textbf{deletes} the annexed outputs it recorded (\cmd{results/filtered/*}).
-    \item Snakemake sees the final tables already exist, so it rebuilds \textbf{nothing}.
-    \item The new commit \textbf{removes} three files.
-  \end{enumerate}
-  \medskip
-  \textbf{Use \cmd{datalad rerun} where the run was made} (Activity 12c). \textbf{To reproduce in a clone, delete \cmd{results/} and run Snakemake} (Activity 12d).
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,
+      st/.style={draw=smk,rounded corners,fill=smk!10,minimum width=3.3cm,minimum height=1.4cm,text width=3.1cm,align=center,inner sep=3pt,font=\scriptsize},
+      bad/.style={draw=red!70!black,rounded corners,fill=red!8,minimum width=3.3cm,minimum height=1.4cm,text width=3.1cm,align=center,inner sep=3pt,font=\scriptsize},
+      good/.style={draw=green!50!black,rounded corners,fill=green!10,minimum width=3.3cm,minimum height=1.4cm,text width=3.1cm,align=center,inner sep=3pt,font=\scriptsize},
+      lbl/.style={font=\footnotesize\bfseries,anchor=west}]
+    % row 1: the trap
+    \node[lbl] at (-1.65,2.05) {\textcolor{red!70!black}{Trap: \cmd{datalad rerun} in the clone}};
+    \node[st]  (a1) at (0,1.0) {fresh clone:\\ \textbf{\cmd{summary.tsv}} is there (in Git)};
+    \node[bad] (a2) at (3.65,1.0) {DataLad \textbf{deletes} the recorded outputs, \cmd{results/filtered/*}};
+    \node[bad] (a3) at (7.3,1.0) {Snakemake: final table exists, rebuilds \textbf{nothing}};
+    \node[bad] (a4) at (10.95,1.0) {the new commit \textbf{deletes 3 files}};
+    \draw[ar] (a1)--(a2); \draw[ar] (a2)--(a3); \draw[ar] (a3)--(a4);
+    % row 2: the right way
+    \node[lbl] at (-1.65,-0.55) {\textcolor{green!50!black}{Right way: delete \cmd{results/}, run Snakemake}};
+    \node[st]   (b1) at (0,-1.6) {\cmd{datalad get data}\\ (inputs)};
+    \node[st]   (b2) at (3.65,-1.6) {\cmd{rm -rf results}\\ nothing left to skip};
+    \node[good] (b3) at (7.3,-1.6) {\cmd{snakemake --cores 2} rebuilds \textbf{every} output};
+    \node[good] (b4) at (10.95,-1.6) {\cmd{diff} the tables: \textbf{REPRODUCED}};
+    \draw[ar] (b1)--(b2); \draw[ar] (b2)--(b3); \draw[ar] (b3)--(b4);
+  \end{tikzpicture}
+  \par\bigskip
+  \small \textbf{Use \cmd{datalad rerun} where the run was made} (Activity 12c). \textbf{To reproduce in a clone, delete \cmd{results/} and run Snakemake} (Activity 12d).
 \end{frame}
 
 \begin{frame}[fragile]{Activity 12e: when a job fails}
