@@ -390,6 +390,36 @@ git add metadata && git commit -m "Machine-readable sample sheet and data dictio
   \small Rename the headers, add \tx{organism\_taxid} (\tx{NCBITaxon:511145}) and \tx{access} (\tx{open}), delete \tx{Notes}; then fix values, one problem at a time, until the validator says \tx{OK}. A list of allowed values in the dictionary beats a sentence in a README: the \textbf{machine} enforces it.
 \end{frame}
 
+\begin{frame}{Checksums: a fingerprint for a file}
+  \centering
+  \resizebox{0.97\textwidth}{!}{%
+  \begin{tikzpicture}
+    \node[tile,minimum width=3.4cm,minimum height=1.0cm,font=\footnotesize] (a) at (0,1.0) {\tx{ACGTACGT}};
+    \node[tile,minimum width=2.6cm,minimum height=1.0cm,fill=smk!25,font=\footnotesize] (f1) at (4.6,1.0) {\textbf{sha256}};
+    \node[okb,minimum width=5.4cm,minimum height=1.0cm,font=\footnotesize] (h1) at (9.9,1.0) {\tx{b28b7e7e6b70661d\ldots}};
+    \node[tile,minimum width=3.4cm,minimum height=1.0cm,font=\footnotesize] (b) at (0,-0.5) {\tx{ACGTACG\textcolor{bdc}{\textbf{A}}}};
+    \node[tile,minimum width=2.6cm,minimum height=1.0cm,fill=smk!25,font=\footnotesize] (f2) at (4.6,-0.5) {\textbf{sha256}};
+    \node[bdb,minimum width=5.4cm,minimum height=1.0cm,font=\footnotesize] (h2) at (9.9,-0.5) {\tx{9a812189ad64a7b3\ldots}};
+    \draw[arw] (a)--(f1); \draw[arw] (f1)--(h1); \draw[arw] (b)--(f2); \draw[arw] (f2)--(h2);
+    \node[font=\scriptsize,anchor=west,text width=1.8cm] at (12.8,-0.5) {\textcolor{bdc}{one letter changed}};
+  \end{tikzpicture}}
+  \par\smallskip
+  \small Same bytes $\Rightarrow$ the same checksum, always. Change \textbf{one} byte $\Rightarrow$ a completely different one. The checksum is always the same short length, even for a 50 GB FASTQ.
+  \medskip
+
+  \begin{columns}[T]
+  \begin{column}{0.32\textwidth}
+    \begin{tikzpicture}\node[tile,text width=3.4cm,minimum height=1.9cm] {\textbf{Was it damaged?}\\ A truncated download or a bad disk gives a different checksum.};\end{tikzpicture}
+  \end{column}
+  \begin{column}{0.32\textwidth}
+    \begin{tikzpicture}\node[tile,text width=3.4cm,minimum height=1.9cm] {\textbf{Is it the file I think?}\\ Compare with the checksum the data provider publishes.};\end{tikzpicture}
+  \end{column}
+  \begin{column}{0.32\textwidth}
+    \begin{tikzpicture}\node[tile,text width=3.4cm,minimum height=1.9cm] {\textbf{You have used it already}\\ The \tx{SHA256E} keys in git-annex and DataLad are checksums.};\end{tikzpicture}
+  \end{column}
+  \end{columns}
+\end{frame}
+
 \begin{frame}[fragile]{Checksums: are these the right bytes?}
   FASTQ carries almost no metadata, so a sidecar sheet plus checksums ties each file to its record (F3, R1.2).
   \medskip
