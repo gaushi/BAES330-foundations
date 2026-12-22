@@ -311,16 +311,19 @@ rm -rf results
 snakemake --cores 1 --keep-going      # sample1 and sample3 still complete
 ls results
 ```
-Now repair the rule: in `workflow/rules/qc.smk`, replace the multi-line `shell:` of `count_reads`
-with the original one-line command, then finish the job:
-```python
-    shell:  "echo $(( $(wc -l < {input}) / 4 )) > {output}"
+Now repair the rule. The committed `workflow/rules/qc.smk` is the working version, so simply restore it:
+```bash
+git restore workflow/rules/qc.smk     # back to the committed rule (the one-line shell: command)
 ```
+*(Retyping it by hand also works, but any difference from the commit, even a space, makes
+`datalad status` report the file as modified. `git restore` is the safe way to abandon an experiment.)*
+Then finish the job:
 ```bash
 snakemake --cores 2 --rerun-incomplete    # only the missing pieces run
 cat results/summary.tsv
-datalad status                        # what differs from your last commit, and why?
-git restore results                   # recomputed annexed files are plain files now; go back to the committed ones
+datalad status                        # results differ: recomputed annexed files are plain files now. Why?
+git restore results                   # go back to the committed ones
+datalad status                        # clean
 ```
 *(While debugging, call `snakemake` directly; record the final, working run with `datalad run`.)*
 

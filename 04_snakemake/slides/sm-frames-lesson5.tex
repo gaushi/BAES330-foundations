@@ -223,24 +223,20 @@ ls results
 \end{frame}
 
 \begin{frame}[fragile,t]{Activity 12e: repair and resume}
-  Put the original one-line command back in \cmd{count\_reads} (\cmd{workflow/rules/qc.smk}):
-\begin{lstlisting}[language=python,basicstyle=\ttfamily\scriptsize]
-    shell:  "echo $(( $(wc -l < {input}) / 4 )) > {output}"
+  Undo the failure edit: the committed \cmd{qc.smk} is the working rule.
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+git restore workflow/rules/qc.smk   # back to the committed rule
 \end{lstlisting}
+  \footnotesize This brings back the one-line \cmd{shell:} command. Retyping it by hand can differ by a space, and \cmd{datalad status} then flags the file as modified.
+  \normalsize\par\smallskip
   Then finish only what is missing:
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
 snakemake --cores 2 --rerun-incomplete
 cat results/summary.tsv
-datalad status                      # modified (symlink)? why?
+datalad status                      # modified results (symlink)? why?
 git restore results                 # back to the committed versions
+datalad status                      # clean
 \end{lstlisting}
-  {\footnotesize\begin{tabular}{@{}ll@{}}
-    \cmd{--keep-going} & finish everything that can finish: one bad sample among 200 \\
-    \cmd{--rerun-incomplete} & redo jobs interrupted mid-write \\
-    \cmd{--printshellcmds} & show the commands, good for logs \\
-  \end{tabular}}
-  \smallskip
-
   \footnotesize Debug with \cmd{snakemake}; record the final run with \cmd{datalad run}. HW6 is this, on a broken project.
 \end{frame}
 
