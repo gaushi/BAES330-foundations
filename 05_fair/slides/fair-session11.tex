@@ -421,8 +421,7 @@ git add metadata && git commit -m "Machine-readable sample sheet and data dictio
 \end{frame}
 
 \begin{frame}[fragile]{Checksums: are these the right bytes?}
-  FASTQ carries almost no metadata, so a sidecar sheet plus checksums ties each file to its record (F3, R1.2).
-  \medskip
+  \small FASTQ carries almost no metadata, so a sidecar sheet plus checksums ties each file to its record (F3, R1.2).
   \begin{columns}[T]
   \begin{column}{0.48\textwidth}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
@@ -442,7 +441,7 @@ md5sum -c checksums.md5
   \end{column}
   \end{columns}
   \medskip
-  \small
+  \footnotesize
   \begin{tabular}{@{}ll@{}}
     \toprule
     Format & Must also record\\
@@ -452,6 +451,9 @@ md5sum -c checksums.md5
     VCF & \tx{\#\#reference}, \tx{\#\#contig}, \tx{\#\#source}\\
     \bottomrule
   \end{tabular}
+  \smallskip
+
+  \scriptsize \textbf{md5 or sha256?} \tx{md5} catches accidents and is what ENA publishes, but two different files can be crafted with the same md5. For tamper-evidence use \cmd{sha256sum} (about 2$\times$ slower: 2 GB in 7 s vs 3 s), with the checksum taken from a source the sender of the file cannot edit.
 \end{frame}
 
 \begin{frame}[fragile,t]{Activity 13c: record the reference}
