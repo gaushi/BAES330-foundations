@@ -17,7 +17,6 @@ keywords:
   - DataLad
   - Snakemake
   - FAIR
-# After the first release is archived on Zenodo, add:
-# version: 1.0.0
-# date-released: YYYY-MM-DD
-# doi: 10.5281/zenodo.XXXXXXX
+version: 1.0.1
+date-released: 2026-12-22
+doi: 10.5281/zenodo.25538908   # the DOI of version 1.0.1 on Zenodo

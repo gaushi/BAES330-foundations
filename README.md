@@ -31,7 +31,7 @@ Start with `01_git/README.md`. Each part lists what to install. Do the parts **i
 
 ## How to cite
 
-GitHub's **Cite this repository** button (right-hand side of the repository page) reads [`CITATION.cff`](CITATION.cff) and gives APA and BibTeX. Until the first archived release has a DOI, cite the repository URL and the date you accessed it. Once a release is archived on Zenodo, cite its DOI.
+GitHub's **Cite this repository** button (right-hand side of the repository page) reads [`CITATION.cff`](CITATION.cff) and gives APA and BibTeX. Releases are archived on Zenodo: version 1.0.1 is [10.5281/zenodo.25538908](https://doi.org/10.5281/zenodo.25538908). Cite the DOI of the version you used.
 
 ## License
 
